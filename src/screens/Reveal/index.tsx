@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image, FlatList, Dimensions } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Image, FlatList, Dimensions, Modal, Pressable } from 'react-native';
 import { useGameStore, Player, Guess } from '../../store/gameStore';
 import { getOptimizedBackgroundColor } from '../../utils/textFormatters';
 import { Feather } from '@expo/vector-icons';
@@ -162,8 +162,11 @@ const RevealScreen = () => {
   const jet = players[jetIndex];
   
   // Estado para controlar el timer de revelación
-  const [canContinue, setCanContinue] = React.useState(false);
-  const [timeLeft, setTimeLeft] = React.useState(3); // 3 segundos de revelación obligatoria
+  const [canContinue, setCanContinue] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(3); // 3 segundos de revelación obligatoria
+  
+  // Estado para el modal de la elección de los demás
+  const [selectedPlayerGuess, setSelectedPlayerGuess] = useState<{player: Player, guess: Guess} | null>(null);
   
   // Timer para habilitar el botón de continuar
   React.useEffect(() => {
@@ -215,20 +218,30 @@ const RevealScreen = () => {
       icon = "❌";
     }
 
+    const handlePress = () => {
+      if (!isJet && guess) {
+        setSelectedPlayerGuess({ player, guess });
+      }
+    };
+
     return (
-      <Animated.View 
-        style={[
-          styles.playerRow, 
-          isJet && styles.jetRow,
-          isCorrect && styles.correctRow,
-          guess && !isCorrect && styles.incorrectRow
-        ]}
-        entering={FadeIn.delay(100).duration(600)}
-      >
-        <Text style={styles.playerIcon}>{icon}</Text>
-        <Text style={styles.playerName}>{player.name}</Text>
-        <Text style={styles.playerScore}>{player.score}</Text>
-        {isCorrect && <CelebrationIcon />}
+      <Animated.View entering={FadeIn.delay(100).duration(600)}>
+        <TouchableOpacity 
+          style={[
+            styles.playerRow, 
+            isJet && styles.jetRow,
+            isCorrect && styles.correctRow,
+            guess && !isCorrect && styles.incorrectRow
+          ]}
+          onPress={handlePress}
+          disabled={isJet || !guess}
+          activeOpacity={0.7}
+        >
+          <Text style={styles.playerIcon}>{icon}</Text>
+          <Text style={styles.playerName}>{player.name}</Text>
+          <Text style={styles.playerScore}>{player.score}</Text>
+          {isCorrect && <CelebrationIcon />}
+        </TouchableOpacity>
       </Animated.View>
     );
   };
@@ -276,6 +289,39 @@ const RevealScreen = () => {
           </Text>
         </TouchableOpacity>
       </View>
+
+      {/* Modal para ver la elección del jugador */}
+      <Modal
+        visible={!!selectedPlayerGuess}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setSelectedPlayerGuess(null)}
+      >
+        <Pressable 
+          style={styles.modalOverlay}
+          onPress={() => setSelectedPlayerGuess(null)}
+        >
+          <Animated.View 
+            style={styles.modalContent}
+            entering={ZoomIn.duration(300)}
+          >
+            {selectedPlayerGuess && (
+              <>
+                <Text style={styles.modalTitle}>Elección de {selectedPlayerGuess.player.name}</Text>
+                <View style={[styles.revealImageContainer, { width: '80%', marginBottom: 10, alignSelf: 'center' }]}>
+                    <Image source={selectedPlayerGuess.guess.image} style={styles.revealImage} />
+                </View>
+                <TouchableOpacity 
+                  style={styles.modalCloseButton}
+                  onPress={() => setSelectedPlayerGuess(null)}
+                >
+                  <Text style={styles.modalCloseText}>Cerrar</Text>
+                </TouchableOpacity>
+              </>
+            )}
+          </Animated.View>
+        </Pressable>
+      </Modal>
     </SafeAreaWrapper>
   );
 };
@@ -427,6 +473,49 @@ const styles = StyleSheet.create({
     confettiPiece: {
         position: 'absolute',
         top: -50,
+    },
+    // Estilos para el modal
+    modalOverlay: {
+      flex: 1,
+      backgroundColor: 'rgba(0,0,0,0.7)',
+      justifyContent: 'center',
+      alignItems: 'center',
+      zIndex: 1000,
+    },
+    modalContent: {
+      backgroundColor: '#2C3E50',
+      width: '85%',
+      borderRadius: 25,
+      padding: 24,
+      alignItems: 'center',
+      borderWidth: 3,
+      borderColor: 'white',
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 10 },
+      shadowOpacity: 0.3,
+      shadowRadius: 20,
+      elevation: 10,
+    },
+    modalTitle: {
+      fontFamily: 'LuckiestGuy-Regular',
+      fontSize: 24,
+      color: 'white',
+      marginBottom: 20,
+      textAlign: 'center',
+    },
+    modalCloseButton: {
+      backgroundColor: '#E74C3C',
+      paddingVertical: 12,
+      paddingHorizontal: 30,
+      borderRadius: 20,
+      marginTop: 15,
+      width: '100%',
+      alignItems: 'center',
+    },
+    modalCloseText: {
+      color: 'white',
+      fontFamily: 'LuckiestGuy-Regular',
+      fontSize: 18,
     },
 });
 

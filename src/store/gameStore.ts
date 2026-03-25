@@ -354,8 +354,9 @@ export const useGameStore = create<GameState>((set, get) => {
     },
 
     refreshImages: async () => {
-      const { currentConcept, hasChangedImages, conceptImageCache, currentImages } = get();
-      if (!currentConcept || hasChangedImages) return;
+      const { currentConcept, hasChangedImages, hasChangedConcept, conceptImageCache, currentImages } = get();
+      // Si ya se usó algún cambio (imágenes o concepto), no permitir otro
+      if (!currentConcept || hasChangedImages || hasChangedConcept) return;
     
       const imagesForConcept = conceptImageCache[currentConcept] || [];
       const currentImageUris = new Set(currentImages.map(img => img.uri));
@@ -377,19 +378,21 @@ export const useGameStore = create<GameState>((set, get) => {
     
       set({ 
         currentImages: formattedImages,
-        hasChangedImages: true 
+        hasChangedImages: true,
+        hasChangedConcept: true // Bloquear también el cambio de concepto
       });
     },
 
     changeConcept: async () => {
-      const { hasChangedConcept } = get();
-      if (hasChangedConcept) return;
+      const { hasChangedConcept, hasChangedImages } = get();
+      // Si ya se usó algún cambio, no permitir otro
+      if (hasChangedConcept || hasChangedImages) return;
 
       const newConcept = getNewRandomConcept();
-      // Se prepara el nuevo concepto. Esto resetea hasChangedConcept a false.
+      // Se prepara el nuevo concepto. Esto resetea los flags a false.
       await prepareConceptImages(newConcept);
-      // Se setea inmediatamente a true para que no se pueda volver a usar en este turno.
-      set({ hasChangedConcept: true });
+      // Se setean inmediatamente a true para bloquear cualquier otro cambio en este turno.
+      set({ hasChangedConcept: true, hasChangedImages: true });
     },
   };
 }); 

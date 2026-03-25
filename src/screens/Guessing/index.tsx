@@ -46,10 +46,10 @@ const GuessingScreen = () => {
   const overlayScale = useSharedValue(1);
   const overlayOpacity = useSharedValue(1);
 
-  // Determinar quién debe adivinar
-  const guessingPlayerIndex = guesses.length;
-  const playersExceptJet = players.filter((_, index) => index !== jetIndex);
-  const currentGuesser = playersExceptJet[guessingPlayerIndex];
+  // Determinar quién debe adivinar en formato circular (Pass & Play)
+  // Sumamos 1 + guesses.length para saltarnos al JET y empezar por el siguiente
+  const currentGuesserIndex = (jetIndex + 1 + guesses.length) % players.length;
+  const currentGuesser = players[currentGuesserIndex];
 
   // Mostrar overlay cada vez que cambia el votante
   React.useEffect(() => {
@@ -61,7 +61,7 @@ const GuessingScreen = () => {
     if (Platform.OS !== 'web') {
       Vibration.vibrate(200);
     }
-  }, [guessingPlayerIndex]);
+  }, [guesses.length]); // Dependencia actualizada para disparar overlay al cambiar de jugador
 
   // Animación de cierre del overlay
   const handleCloseOverlay = () => {

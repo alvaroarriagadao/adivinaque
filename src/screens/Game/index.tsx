@@ -159,6 +159,13 @@ const GameScreen = ({ navigation }: { navigation: any }) => {
   // Obtener el color del jugador en turno optimizado para contraste
   const currentPlayerColor = getOptimizedBackgroundColor(currentPlayer.color || '#5D5FEF');
 
+  const hasUsedLifeline = hasChangedImages || hasChangedConcept;
+
+  // Variar la pregunta aleatoriamente por turno/concepto
+  const questionEnding = React.useMemo(() => {
+    return Math.random() > 0.5 ? "te gusta más?" : "prefieres?";
+  }, [turnCount, currentConcept]);
+
   return (
     <SafeAreaWrapper backgroundColor={currentPlayerColor}>
       {/* Overlay de turno */}
@@ -216,7 +223,7 @@ const GameScreen = ({ navigation }: { navigation: any }) => {
               entering={FadeIn.delay(200).duration(600)}
               key={`question-${currentConcept}`}
             >
-              ¿Cuál <Text style={styles.conceptName}>{formatConceptName(currentConcept)}</Text> te gusta más?
+              ¿Cuál <Text style={styles.conceptName}>{formatConceptName(currentConcept)}</Text> {questionEnding}
             </Animated.Text>
           </View>
 
@@ -280,34 +287,34 @@ const GameScreen = ({ navigation }: { navigation: any }) => {
                 exiting={FadeOut.duration(200)}
               >
                 <TouchableOpacity 
-                  style={[styles.button, hasChangedImages ? styles.buttonDisabled : styles.buttonAvailable]} 
+                  style={[styles.button, hasUsedLifeline ? styles.buttonDisabled : styles.buttonAvailable]} 
                   onPress={handleRefreshImages}
-                  disabled={hasChangedImages}
+                  disabled={hasUsedLifeline}
                 >
                   <View style={styles.buttonContent}>
                     <Feather 
                       name="refresh-cw" 
                       size={20} 
-                      color={hasChangedImages ? 'rgba(93, 95, 239, 0.4)' : '#5D5FEF'} 
+                      color={hasUsedLifeline ? 'rgba(93, 95, 239, 0.4)' : '#5D5FEF'} 
                     />
-                    <Text style={[styles.buttonText, hasChangedImages && styles.buttonTextDisabled]}>
-                      {hasChangedImages ? "Ya cambiaste las imágenes" : "Cambiar imágenes"}
+                    <Text style={[styles.buttonText, hasUsedLifeline && styles.buttonTextDisabled]}>
+                      {hasUsedLifeline ? "Cambio ya usado" : "Cambiar imágenes"}
                     </Text>
                   </View>
                 </TouchableOpacity>
                 <TouchableOpacity 
-                  style={[styles.button, styles.changeConceptButton, hasChangedConcept ? styles.changeConceptButtonDisabled : styles.changeConceptButtonAvailable]} 
+                  style={[styles.button, styles.changeConceptButton, hasUsedLifeline ? styles.changeConceptButtonDisabled : styles.changeConceptButtonAvailable]} 
                   onPress={handleChangeConcept}
-                  disabled={hasChangedConcept}
+                  disabled={hasUsedLifeline}
                 >
                   <View style={styles.buttonContent}>
                     <Feather 
                       name="shuffle" 
                       size={20} 
-                      color={hasChangedConcept ? 'rgba(255, 255, 255, 0.4)' : 'white'} 
+                      color={hasUsedLifeline ? 'rgba(255, 255, 255, 0.4)' : 'white'} 
                     />
-                    <Text style={[styles.buttonText, styles.changeConceptButtonText, hasChangedConcept && styles.changeConceptButtonTextDisabled]}>
-                      {hasChangedConcept ? "Ya cambiaste el concepto" : "Cambiar concepto"}
+                    <Text style={[styles.buttonText, styles.changeConceptButtonText, hasUsedLifeline && styles.changeConceptButtonTextDisabled]}>
+                      {hasUsedLifeline ? "Cambio ya usado" : "Cambiar concepto"}
                     </Text>
                   </View>
                 </TouchableOpacity>
