@@ -1,0 +1,368 @@
+{
+  "estilos": {
+    "objeto": "Fotografía de producto realista y nítida, luz de estudio suave, sombra tenue bajo el objeto, fondo blanco puro continuo. El objeto va centrado y completo, ocupa cerca del 75% de su cuadrante y deja margen blanco por los cuatro lados.",
+    "escena": "Fotografía realista de alta calidad, luz natural atractiva, colores vivos. La escena llena por completo su cuadrante, con el elemento principal centrado."
+  },
+  "conceptos": [
+    {
+      "id": "sofa", "nombre": "Sofá", "categoria": "hogar", "estilo": "objeto",
+      "pregunta": "¿Qué sofá pondrías en tu casa?",
+      "opciones": [
+        ["Chesterfield", "sofá chesterfield de cuero café oscuro con capitoné"],
+        ["Terciopelo verde", "sofá de terciopelo verde esmeralda con patas doradas"],
+        ["Nórdico", "sofá nórdico gris claro con patas de madera"],
+        ["Modular gigante", "sofá modular blanco enorme en forma de L con muchos cojines"],
+        ["Retro naranjo", "sofá setentero naranjo de formas redondeadas"],
+        ["De pallets", "sofá rústico hecho de pallets de madera con cojines beige"],
+        ["Boca roja", "sofá pop con forma de labios rojos"],
+        ["Reclinable", "sofá reclinable negro acolchado con posavasos"],
+        ["Rosado nube", "sofá rosado pálido esponjoso con forma de nube"],
+        ["Barroco", "sofá barroco dorado tallado con tapiz burdeo"],
+        ["Patchwork", "sofá tapizado en retazos de telas multicolores"],
+        ["Puf gamer", "sofá bajo de diseño gamer negro con detalles de luz azul"]
+      ]
+    },
+    {
+      "id": "cama", "nombre": "Cama", "categoria": "hogar", "estilo": "escena",
+      "pregunta": "¿En qué cama dormirías mejor?",
+      "opciones": [
+        ["Con dosel", "cama romántica con dosel y velos blancos"],
+        ["Japonesa", "futón japonés bajo sobre tatami, habitación minimalista"],
+        ["Hamaca", "hamaca amplia con mantas dentro de una habitación tropical"],
+        ["Casa del árbol", "cama dentro de una casa del árbol con ventanal al bosque"],
+        ["Redonda", "cama redonda de lujo con iluminación tenue morada"],
+        ["Litera", "litera de madera con escalera, luces cálidas y mantas de colores"],
+        ["De princesa", "cama rosada de cuento con cabecera de castillo"],
+        ["Industrial", "cama de fierro negro en un loft de ladrillo"],
+        ["Bajo las estrellas", "cama dentro de una cúpula transparente bajo un cielo estrellado"],
+        ["Rústica", "cama de troncos en cabaña con chimenea"],
+        ["Barco", "cama con forma de barco pirata"],
+        ["Hotel", "cama king blanca impecable de hotel cinco estrellas"]
+      ]
+    },
+    {
+      "id": "lampara", "nombre": "Lámpara", "categoria": "hogar", "estilo": "objeto",
+      "pregunta": "¿Qué lámpara te llevarías?",
+      "opciones": [
+        ["De lava", "lámpara de lava roja y morada encendida"],
+        ["Vitral", "lámpara de mesa de vitral multicolor"],
+        ["Luna", "lámpara esférica con textura de luna sobre base de madera"],
+        ["Araña de cristal", "candelabro colgante de cristales"],
+        ["Flexo rojo", "lámpara de escritorio articulada roja"],
+        ["Papel", "lámpara de papel japonesa blanca ovalada"],
+        ["Neón de cactus", "lámpara de neón verde con forma de cactus"],
+        ["Industrial", "lámpara hecha con cañerías de cobre y ampolleta de filamento"],
+        ["Hongo", "lámpara con forma de hongo naranjo setentero"],
+        ["De sal", "lámpara de sal rosada encendida"],
+        ["Trípode", "lámpara de pie con trípode de madera y pantalla negra"],
+        ["Robot", "lámpara con forma de robot pequeño metálico"]
+      ]
+    },
+    {
+      "id": "taza", "nombre": "Taza", "categoria": "hogar", "estilo": "objeto",
+      "pregunta": "¿Cuál sería tu taza favorita?",
+      "opciones": [
+        ["Enlozada", "taza enlozada blanca con borde azul, tipo campo"],
+        ["Gato", "taza con forma de gato con orejitas"],
+        ["Negra mate", "taza negra mate minimalista"],
+        ["Porcelana", "taza de té de porcelana con flores rosadas y plato"],
+        ["Artesanal", "taza de cerámica de greda hecha a mano, esmalte turquesa"],
+        ["Doble vidrio", "taza de vidrio transparente de doble pared con café"],
+        ["Arcoíris", "taza con franjas de arcoíris"],
+        ["Calavera", "taza blanca con forma de calavera"],
+        ["Gigante", "taza amarilla enorme con forma de tazón"],
+        ["Térmica", "vaso térmico de acero inoxidable verde"],
+        ["Cámara", "taza con forma de lente de cámara fotográfica"],
+        ["Navideña", "taza roja tejida con reno y copos de nieve"]
+      ]
+    },
+    {
+      "id": "botas", "nombre": "Botas", "categoria": "moda", "estilo": "objeto",
+      "pregunta": "¿Qué botas usarías?",
+      "opciones": [
+        ["Vaqueras", "par de botas vaqueras café bordadas"],
+        ["Militares", "par de botines militares negros con cordones"],
+        ["De lluvia", "par de botas de lluvia amarillas de goma"],
+        ["Taco alto rojas", "par de botas altas rojas de taco aguja"],
+        ["Trekking", "par de botas de montaña grises y naranjas"],
+        ["Peludas", "par de botas cortas de gamuza beige forradas en chiporro"],
+        ["Plateadas", "par de botas plateadas metálicas con plataforma"],
+        ["Moto", "par de botas de motociclista con hebillas"],
+        ["Montar", "par de botas altas de montar café elegantes"],
+        ["Chelsea", "par de botines chelsea de gamuza color arena"],
+        ["De nieve", "par de botas de nieve blancas gruesas"],
+        ["Góticas", "par de botas góticas negras de plataforma enorme con cadenas"]
+      ]
+    },
+    {
+      "id": "mochila", "nombre": "Mochila", "categoria": "moda", "estilo": "objeto",
+      "pregunta": "¿Con qué mochila saldrías?",
+      "opciones": [
+        ["Cuero", "mochila de cuero café clásica"],
+        ["Montañista", "mochila grande de montaña roja con saco de dormir"],
+        ["Holográfica", "mochila holográfica tornasol"],
+        ["Urbana negra", "mochila negra rígida antirrobo para notebook"],
+        ["Peluche", "mochila de peluche con forma de oso"],
+        ["Tejida andina", "mochila tejida con diseños andinos de colores"],
+        ["Transparente", "mochila de plástico transparente"],
+        ["Militar", "mochila táctica verde oliva"],
+        ["Roll top", "mochila enrollable amarilla impermeable"],
+        ["Mini", "mini mochila rosada elegante"],
+        ["Jeans", "mochila de mezclilla con parches"],
+        ["Escolar retro", "mochila escolar retro azul y roja con correas"]
+      ]
+    },
+    {
+      "id": "aros", "nombre": "Aros", "categoria": "moda", "estilo": "objeto",
+      "pregunta": "¿Qué aros te gustan más?",
+      "opciones": [
+        ["Argollas doradas", "par de argollas grandes doradas"],
+        ["Perlas", "par de aros de perla blancos clásicos"],
+        ["Plumas", "par de aros largos de plumas turquesa"],
+        ["Rayos", "par de aros con forma de rayo plateado"],
+        ["Frutas", "par de aros con forma de cereza"],
+        ["Esmeraldas", "par de aros colgantes con esmeraldas y brillantes"],
+        ["Mapuches", "par de aros de plata inspirados en la platería mapuche"],
+        ["Geométricos", "par de aros acrílicos geométricos de colores"],
+        ["Luna y sol", "par de aros disparejos, uno luna y otro sol dorados"],
+        ["Pinchos", "par de aros negros con pinchos"],
+        ["Flores secas", "par de aros de resina transparente con flores secas"],
+        ["Dados", "par de aros con forma de dados rojos"]
+      ]
+    },
+    {
+      "id": "desayuno", "nombre": "Desayuno", "categoria": "comida", "estilo": "objeto",
+      "pregunta": "¿Qué desayuno te haría más feliz?",
+      "opciones": [
+        ["Panqueques", "torre de panqueques con miel y frutillas"],
+        ["Pan con palta", "tostada con palta y huevo pochado"],
+        ["Huevos con tocino", "huevos fritos con tocino y tostadas"],
+        ["Bowl de fruta", "bowl de açaí con fruta y granola"],
+        ["Croissant y café", "croissant dorado con taza de café"],
+        ["Churros", "churros con taza de chocolate caliente"],
+        ["Cereal", "plato de cereal de colores con leche"],
+        ["Waffles", "waffles con crema y arándanos"],
+        ["Marraqueta", "marraqueta chilena con mantequilla y queso junto a una taza de té"],
+        ["Japonés", "desayuno japonés con arroz, salmón y sopa miso"],
+        ["Yogur", "copa de yogur con frutos rojos en capas"],
+        ["Arepa", "arepa rellena de queso y jamón"]
+      ]
+    },
+    {
+      "id": "pizza", "nombre": "Pizza", "categoria": "comida", "estilo": "objeto",
+      "pregunta": "¿Qué pizza pedirías?",
+      "opciones": [
+        ["Pepperoni", "pizza entera de pepperoni"],
+        ["Margarita", "pizza margarita con albahaca fresca"],
+        ["Hawaiana", "pizza hawaiana con piña y jamón"],
+        ["Cuatro quesos", "pizza cuatro quesos muy derretida"],
+        ["Vegetariana", "pizza con pimentones, champiñones y aceitunas"],
+        ["Camarones", "pizza con camarones y rúcula"],
+        ["Mexicana", "pizza con jalapeños, carne y maíz"],
+        ["Chocolate", "pizza dulce de chocolate con frutillas"],
+        ["Estilo Chicago", "pizza alta estilo chicago con un trozo cortado"],
+        ["Prosciutto", "pizza con jamón serrano, rúcula y parmesano"],
+        ["Pollo BBQ", "pizza de pollo barbacoa con cebolla morada"],
+        ["Papas fritas", "pizza cubierta con papas fritas y salchichas"]
+      ]
+    },
+    {
+      "id": "torta_de_cumpleanos", "nombre": "Torta de cumpleaños", "categoria": "comida", "estilo": "objeto",
+      "pregunta": "¿Qué torta elegirías para tu cumpleaños?",
+      "opciones": [
+        ["Chocolate", "torta de chocolate con cobertura brillante que chorrea"],
+        ["Mil hojas", "torta chilena de mil hojas con manjar"],
+        ["Red velvet", "torta red velvet con un trozo cortado"],
+        ["Unicornio", "torta de unicornio con cuerno dorado y crema pastel"],
+        ["Frutas", "torta de crema cubierta de frutas frescas"],
+        ["Cheesecake", "cheesecake de frutos rojos"],
+        ["Helada", "torta helada de tres sabores"],
+        ["Arcoíris", "torta con capas de arcoíris y un trozo cortado"],
+        ["Tres leches", "torta tres leches con merengue flameado"],
+        ["Elegante", "torta negra con flores y detalles dorados"],
+        ["Selva negra", "torta selva negra con cerezas y virutas de chocolate"],
+        ["Donas", "torre de donas glaseadas con velas"]
+      ]
+    },
+    {
+      "id": "vacaciones", "nombre": "Vacaciones", "categoria": "lugares", "estilo": "escena",
+      "pregunta": "¿Dónde te irías de vacaciones?",
+      "opciones": [
+        ["Playa tropical", "playa tropical de agua turquesa con palmeras"],
+        ["Nieve", "centro de esquí en montaña nevada"],
+        ["Gran ciudad", "ciudad de rascacielos iluminada de noche"],
+        ["Desierto", "desierto de dunas al atardecer con camellos"],
+        ["Safari", "sabana africana con elefantes y jeep"],
+        ["Castillo", "pueblo medieval europeo con castillo"],
+        ["Selva", "cascada en medio de la selva"],
+        ["Auroras", "cabañas de vidrio bajo auroras boreales"],
+        ["Japón", "templo japonés rodeado de cerezos en flor"],
+        ["Crucero", "crucero navegando entre islas"],
+        ["Patagonia", "torres de granito y lago turquesa en la patagonia"],
+        ["Parque de diversiones", "parque de diversiones con montaña rusa y luces"]
+      ]
+    },
+    {
+      "id": "cabana", "nombre": "Cabaña", "categoria": "lugares", "estilo": "escena",
+      "pregunta": "¿En qué cabaña pasarías un fin de semana?",
+      "opciones": [
+        ["Triangular", "cabaña triangular de madera en el bosque"],
+        ["En el lago", "cabaña sobre un muelle en un lago tranquilo"],
+        ["Iglú", "iglú de vidrio en la nieve"],
+        ["En el árbol", "cabaña en la copa de un árbol con puente colgante"],
+        ["Hobbit", "casa redonda bajo una colina verde con puerta circular"],
+        ["Contenedor", "cabaña moderna hecha con un contenedor negro"],
+        ["Bungalow", "bungalow sobre el mar turquesa"],
+        ["De piedra", "refugio de piedra en la montaña"],
+        ["Domo", "domo geodésico blanco bajo las estrellas"],
+        ["Casa rodante", "casa rodante vintage con luces y fogata"],
+        ["En el acantilado", "cabaña de vidrio al borde de un acantilado con vista al mar"],
+        ["De adobe", "cabaña de adobe en el desierto con cactus"]
+      ]
+    },
+    {
+      "id": "piscina", "nombre": "Piscina", "categoria": "lugares", "estilo": "escena",
+      "pregunta": "¿A qué piscina te tirarías?",
+      "opciones": [
+        ["Infinita", "piscina infinita frente al mar al atardecer"],
+        ["Con toboganes", "piscina con toboganes gigantes de colores"],
+        ["Natural", "poza natural de agua cristalina entre rocas"],
+        ["En la azotea", "piscina en azotea con vista a rascacielos"],
+        ["Termas", "piscina termal humeante rodeada de nieve"],
+        ["Cueva", "piscina dentro de una cueva iluminada"],
+        ["Olímpica", "piscina olímpica techada con carriles"],
+        ["De olas", "piscina de olas con arena artificial y palmeras"],
+        ["De vidrio", "piscina de fondo de vidrio suspendida entre edificios"],
+        ["Selva", "piscina de hotel rodeada de selva tropical"],
+        ["Neón", "piscina nocturna con luces de neón y flotadores"],
+        ["Romana", "piscina estilo romano con columnas de mármol"]
+      ]
+    },
+    {
+      "id": "mascota_exotica", "nombre": "Mascota exótica", "categoria": "animales", "estilo": "objeto",
+      "pregunta": "¿Qué animal tendrías de mascota?",
+      "opciones": [
+        ["Capibara", "capibara tranquilo sentado"],
+        ["Suricata", "suricata de pie"],
+        ["Erizo", "erizo pequeño adorable"],
+        ["Loro", "guacamayo rojo y azul"],
+        ["Ajolote", "ajolote rosado"],
+        ["Alpaca", "alpaca blanca peluda"],
+        ["Iguana", "iguana verde"],
+        ["Búho", "búho nival blanco"],
+        ["Mapache", "mapache curioso"],
+        ["Pingüino", "pingüino pequeño de pie"],
+        ["Tarántula", "tarántula grande"],
+        ["Panda bebé", "cachorro de oso panda"]
+      ]
+    },
+    {
+      "id": "camioneta", "nombre": "Camioneta", "categoria": "vehiculos", "estilo": "objeto",
+      "pregunta": "¿Qué camioneta manejarías?",
+      "opciones": [
+        ["Clásica", "camioneta pickup clásica de los años 50 color celeste, sin logos"],
+        ["Monster", "camioneta monster truck con ruedas gigantes y llamas pintadas, sin logos"],
+        ["Todoterreno", "todoterreno cuadrado verde oliva con equipamiento de expedición, sin logos"],
+        ["Eléctrica futurista", "camioneta eléctrica futurista angular plateada, sin logos"],
+        ["Lujo", "suv de lujo negra brillante, sin logos"],
+        ["De trabajo", "camioneta blanca doble cabina de trabajo con barra, sin logos"],
+        ["Furgón hippie", "furgón hippie de los años 60 con flores, sin logos"],
+        ["Buggy", "buggy arenero amarillo, sin logos"],
+        ["Deportiva", "suv deportiva roja baja, sin logos"],
+        ["Food truck", "food truck retro color menta con toldo, sin texto"],
+        ["Camper", "camioneta camper con carpa de techo, sin logos"],
+        ["Militar", "vehículo militar de seis ruedas color arena, sin insignias"]
+      ]
+    },
+    {
+      "id": "embarcacion", "nombre": "Embarcación", "categoria": "vehiculos", "estilo": "escena",
+      "pregunta": "¿En qué navegarías?",
+      "opciones": [
+        ["Yate", "yate de lujo blanco en el mar"],
+        ["Velero", "velero clásico de madera con velas blancas"],
+        ["Barco pirata", "barco pirata de velas negras"],
+        ["Kayak", "kayak rojo en un lago de montaña"],
+        ["Góndola", "góndola en un canal con casas antiguas"],
+        ["Submarino", "submarino amarillo pequeño bajo el agua"],
+        ["Moto de agua", "moto de agua saltando una ola"],
+        ["Vikingo", "barco vikingo con escudos"],
+        ["Catamarán", "catamarán sobre agua turquesa"],
+        ["Balsa", "balsa de troncos en un río de la selva"],
+        ["Bote cisne", "bote a pedales con forma de cisne en una laguna"],
+        ["Casa flotante", "casa flotante acogedora con plantas"]
+      ]
+    },
+    {
+      "id": "instrumento", "nombre": "Instrumento", "categoria": "arte", "estilo": "objeto",
+      "pregunta": "¿Qué instrumento te gustaría dominar?",
+      "opciones": [
+        ["Guitarra eléctrica", "guitarra eléctrica roja, sin logos"],
+        ["Piano de cola", "piano de cola negro"],
+        ["Batería", "batería completa azul brillante, sin texto"],
+        ["Violín", "violín con su arco"],
+        ["Saxofón", "saxofón dorado"],
+        ["Acordeón", "acordeón rojo nacarado"],
+        ["Arpa", "arpa dorada de concierto"],
+        ["Charango", "charango andino de madera"],
+        ["Tornamesa", "tornamesa de dj con mezclador, sin logos"],
+        ["Contrabajo", "contrabajo de madera oscura"],
+        ["Zampoña", "zampoña andina"],
+        ["Armónica", "armónica plateada, sin texto"]
+      ]
+    },
+    {
+      "id": "tatuaje", "nombre": "Tatuaje", "categoria": "arte", "estilo": "objeto",
+      "pregunta": "¿Qué tatuaje te harías?",
+      "opciones": [
+        ["León realista", "diseño de tatuaje de león realista en negro y gris sobre papel blanco"],
+        ["Rosa tradicional", "diseño de tatuaje de rosa roja estilo old school sobre papel blanco"],
+        ["Línea fina", "diseño de tatuaje minimalista de montañas en línea fina sobre papel blanco"],
+        ["Dragón japonés", "diseño de tatuaje de dragón japonés a color sobre papel blanco"],
+        ["Mandala", "diseño de tatuaje de mandala en puntillismo sobre papel blanco"],
+        ["Acuarela", "diseño de tatuaje de colibrí en estilo acuarela sobre papel blanco"],
+        ["Calavera", "diseño de tatuaje de calavera mexicana colorida sobre papel blanco"],
+        ["Tribal", "diseño de tatuaje tribal polinésico negro sobre papel blanco"],
+        ["Astronauta", "diseño de tatuaje de astronauta flotando con planetas sobre papel blanco"],
+        ["Ancla", "diseño de tatuaje de ancla marinera con cuerda sobre papel blanco"],
+        ["Lobo geométrico", "diseño de tatuaje de lobo geométrico sobre papel blanco"],
+        ["Gatito", "diseño de tatuaje de gatito tierno de una sola línea sobre papel blanco"]
+      ]
+    },
+    {
+      "id": "panorama", "nombre": "Panorama", "categoria": "experiencias", "estilo": "escena",
+      "pregunta": "¿Qué panorama te tienta más?",
+      "opciones": [
+        ["Asado", "parrilla con carne asándose en un patio con guirnaldas de luces"],
+        ["Concierto", "concierto masivo con luces y público de espaldas"],
+        ["Maratón de series", "sofá con mantas, cabritas y televisor encendido en penumbra"],
+        ["Karaoke", "sala de karaoke con micrófonos y luces de neón"],
+        ["Camping", "carpa iluminada junto a una fogata de noche"],
+        ["Spa", "sala de spa con velas, piedras y toallas"],
+        ["Juegos de mesa", "mesa llena de juegos de mesa, fichas y dados"],
+        ["Discoteca", "pista de baile con bola de espejos y luces"],
+        ["Museo", "sala de museo elegante con esculturas"],
+        ["Picnic", "picnic con canasto y frutas en un parque"],
+        ["Arcade", "sala de máquinas arcade con luces de neón, sin texto"],
+        ["Cena elegante", "mesa de restaurante elegante con velas y vista a la ciudad"]
+      ]
+    },
+    {
+      "id": "aventura_extrema", "nombre": "Aventura extrema", "categoria": "experiencias", "estilo": "escena",
+      "pregunta": "¿A cuál te atreverías?",
+      "opciones": [
+        ["Paracaídas", "paracaidista en caída libre sobre un paisaje costero"],
+        ["Buceo con tiburones", "buzo en jaula frente a un tiburón blanco"],
+        ["Bungee", "persona saltando en bungee desde un puente alto"],
+        ["Escalada", "escalador colgado de una pared de roca enorme"],
+        ["Rafting", "balsa de rafting en rápidos espumosos"],
+        ["Parapente", "parapente de colores sobre montañas verdes"],
+        ["Volcán", "excursionistas al borde de un volcán activo a distancia segura"],
+        ["Surf gigante", "surfista en una ola gigante"],
+        ["Espacio", "astronauta flotando sobre la tierra"],
+        ["Casa embrujada", "mansión embrujada de noche con neblina"],
+        ["Globo", "globo aerostático al amanecer sobre valles"],
+        ["Tirolesa", "persona en tirolesa sobre la selva"]
+      ]
+    }
+  ]
+}

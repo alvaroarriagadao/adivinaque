@@ -1,10 +1,7 @@
 import { getApps, initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
-import { getStorage } from 'firebase/storage';
-import { collection, getDocs } from 'firebase/firestore';
-import { ref, listAll, getDownloadURL } from 'firebase/storage';
+import { collection, getDocs, getFirestore } from 'firebase/firestore';
+import { Concept, OPTIONS_PER_ROUND } from '../game/logic';
 
-// Configuración Firebase extraída del archivo google-services.json
 const firebaseConfig = {
   apiKey: "AIzaSyCTCwAlQGuUBYCeYlBahFUxhKCq8W1gc1M",
   authDomain: "adivinaque-405d6.firebaseapp.com",
@@ -14,52 +11,23 @@ const firebaseConfig = {
   appId: "1:781408946125:web:a7828a962fe497b6eba684"
 };
 
-// Inicialización de Firebase a prueba de Hot Reloading
-let app;
-if (getApps().length === 0) {
-  app = initializeApp(firebaseConfig);
-} else {
-  app = getApps()[0];
-}
+const app = getApps()[0] ?? initializeApp(firebaseConfig);
+const firestore = getFirestore(app, 'adivinaque');
 
-const firestore = getFirestore(app, 'adivinaque'); // <-- LA SOLUCIÓN
-const storage = getStorage(app);
+const TIMEOUT_MS = 12000;
 
-export { firestore, storage };
-
-/**
- * Obtiene la lista de nombres de conceptos desde la colección 'concepts' en Firestore.
- * @returns Una promesa que se resuelve con un array de nombres de conceptos.
- */
-export const fetchConceptNames = async (): Promise<string[]> => {
-    try {
-        const conceptsCollection = await getDocs(collection(firestore, 'concepts'));
-        const conceptList = conceptsCollection.docs.map(doc => doc.id);
-        console.log('✅ Conceptos cargados desde Firestore:', conceptList);
-        return conceptList;
-    } catch (error) {
-        console.error("❌ Error fetching concept names from Firestore: ", error);
-        return [];
-    }
+/** Trae los conceptos activos. Lanza un error si no hay conexión. */
+export const fetchConcepts = async (): Promise<Concept[]> => {
+  const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error('Sin respuesta de Firebase')), TIMEOUT_MS));
+  const snapshot = await Promise.race([getDocs(collection(firestore, 'concepts')), timeout]);
+  return snapshot.docs
+    .map(doc => ({ id: doc.id, data: doc.data() }))
+    .filter(({ data }) => data.activo !== false && data.nombre && data.pregunta && data.opciones?.length >= OPTIONS_PER_ROUND)
+    .map(({ id, data }) => ({
+      id,
+      nombre: data.nombre,
+      categoria: data.categoria,
+      pregunta: data.pregunta,
+      opciones: data.opciones.map((o: { url: string; nombre?: string }) => ({ uri: o.url, nombre: o.nombre })),
+    }));
 };
-
-/**
- * Obtiene las URLs de descarga de todas las imágenes para un concepto específico desde Firebase Storage.
- * @param conceptName El nombre del concepto (que corresponde a una carpeta en Storage).
- * @returns Una promesa que se resuelve con un array de URLs de imágenes.
- */
-export const fetchImageUrlsForConcept = async (conceptName: string): Promise<string[]> => {
-  try {
-    const conceptFolderRef = ref(storage, `concepts/${conceptName}`);
-    const imageList = await listAll(conceptFolderRef);
-    
-    const urlPromises = imageList.items.map(imageRef => getDownloadURL(imageRef));
-    const urls = await Promise.all(urlPromises);
-    
-    console.log(`URLs de imágenes para '${conceptName}' cargadas:`, urls.length);
-    return urls;
-  } catch (error) {
-    console.error(`Error fetching images for concept "${conceptName}" from Storage: `, error);
-    return [];
-  }
-}; 

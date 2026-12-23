@@ -1,398 +1,258 @@
+import { Image } from 'react-native';
 import { create } from 'zustand';
-import { fetchConceptNames, fetchImageUrlsForConcept } from '../services/firebaseService';
+import {
+  Concept, Guess, MAX_PLAYERS, MIN_PLAYERS, Option, Player, RoundResult,
+  conceptsInDecks, guesserIndex, newPlayer, pickConcept, pickOptions, resetPlayer, roundsPerPlayer, scoreRound, shuffle,
+} from '../game/logic';
+import { fetchConcepts } from '../services/firebaseService';
+import { readJson, writeJson } from '../services/storage';
+import { PLAYER_COLORS } from '../ui/theme';
+import { useSettingsStore } from './settingsStore';
 
-// Paleta de colores para jugadores - máxima diferenciación visual
-export const PLAYER_COLORS = [
-  '#DC2626', // Rojo terracota
-  '#3B82F6', // Azul cielo
-  '#10B981', // Verde esmeralda
-  '#F59E0B', // Amarillo dorado
-  '#8B5CF6', // Púrpura
-  '#F97316', // Naranja
-  '#EC4899', // Rosa
-  '#6366F1', // Índigo
-  '#14B8A6', // Teal
-  '#84CC16', // Verde lima
-  '#EF4444', // Rojo brillante
-  '#06B6D4', // Cian
-  '#F43F5E', // Rose
-  '#8B5A2B', // Marrón
-  '#9F1239', // Rojo vino
-];
+const CONCEPTS_FILE = 'conceptos.json';
+const HISTORY_FILE = 'conceptos-usados.json';
 
-export interface Player {
-  id: string;
-  name: string;
-  score: number;
-  color: string; // Color asignado al jugador
-}
+export type Phase = 'lobby' | 'choosing' | 'guessing' | 'reveal' | 'final';
 
-export interface Guess {
-  playerId: string;
-  image: any; // La imagen que el jugador adivinó
+interface Round {
+  concept: Concept;
+  options: Option[];
 }
 
 interface GameState {
-  // Game State
-  players: Player[];
-  jetIndex: number; // Índice del Jugador en Turno (JET)
-  turnCount: number; // El número de turnos que han pasado
-  totalTurns: number; // El total de turnos para terminar el juego
-  gamePhase: 'initializing' | 'lobby' | 'turn_selection' | 'guessing' | 'reveal' | 'final_results';
-  isLoading: boolean; // Para mostrar feedback de carga en la UI
+  concepts: Concept[];
+  history: string[]; // Conceptos jugados, del más antiguo al más reciente
+  seen: Record<string, string[]>; // Imágenes ya vistas de cada concepto, en orden
 
-  // Asset Management State
-  allConcepts: string[]; // Todos los conceptos cargados desde Firebase
-  conceptImageCache: Record<string, string[]>; // Cache para las URLs de imágenes
-  usedConcepts: string[]; // Conceptos que ya han aparecido en la partida actual
-  
-  // Current Round State
-  currentConcept: string | null;
-  currentImages: any[];
-  jetSelection: any | null;
+  players: Player[];
+  phase: Phase;
+  step: number; // Sube con cada cambio de manos; sirve para ignorar toques repetidos
+  ready: boolean; // El jugador correcto ya confirmó que tiene el teléfono
+  starting: boolean;
+
+  chooserIndex: number;
+  turn: number;
+  totalTurns: number;
+
+  round: Round | null;
+  nextRound: Round | null; // Se prepara antes para que sus imágenes ya estén descargadas
+  changeUsed: boolean;
+  choice: Option | null;
   guesses: Guess[];
-  
-  // Control de cambios de imagen
-  hasChangedImages: boolean;
-  hasChangedConcept: boolean;
-  
-  // Acciones
-  initializeAssets: () => Promise<void>;
+  results: RoundResult[];
+  recentCategories: string[];
+
+  load: () => Promise<void>;
   addPlayer: (name: string) => void;
   removePlayer: (id: string) => void;
-  updatePlayerColor: (playerId: string, color: string) => void;
-  startGame: () => Promise<void>;
-  setJetSelection: (image: any) => void;
-  addGuess: (playerId: string, image: any) => void;
-  nextTurn: () => Promise<void>;
-  resetGame: (keepPlayers?: boolean) => void;
-  playAgain: () => Promise<void>;
-  refreshImages: () => Promise<void>;
-  changeConcept: () => Promise<void>;
+  movePlayer: (index: number, direction: -1 | 1) => void;
+  cycleColor: (id: string) => void;
+  startGame: () => Promise<boolean>;
+  beginStep: (step: number) => void;
+  choose: (step: number, option: Option) => void;
+  addGuess: (step: number, guess: Omit<Guess, 'playerId'>) => void;
+  nextTurn: (step: number) => void;
+  changeImages: () => void;
+  changeConcept: () => void;
+  leaveGame: (keepPlayers: boolean) => void;
 }
 
-const initialState = {
-  players: [],
-  jetIndex: 0,
-  turnCount: 0,
-  totalTurns: 0,
-  gamePhase: 'initializing' as GameState['gamePhase'],
-  isLoading: true,
-  allConcepts: [],
-  conceptImageCache: {},
-  usedConcepts: [],
-  currentConcept: null,
-  currentImages: [],
-  jetSelection: null,
-  guesses: [],
-  hasChangedImages: false,
-  hasChangedConcept: false,
-};
+/** Quién debe tener el teléfono en este momento. */
+export const holderIndex = (s: Pick<GameState, 'phase' | 'chooserIndex' | 'guesses' | 'players'>) =>
+  s.phase === 'guessing' ? guesserIndex(s.chooserIndex, s.guesses.length, s.players.length) : s.chooserIndex;
 
 export const useGameStore = create<GameState>((set, get) => {
-  /**
-   * --- Private Helper Functions ---
-   */
+  const prefetch = (options: Option[]) => options.forEach(o => { Image.prefetch(o.uri).catch(() => {}); });
 
-  // Obtiene un concepto aleatorio que no sea el actual.
-  const getNewRandomConcept = (): string => {
-    const { allConcepts, currentConcept, usedConcepts } = get();
-    if (allConcepts.length === 0) return '';
-    if (allConcepts.length === 1) return allConcepts[0];
-
-    // Filtrar conceptos que no han sido usados en esta partida
-    let availableConcepts = allConcepts.filter(c => !usedConcepts.includes(c));
-
-    // Si todos los conceptos ya se usaron, se resetea la lista de usados
-    // y se permite que cualquiera pueda ser elegido de nuevo.
-    if (availableConcepts.length === 0) {
-      console.warn("Todos los conceptos han sido utilizados. Reiniciando la lista de conceptos disponibles.");
-      set({ usedConcepts: [] }); // Resetear conceptos usados
-      availableConcepts = allConcepts; // Usar todos los conceptos de nuevo
-    }
-
-    // Excluir el concepto actual si es posible
-    if (availableConcepts.length > 1) {
-      availableConcepts = availableConcepts.filter(c => c !== currentConcept);
-    }
-    
-    const randomIndex = Math.floor(Math.random() * availableConcepts.length);
-    const newConcept = availableConcepts[randomIndex];
-
-    // Añadir el nuevo concepto a la lista de usados
-    set(state => ({ usedConcepts: [...state.usedConcepts, newConcept] }));
-
-    return newConcept;
-  };
-  
-  // Baraja un array y toma los primeros 'count' elementos.
-  const shuffleAndPick = (arr: string[], count: number): string[] => {
-    return [...arr].sort(() => 0.5 - Math.random()).slice(0, count);
+  const prepareRound = (excludeIds: string[]): Round => {
+    const { concepts, history, recentCategories, seen } = get();
+    const pool = conceptsInDecks(concepts, useSettingsStore.getState().decks);
+    const concept = pickConcept(pool.length ? pool : concepts, history, recentCategories, excludeIds);
+    const options = pickOptions(concept, seen[concept.id] ?? []);
+    prefetch(options);
+    return { concept, options };
   };
 
-  /**
-   * Prepara un nuevo concepto y sus imágenes, obteniéndolas de Firebase si no están en caché.
-   * @param newConcept El concepto para el cual preparar las imágenes.
-   */
-  const prepareConceptImages = async (newConcept: string) => {
-    const { conceptImageCache } = get();
-    set({ isLoading: true });
+  const markSeen = (seen: Record<string, string[]>, { concept, options }: Round) => {
+    const uris = options.map(o => o.uri);
+    return { ...seen, [concept.id]: [...(seen[concept.id] ?? []).filter(uri => !uris.includes(uri)), ...uris] };
+  };
 
-    let imagesForConcept = conceptImageCache[newConcept];
-
-    if (!imagesForConcept || imagesForConcept.length === 0) {
-      console.log(`Cache miss for "${newConcept}". Fetching from Firebase...`);
-      const fetchedUrls = await fetchImageUrlsForConcept(newConcept);
-      set(state => ({
-        conceptImageCache: { ...state.conceptImageCache, [newConcept]: fetchedUrls }
-      }));
-      // Usar las URLs recién obtenidas para el siguiente paso
-      imagesForConcept = fetchedUrls;
-    } else {
-      console.log(`Cache hit for "${newConcept}".`);
-    }
-
-    const pickedImageUrls = shuffleAndPick(imagesForConcept, 4);
-    const formattedImages = pickedImageUrls.map(url => ({ uri: url }));
-    
+  /** Pone una ronda en juego, la anota en el historial y deja lista la siguiente. */
+  const playRound = (round: Round) => {
+    const { history, seen, recentCategories } = get();
     set({
-      currentConcept: newConcept,
-      currentImages: formattedImages, // <-- USAR IMÁGENES FORMATEADAS
-      isLoading: false,
-      hasChangedImages: false,
-      hasChangedConcept: false,
-      jetSelection: null,
-      guesses: [],
+      round,
+      history: [...history.filter(id => id !== round.concept.id), round.concept.id],
+      seen: markSeen(seen, round),
+      recentCategories: [...recentCategories, round.concept.categoria ?? ''].slice(-2),
     });
+    writeJson(HISTORY_FILE, { history: get().history, seen: get().seen });
+    set({ nextRound: prepareRound([round.concept.id]) });
   };
-  
-  /**
-   * --- Public Actions ---
-   */
+
+  const refreshConcepts = async () => {
+    const concepts = await fetchConcepts();
+    if (concepts.length === 0) throw new Error('Firebase no devolvió conceptos');
+    set({ concepts });
+    writeJson(CONCEPTS_FILE, concepts);
+  };
+
+  const pass = (changes: Partial<GameState>) => set({ ...changes, ready: false, step: get().step + 1 });
+
   return {
-    ...initialState,
+    concepts: [],
+    history: [],
+    seen: {},
+    players: [],
+    phase: 'lobby',
+    step: 0,
+    ready: false,
+    starting: false,
+    chooserIndex: 0,
+    turn: 0,
+    totalTurns: 0,
+    round: null,
+    nextRound: null,
+    changeUsed: false,
+    choice: null,
+    guesses: [],
+    results: [],
+    recentCategories: [],
 
-    initializeAssets: async () => {
-      console.log('🚀 Iniciando carga de assets...');
-      set({ isLoading: true });
-
-      // Esperar mínimo 3 segundos
-      await new Promise(resolve => setTimeout(resolve, 3000));
-
-      // Intentar cargar conceptos (sin bloquear si falla)
-      try {
-        const concepts = await fetchConceptNames();
-        console.log('✅ Conceptos cargados exitosamente:', concepts.length);
-        set({ allConcepts: concepts });
-      } catch (error) {
-        console.log('⚠️ Error cargando conceptos (continuando sin conceptos):', error);
-        set({ allConcepts: [] });
-      }
-      
-      // SIEMPRE avanzar después de 3 segundos
-      console.log('🎯 Transicionando a la pantalla de inicio...');
-      set({ isLoading: false, gamePhase: 'lobby' });
-      console.log('✅ Transición completada');
+    load: async () => {
+      const [cached, saved] = await Promise.all([
+        readJson<Concept[]>(CONCEPTS_FILE),
+        readJson<string[] | { history: string[]; seen: Record<string, string[]> }>(HISTORY_FILE),
+      ]);
+      if (cached?.length) set({ concepts: cached });
+      // La versión anterior guardaba solo la lista de ids
+      if (Array.isArray(saved)) set({ history: saved });
+      else if (saved) set({ history: saved.history ?? [], seen: saved.seen ?? {} });
+      refreshConcepts().catch(() => {}); // Sin conexión se juega con lo guardado
     },
 
     addPlayer: (name) => {
-      if (get().players.length >= 10) return;
-      
-      // Obtener colores ya asignados para evitar duplicados
-      const usedColors = get().players.map(p => p.color);
-      
-      // Filtrar colores disponibles (no usados)
-      const availableColors = PLAYER_COLORS.filter(color => !usedColors.includes(color));
-      
-      // Si no hay colores disponibles, usar todos los colores
-      const colorPool = availableColors.length > 0 ? availableColors : PLAYER_COLORS;
-      
-      // Seleccionar color aleatorio
-      const randomColor = colorPool[Math.floor(Math.random() * colorPool.length)];
-      
-      const newPlayer: Player = { id: `player-${Date.now()}`, name, score: 0, color: randomColor };
-      set((state) => ({ players: [...state.players, newPlayer] }));
+      const { players } = get();
+      const clean = name.trim();
+      if (!clean || players.length >= MAX_PLAYERS) return;
+      const color = PLAYER_COLORS.find(c => !players.some(p => p.color === c)) ?? PLAYER_COLORS[0];
+      const id = `p${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      set({ players: [...players, newPlayer(id, clean, color)] });
     },
 
-    removePlayer: (id) => {
-      set((state) => ({ players: state.players.filter((p) => p.id !== id) }));
+    removePlayer: (id) => set({ players: get().players.filter(p => p.id !== id) }),
+
+    movePlayer: (index, direction) => {
+      const players = [...get().players];
+      const target = index + direction;
+      if (!players[index] || !players[target]) return;
+      [players[index], players[target]] = [players[target], players[index]];
+      set({ players });
     },
 
-    updatePlayerColor: (playerId: string, color: string) => {
-      set((state) => ({
-        players: state.players.map(player =>
-          player.id === playerId ? { ...player, color } : player
-        )
-      }));
+    cycleColor: (id) => {
+      const { players } = get();
+      const current = PLAYER_COLORS.indexOf(players.find(p => p.id === id)?.color ?? '');
+      const order = PLAYER_COLORS.map((_, i) => PLAYER_COLORS[(current + 1 + i) % PLAYER_COLORS.length]);
+      const color = order.find(c => !players.some(p => p.color === c));
+      if (color) set({ players: players.map(p => (p.id === id ? { ...p, color } : p)) });
     },
 
     startGame: async () => {
-      const { players, allConcepts } = get();
-      if (players.length < 2 || allConcepts.length === 0) return;
-
-      set({ isLoading: true }); // Activar el estado de carga
-      
-      const roundsPerPlayer = players.length >= 6 ? 2 : 3;
-      
-      // La preparación de imágenes ocurre primero
-      const newConcept = getNewRandomConcept();
-      await prepareConceptImages(newConcept);
-      
-      // Una vez que las imágenes están listas, se transiciona
-      set({
-        gamePhase: 'turn_selection',
-        jetIndex: 0,
-        turnCount: 1,
-        totalTurns: players.length * roundsPerPlayer,
-        isLoading: false, // Desactivar la carga al final
-        usedConcepts: [newConcept],
-      });
-    },
-
-    setJetSelection: (image: any) => {
-      const { currentImages } = get();
-      
-      // Reordenar las imágenes aleatoriamente para evitar que los votantes
-      // puedan deducir la posición de la imagen elegida por el JET
-      const shuffledImages = [...currentImages].sort(() => 0.5 - Math.random());
-      
-      set({
-        jetSelection: image,
-        currentImages: shuffledImages, // Imágenes reordenadas
-        gamePhase: 'guessing',
-      });
-    },
-
-    addGuess: (playerId: string, image: any) => {
-      const newGuess: Guess = { playerId, image };
-      const { players, jetIndex, jetSelection, guesses } = get();
-      const voters = players.filter((_, index) => index !== jetIndex);
-      const updatedGuesses = [...guesses, newGuess];
-      
-      set({ guesses: updatedGuesses });
-
-      if (updatedGuesses.length === voters.length) {
-        // Todos han votado, calcular puntos y revelar
-        let jetGainedPoints = false;
-        
-        const updatedPlayers = players.map(p => {
-          if (p.id !== players[jetIndex].id) {
-            const guess = updatedGuesses.find(g => g.playerId === p.id);
-            if (guess && guess.image === jetSelection) {
-              jetGainedPoints = true;
-              return { ...p, score: p.score + 3 };
-            }
-          }
-          return p;
+      const { players, starting } = get();
+      if (starting || players.length < MIN_PLAYERS) return true;
+      set({ starting: true });
+      try {
+        if (get().concepts.length === 0) await refreshConcepts();
+        useSettingsStore.getState().update({ lastPlayers: players.map(({ name, color }) => ({ name, color })) });
+        playRound(prepareRound([]));
+        pass({
+          players: get().players.map(resetPlayer),
+          phase: 'choosing',
+          chooserIndex: Math.floor(Math.random() * players.length),
+          turn: 1,
+          totalTurns: players.length * roundsPerPlayer(players.length),
+          changeUsed: false,
+          choice: null,
+          guesses: [],
+          results: [],
         });
-
-        if (jetGainedPoints) {
-          const jetPlayer = updatedPlayers.find(p => p.id === players[jetIndex].id);
-          if(jetPlayer) {
-            jetPlayer.score += 1;
-          }
-        }
-        
-        set({ players: updatedPlayers, gamePhase: 'reveal' });
+        return true;
+      } catch {
+        return false;
+      } finally {
+        set({ starting: false });
       }
     },
 
-    nextTurn: async () => {
-      const { turnCount, totalTurns, players, jetIndex } = get();
-      set({ isLoading: true });
+    beginStep: (step) => {
+      if (step === get().step) set({ ready: true });
+    },
 
-      if (turnCount >= totalTurns) {
-        set({ gamePhase: 'final_results', isLoading: false });
+    choose: (step, option) => {
+      const s = get();
+      if (s.step !== step || s.phase !== 'choosing' || !s.ready || !s.round) return;
+      // Se barajan para que la posición no delate la elección
+      pass({ phase: 'guessing', choice: option, round: { ...s.round, options: shuffle(s.round.options) } });
+    },
+
+    addGuess: (step, guess) => {
+      const s = get();
+      if (s.step !== step || s.phase !== 'guessing' || !s.ready || !s.choice) return;
+      const guesser = s.players[holderIndex(s)];
+      const guesses = [...s.guesses, { ...guess, playerId: guesser.id, double: guess.double && !guesser.doubleUsed }];
+      if (guesses.length < s.players.length - 1) {
+        pass({ guesses });
         return;
       }
-
-      set({
-        jetIndex: (jetIndex + 1) % players.length,
-        turnCount: turnCount + 1,
-        gamePhase: 'turn_selection',
-      });
-      
-      const newConcept = getNewRandomConcept();
-      await prepareConceptImages(newConcept);
-      set({ isLoading: false });
+      pass({ guesses, phase: 'reveal', ...scoreRound(s.players, s.chooserIndex, s.choice.uri, guesses) });
     },
 
-    resetGame: (keepPlayers = false) => {
-      const { players } = get();
-      const resetPlayers = players.map(p => ({ ...p, score: 0 }));
-      set({
-        ...initialState,
-        players: keepPlayers ? resetPlayers : [],
-        gamePhase: 'lobby', // Vuelve al lobby, no a inicializar
-        isLoading: false,
-        allConcepts: get().allConcepts, // Conserva los conceptos ya cargados
-        conceptImageCache: get().conceptImageCache, // Conserva el cache
-        usedConcepts: [], // Limpiar conceptos usados
-      });
-    },
-
-    playAgain: async () => {
-      const { players, allConcepts } = get();
-      if (players.length < 2 || allConcepts.length === 0) return;
-
-      set({ isLoading: true });
-      const resetedPlayers = players.map(p => ({ ...p, score: 0 }));
-      const roundsPerPlayer = players.length >= 6 ? 2 : 3;
-      
-      const newConcept = getNewRandomConcept();
-      await prepareConceptImages(newConcept);
-      
-      set({
-        players: resetedPlayers,
-        gamePhase: 'turn_selection',
-        jetIndex: 0,
-        turnCount: 1,
-        totalTurns: players.length * roundsPerPlayer,
-        isLoading: false,
-        usedConcepts: [newConcept], // Iniciar con el primer concepto
-      });
-    },
-
-    refreshImages: async () => {
-      const { currentConcept, hasChangedImages, hasChangedConcept, conceptImageCache, currentImages } = get();
-      // Si ya se usó algún cambio (imágenes o concepto), no permitir otro
-      if (!currentConcept || hasChangedImages || hasChangedConcept) return;
-    
-      const imagesForConcept = conceptImageCache[currentConcept] || [];
-      const currentImageUris = new Set(currentImages.map(img => img.uri));
-    
-      // Filtrar el pool para excluir las imágenes actuales
-      const availableImages = imagesForConcept.filter(url => !currentImageUris.has(url));
-    
-      let newImageUrls;
-      // Si hay suficientes imágenes nuevas, tomarlas de ahí. Si no, usar todo el pool barajado.
-      if (availableImages.length >= 4) {
-        console.log(`Refrescando con ${availableImages.length} imágenes disponibles.`);
-        newImageUrls = shuffleAndPick(availableImages, 4);
-      } else {
-        console.warn(`No hay suficientes imágenes nuevas. Usando el pool completo de ${imagesForConcept.length} como fallback.`);
-        newImageUrls = shuffleAndPick(imagesForConcept, 4);
+    nextTurn: (step) => {
+      const s = get();
+      if (s.step !== step || s.phase !== 'reveal' || !s.ready) return;
+      if (s.turn >= s.totalTurns) {
+        pass({ phase: 'final' });
+        return;
       }
-    
-      const formattedImages = newImageUrls.map(url => ({ uri: url }));
-    
-      set({ 
-        currentImages: formattedImages,
-        hasChangedImages: true,
-        hasChangedConcept: true // Bloquear también el cambio de concepto
+      playRound(s.nextRound ?? prepareRound([]));
+      pass({
+        phase: 'choosing',
+        chooserIndex: (s.chooserIndex + 1) % s.players.length,
+        turn: s.turn + 1,
+        changeUsed: false,
+        choice: null,
+        guesses: [],
+        results: [],
       });
     },
 
-    changeConcept: async () => {
-      const { hasChangedConcept, hasChangedImages } = get();
-      // Si ya se usó algún cambio, no permitir otro
-      if (hasChangedConcept || hasChangedImages) return;
-
-      const newConcept = getNewRandomConcept();
-      // Se prepara el nuevo concepto. Esto resetea los flags a false.
-      await prepareConceptImages(newConcept);
-      // Se setean inmediatamente a true para bloquear cualquier otro cambio en este turno.
-      set({ hasChangedConcept: true, hasChangedImages: true });
+    changeImages: () => {
+      const { round, changeUsed, phase, seen } = get();
+      if (!round || changeUsed || phase !== 'choosing') return;
+      const next = { ...round, options: pickOptions(round.concept, seen[round.concept.id] ?? []) };
+      prefetch(next.options);
+      set({ round: next, changeUsed: true, seen: markSeen(seen, next) });
+      writeJson(HISTORY_FILE, { history: get().history, seen: get().seen });
     },
+
+    changeConcept: () => {
+      const { round, nextRound, changeUsed, phase } = get();
+      if (!round || changeUsed || phase !== 'choosing') return;
+      set({ changeUsed: true });
+      playRound(nextRound ?? prepareRound([round.concept.id]));
+    },
+
+    leaveGame: (keepPlayers) => set({
+      players: keepPlayers ? get().players.map(resetPlayer) : [],
+      phase: 'lobby',
+      step: get().step + 1,
+      ready: false,
+      round: null,
+      choice: null,
+      guesses: [],
+      results: [],
+    }),
   };
-}); 
+});

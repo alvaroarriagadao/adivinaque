@@ -1,0 +1,64 @@
+import React, { useCallback, useEffect } from 'react';
+import { Alert, BackHandler, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import Animated, { BounceInDown, Easing, ZoomIn, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Button from '../ui/Button';
+import Logo from '../ui/Logo';
+import Screen from '../ui/Screen';
+import { SoundButton } from '../ui/TopBar';
+import { C, FONT } from '../ui/theme';
+
+const HomeScreen = ({ navigation }: { navigation: any }) => {
+  const { width, height } = useWindowDimensions();
+  const logo = Math.round(Math.min(width * 0.86, height * 0.42));
+  const reduced = useReducedMotion();
+  const sway = useSharedValue(-1);
+
+  useEffect(() => {
+    if (!reduced) sway.value = withRepeat(withTiming(1, { duration: 2600, easing: Easing.inOut(Easing.sin) }), -1, true);
+  }, [reduced]);
+  const swaying = useAnimatedStyle(() => ({ transform: [{ rotate: `${reduced ? 0 : sway.value * 4}deg` }] }));
+
+  useFocusEffect(useCallback(() => {
+    const back = BackHandler.addEventListener('hardwareBackPress', () => {
+      Alert.alert('Salir', '¿Quieres cerrar Adivina qué?', [
+        { text: 'Seguir jugando', style: 'cancel' },
+        { text: 'Salir', style: 'destructive', onPress: () => BackHandler.exitApp() },
+      ]);
+      return true;
+    });
+    return () => back.remove();
+  }, []));
+
+  return (
+    <Screen color={C.yellow} darkText>
+      <View style={styles.top}><SoundButton /></View>
+      <View style={styles.stage}>
+        <Animated.View entering={BounceInDown.duration(700)}>
+          <Text style={styles.title} accessibilityRole="header">¡Adivina{'\n'}qué!</Text>
+        </Animated.View>
+        <Animated.View entering={ZoomIn.springify().damping(11)}>
+          <Animated.View style={swaying}><Logo size={logo} border={6} /></Animated.View>
+        </Animated.View>
+        <Text style={styles.subtitle}>¿Conoces bien a tus amigos?</Text>
+      </View>
+      <View style={styles.buttons}>
+        <Button label="Jugar" icon="play" onPress={() => navigation.navigate('Lobby')} color={C.red} textColor={C.white} />
+        <Button label="Cómo se juega" onPress={() => navigation.navigate('Rules')} color={C.bone} small />
+      </View>
+    </Screen>
+  );
+};
+
+const styles = StyleSheet.create({
+  top: { alignItems: 'flex-end', paddingVertical: 8 },
+  stage: { flex: 1, alignItems: 'center', justifyContent: 'space-evenly' },
+  title: {
+    fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 60, lineHeight: 62, paddingTop: 8, color: C.white, textAlign: 'center',
+    textShadowColor: C.ink, textShadowOffset: { width: 0, height: 6 }, textShadowRadius: 1,
+  },
+  subtitle: { fontFamily: FONT.bold, fontSize: 18, color: C.ink, textAlign: 'center' },
+  buttons: { gap: 12, width: '100%', maxWidth: 420, alignSelf: 'center' },
+});
+
+export default HomeScreen;

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión de conceptos</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 0 auto; max-width: 1200px; padding: 24px 24px 120px; color: #1e2a3e; background: #fff; }
+  h1 { margin: 0; font-size: 40px; line-height: 1.1; } h2 { margin: 36px 0 12px; font-size: 24px; } small { font-weight: 400; color: #5b6675; }
+  .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .carta { font: inherit; color: inherit; padding: 0 0 8px; border: 3px solid #e1e5eb; border-radius: 14px; background: #fff; overflow: hidden; cursor: pointer; }
+  .carta img { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 6px; }
+  .carta.alerta { border-color: #f59e0b; }
+  .carta[aria-pressed="true"] { border-color: #dc2626; } .carta[aria-pressed="true"] img { opacity: .3; }
+  .carta:focus-visible { outline: 3px solid #5d5fef; }
+  footer { position: fixed; inset: auto 0 0; padding: 14px 24px; background: #1e2a3e; color: #fff; }
+  code { user-select: all; word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>Revisión de conceptos</h1>
+<p>{{RESUMEN}}. Toca las que no te gusten.</p>
+{{BLOQUES}}
+<footer id="pie">Ninguna rechazada</footer>
+<script>
+  const pie = document.getElementById('pie');
+  document.querySelectorAll('.carta').forEach(c => c.addEventListener('click', () => {
+    c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true');
+    const ids = [...document.querySelectorAll('.carta[aria-pressed="true"]')].map(x => x.dataset.id);
+    pie.textContent = ids.length ? `${ids.length} rechazadas. Para rehacerlas: ` : 'Ninguna rechazada';
+    if (ids.length) {
+      const cmd = document.createElement('code');
+      cmd.textContent = `python3 tools/conceptos/generar.py --rehacer ${ids.join(',')}`;
+      pie.append(cmd);
+    }
+  }));
+</script>
+</body>
+</html>
