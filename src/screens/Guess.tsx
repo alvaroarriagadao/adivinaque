@@ -68,7 +68,7 @@ const GuessScreen = ({ onExit }: { onExit: () => void }) => {
   return (
     <Screen color={guesser.color}>
       <GameBar onExit={onExit} />
-      <Text style={[T.question, { marginTop: 4 }, guesser.name.length + chooser.name.length > 11 && styles.longTitle]} numberOfLines={1} adjustsFontSizeToFit>{guesser.name}, ¿qué eligió {chooser.name}?</Text>
+      <Text style={[T.question, { marginTop: 4 }, guesser.name.length + chooser.name.length > 11 && styles.longTitle]} numberOfLines={2} adjustsFontSizeToFit>{guesser.name}, ¿qué eligió {chooser.name}?</Text>
       <Text style={[T.strong, { marginBottom: 6 }]} numberOfLines={1} adjustsFontSizeToFit>{round.concept.pregunta}</Text>
       <SpeedBar startedAt={startedAt} />
       <CardGrid
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   speedTrack: { ...StyleSheet.absoluteFillObject, borderRadius: 13, borderWidth: 2, borderColor: C.ink, backgroundColor: C.bone, overflow: 'hidden' },
   speedFill: { height: '100%', backgroundColor: C.yellow },
   speedText: { fontFamily: FONT.bold, fontSize: 13, lineHeight: 18, color: C.ink, textAlign: 'center' },
-  longTitle: { fontSize: 19, lineHeight: 28 },
+  longTitle: { fontSize: 19, lineHeight: 25 },
   actions: { gap: 8, marginTop: 10 },
 });
 

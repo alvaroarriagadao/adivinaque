@@ -69,7 +69,7 @@ const PassScreen = () => {
           ) : (
             <>
               <Animated.Text entering={FadeIn.duration(250)} style={T.strong}>{copy.title}</Animated.Text>
-              <Animated.Text entering={ZoomIn.springify().damping(9)} style={[styles.name, player.name.length > 8 && styles.longName]} numberOfLines={1} adjustsFontSizeToFit>{player.name}</Animated.Text>
+              <Animated.Text entering={ZoomIn.springify().damping(9)} style={[styles.name, player.name.length > 8 && styles.longName, player.name.length > 14 && styles.longestName]} numberOfLines={player.name.includes(' ') ? 2 : 1} adjustsFontSizeToFit>{player.name}</Animated.Text>
               <Text style={T.body}>{copy.body}</Text>
             </>
           )}
@@ -86,7 +86,8 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 22 },
   text: { alignItems: 'center', minHeight: 130, width: '100%' },
   name: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 52, lineHeight: 62, paddingTop: 8, color: C.white, textAlign: 'center', ...titleShadow, textShadowOffset: { width: 0, height: 5 } },
-  longName: { fontSize: 38, lineHeight: 48 },
+  longName: { fontSize: 38, lineHeight: 46 },
+  longestName: { fontSize: 30, lineHeight: 37 },
 });
 
 export default PassScreen;

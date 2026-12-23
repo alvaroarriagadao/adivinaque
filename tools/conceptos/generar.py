@@ -18,6 +18,7 @@ import sys
 import time
 from pathlib import Path
 
+from cartel import hacer_cartel
 from PIL import Image, ImageDraw
 
 AQUI = Path(__file__).resolve().parent
@@ -33,7 +34,13 @@ class LimiteAlcanzado(Exception):
     pass
 
 
-def armar_prompt(estilo, descripciones):
+class Rechazada(Exception):
+    """El generador no quiso hacer esta imagen."""
+
+
+def armar_prompt(estilo, descripciones, con_texto=False):
+    if len(descripciones) == 1:
+        return f"Imagen cuadrada única: {descripciones[0]}.\n\nEstilo: {estilo.replace('Cada cuadrante es', 'La imagen es')}\nSin marcas de agua ni marcos."
     lista = "\n".join(f"- {p}: {d}." for p, d in zip(POSICIONES, descripciones))
     return (
         "Imagen cuadrada dividida en 4 cuadrantes exactamente iguales (2x2), cada uno con una imagen distinta:\n"
@@ -41,7 +48,8 @@ def armar_prompt(estilo, descripciones):
         f"Estilo de los 4 cuadrantes: {estilo}\n"
         "Mismo encuadre, escala y calidad en los cuatro, para que compitan en igualdad. "
         "Los cuadrantes se dividen justo en la mitad de la imagen y ningún elemento cruza de uno a otro. "
-        "Sin texto, etiquetas, logos, marcas de agua, marcos ni líneas divisorias."
+        + ("Sin más texto que el propio de cada diseño, sin marcas de agua, marcos ni líneas divisorias." if con_texto
+           else "Sin texto, etiquetas, logos, marcas de agua, marcos ni líneas divisorias.")
     )
 
 
@@ -68,6 +76,8 @@ def pedir_imagen(prompt):
         raise FaltaSesion(r["error"])
     if r["tipo"] == "limite":
         raise LimiteAlcanzado(r["error"])
+    if "safety system" in r["error"]:
+        raise Rechazada(r["error"])
     raise RuntimeError(r["error"])
 
 
@@ -97,6 +107,23 @@ def toca_el_borde(im):
     return sum(v < 200 for v in borde) / len(borde) > 0.02
 
 
+def guardar(im, destino):
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    im.save(destino, "WEBP", quality=88)
+
+
+def de_a_una(concepto, estilos, salida, tanda):
+    """Si rechazan la cuadrícula, pide cada imagen aparte; la que vuelvan a rechazar queda como cartel con su nombre."""
+    for n in tanda:
+        nombre, descripcion = concepto["opciones"][n - 1]
+        try:
+            im = pedir_imagen(armar_prompt(estilos[concepto["estilo"]], [descripcion])).resize((LADO, LADO), Image.LANCZOS)
+        except Rechazada:
+            print(f"    {nombre}: rechazada, queda como cartel")
+            im = hacer_cartel(nombre)
+        guardar(im, ruta(salida, concepto, n))
+
+
 def ruta(salida, concepto, n):
     return salida / concepto["id"] / f"{n:02d}.webp"
 
@@ -104,18 +131,26 @@ def ruta(salida, concepto, n):
 def generar_concepto(concepto, estilos, salida, args):
     total = len(concepto["opciones"])
     pendientes = [n for n in range(1, total + 1) if not ruta(salida, concepto, n).exists()]
+    if concepto["estilo"] == "cartel":
+        for n in pendientes:
+            guardar(hacer_cartel(*concepto["opciones"][n - 1]), ruta(salida, concepto, n))
+        return
     tandas = [pendientes[i:i + 4] for i in range(0, len(pendientes), 4)][:args.cuadriculas]
     for tanda in tandas:
         # La cuadrícula siempre lleva 4: si faltan, se completa con otras y se descartan.
         relleno = [n for n in range(1, total + 1) if n not in tanda][:4 - len(tanda)]
         numeros = tanda + relleno
         print(f"  {concepto['nombre']}: imágenes {', '.join(map(str, tanda))}")
-        prompt = armar_prompt(estilos[concepto["estilo"]], [concepto["opciones"][n - 1][1] for n in numeros])
-        im = imagen_simulada(numeros) if args.simular else pedir_imagen(prompt)
+        prompt = armar_prompt(estilos[concepto["estilo"]], [concepto["opciones"][n - 1][1] for n in numeros],
+                              con_texto=concepto["estilo"] == "logo")
+        try:
+            im = imagen_simulada(numeros) if args.simular else pedir_imagen(prompt)
+        except Rechazada:
+            print("    cuadrícula rechazada, pido las imágenes por separado")
+            de_a_una(concepto, estilos, salida, tanda)
+            continue
         for n, pieza in zip(tanda, cortar(im)):
-            destino = ruta(salida, concepto, n)
-            destino.parent.mkdir(parents=True, exist_ok=True)
-            pieza.save(destino, "WEBP", quality=88)
+            guardar(pieza, ruta(salida, concepto, n))
 
 
 def escribir_revision(conceptos, salida):

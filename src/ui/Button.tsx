@@ -48,7 +48,7 @@ const Button: React.FC<Props> = ({ label, onPress, color = C.yellow, textColor =
         <Animated.View style={[styles.face, small && styles.faceSmall, { backgroundColor: color }, face]}>
           <View style={styles.shine} />
           {icon && <Feather name={icon} size={small ? 17 : 22} color={textColor} />}
-          <Text style={[styles.label, small && styles.labelSmall, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+          <Text style={[styles.label, label.length > 24 && styles.labelLong, small && styles.labelSmall, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
             {label}
           </Text>
         </Animated.View>
@@ -68,6 +68,7 @@ const styles = StyleSheet.create({
   faceSmall: { minHeight: 48, borderRadius: 16, paddingHorizontal: 6, gap: 6 },
   shine: { position: 'absolute', top: 4, left: 10, right: 10, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.35)' },
   label: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 22, lineHeight: 28, paddingTop: 5, flexShrink: 1 },
+  labelLong: { fontSize: 15, lineHeight: 21 },
   labelSmall: { fontSize: 14, lineHeight: 20, paddingTop: 4 },
 });
 

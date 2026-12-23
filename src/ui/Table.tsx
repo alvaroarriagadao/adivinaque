@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
-import { Player } from '../game/logic';
+import { Player, playerTags } from '../game/logic';
 import Logo from './Logo';
 import { C, FONT, OUTLINE } from './theme';
 
@@ -14,14 +14,14 @@ interface Props {
 
 const seatAngle = (index: number, count: number) => -Math.PI / 2 + (index / count) * Math.PI * 2;
 
-const Seat = ({ player, size, x, y, active }: { player: Props['players'][number]; size: number; x: number; y: number; active: boolean }) => {
+const Seat = ({ tag, color, size, x, y, active }: { tag: string; color: string; size: number; x: number; y: number; active: boolean }) => {
   const scale = useSharedValue(1);
   useEffect(() => { scale.value = withSpring(active ? 1.28 : 1, { damping: 9, stiffness: 200 }); }, [active]);
   const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
   return (
-    <Animated.View style={[styles.seat, { left: x - size / 2, top: y - size / 2, width: size, height: size, borderRadius: size / 2, backgroundColor: player.color }, active && styles.seatActive, style]}>
+    <Animated.View style={[styles.seat, { left: x - size / 2, top: y - size / 2, width: size, height: size, borderRadius: size / 2, backgroundColor: color }, active && styles.seatActive, style]}>
       <Text style={[styles.initial, { fontSize: size * 0.4, lineHeight: size * 0.54, paddingTop: size * 0.08 }]} numberOfLines={1}>
-        {player.name.slice(0, 2)}
+        {tag}
       </Text>
     </Animated.View>
   );
@@ -52,6 +52,7 @@ const Table: React.FC<Props> = ({ players, size, active, passFrom }) => {
     return { transform: [{ translateX: Math.cos(angle) * inner }, { translateY: Math.sin(angle) * inner }, { rotate: `${angle + Math.PI / 2}rad` }] };
   });
 
+  const tags = playerTags(players);
   const logo = Math.round(size * 0.62);
 
   return (
@@ -59,7 +60,7 @@ const Table: React.FC<Props> = ({ players, size, active, passFrom }) => {
       <View style={styles.logo}><Logo size={logo} /></View>
       {players.map((player, i) => {
         const angle = seatAngle(i, count);
-        return <Seat key={player.id} player={player} size={seat} active={i === active} x={center + Math.cos(angle) * ring} y={center + Math.sin(angle) * ring} />;
+        return <Seat key={player.id} tag={tags[player.id]} color={player.color} size={seat} active={i === active} x={center + Math.cos(angle) * ring} y={center + Math.sin(angle) * ring} />;
       })}
       {moving && (
         <Animated.View style={[styles.phone, { left: center - 11, top: center - 17 }, phone]}>

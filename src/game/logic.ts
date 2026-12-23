@@ -60,6 +60,7 @@ export const POINTS = {
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 10;
+export const MAX_NAME = 20;
 export const OPTIONS_PER_ROUND = 4;
 
 const SPEED_FULL_MS = 3000;
@@ -70,6 +71,36 @@ const MAX_COUNTED_MS = 60000;
 export const newPlayer = (id: string, name: string, color: string): Player => ({
   id, name, color, score: 0, hits: 0, guesses: 0, streak: 0, timeMs: 0, doubleUsed: false, knownBy: 0, knows: {},
 });
+
+/**
+ * Dos letras para el círculo de cada jugador: nombre y apellido, o el comienzo del nombre.
+ * Si se repiten ("Felipe Pérez" y "Felipe Pilsen"), usa la primera letra en que se distinguen.
+ */
+export const playerTags = (players: Pick<Player, 'id' | 'name'>[]): Record<string, string> => {
+  const items = players.map(p => {
+    const words = p.name.trim().toUpperCase().split(/\s+/);
+    const letters = Array.from(words.join(''));
+    const last = Array.from(words[words.length - 1]);
+    return { id: p.id, letters, base: letters[0] + (words.length > 1 ? last[0] : letters[1] ?? '') };
+  });
+  const tags: Record<string, string> = {};
+  const used = new Set<string>();
+  const take = (id: string, tag: string) => { tags[id] = tag; used.add(tag); };
+
+  items.filter(a => items.every(b => b === a || b.base !== a.base)).forEach(a => take(a.id, a.base));
+  for (const item of items) {
+    if (tags[item.id]) continue;
+    const rivals = items.filter(b => b !== item && b.base === item.base);
+    const options = item.letters
+      .filter((letter, i) => i > 0 && rivals.every(r => r.letters[i] !== letter))
+      .map(letter => item.letters[0] + letter);
+    const free = [...options, item.base].find(tag => !used.has(tag));
+    let number = 1;
+    while (used.has(item.letters[0] + number)) number++;
+    take(item.id, free ?? item.letters[0] + number);
+  }
+  return tags;
+};
 
 export const resetPlayer = (p: Player): Player => newPlayer(p.id, p.name, p.color);
 
@@ -243,7 +274,9 @@ export const DECKS: Deck[] = [
   { id: 'comida', label: 'Comida', categories: ['comida'] },
   { id: 'lugares', label: 'Casa y lugares', categories: ['hogar', 'lugares'] },
   { id: 'accion', label: 'Motores y aventura', categories: ['vehiculos', 'experiencias', 'deportes'] },
-  { id: 'pantalla', label: 'Series y humor', categories: ['entretencion', 'humor'] },
+  { id: 'musica', label: 'Música', categories: ['musica'] },
+  { id: 'pantalla', label: 'Series, cine y anime', categories: ['entretencion', 'series', 'anime', 'cine'] },
+  { id: 'humor', label: 'Humor', categories: ['humor'] },
   { id: 'natura', label: 'Animales y arte', categories: ['animales', 'naturaleza', 'arte'] },
 ];
 

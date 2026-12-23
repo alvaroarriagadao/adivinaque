@@ -1,7 +1,9 @@
 {
   "estilos": {
     "objeto": "Fotografía de producto realista y nítida, luz de estudio suave, sombra tenue bajo el objeto, fondo blanco puro continuo. El objeto va centrado y completo, ocupa cerca del 75% de su cuadrante y deja margen blanco por los cuatro lados.",
-    "escena": "Fotografía realista de alta calidad, luz natural atractiva, colores vivos. La escena llena por completo su cuadrante, con el elemento principal centrado."
+    "escena": "Fotografía realista de alta calidad, luz natural atractiva, colores vivos. La escena llena por completo su cuadrante, con el elemento principal centrado.",
+    "logo": "Cada cuadrante es el logotipo o emblema más reconocible, fiel al original en forma, tipografía y colores, grande y centrado con margen, sobre un fondo liso del color que mejor le quede. Las palabras entre comillas se escriben con ortografía exacta, incluidas tildes. Si no recuerdas el logotipo, escribe el nombre completo con letras grandes, legibles y con el carácter de la obra. Sin personas ni rostros.",
+    "personaje": "Ilustración a color fiel al diseño original y reconocible del personaje, trazo limpio de animación o cómic, nunca fotografía ni parecido con actores reales. Personaje centrado, visible al menos hasta la cintura, sobre un fondo simple y colorido. Apto para todo público."
   },
   "conceptos": [
     {
@@ -362,6 +364,366 @@
         ["Casa embrujada", "mansión embrujada de noche con neblina"],
         ["Globo", "globo aerostático al amanecer sobre valles"],
         ["Tirolesa", "persona en tirolesa sobre la selva"]
+      ]
+    },
+    {
+      "id": "banda_rock", "nombre": "Banda de rock", "categoria": "musica", "estilo": "logo",
+      "pregunta": "¿A qué banda de rock irías a ver?",
+      "opciones": [
+        ["Queen", "logotipo oficial de la banda Queen, con el escudo de leones, cangrejo, hadas y fénix y la palabra «Queen»"],
+        ["AC/DC", "logotipo oficial de la banda AC/DC, letras góticas rojas con el rayo en medio"],
+        ["Metallica", "logotipo oficial de la banda Metallica, con la M y la A finales en punta"],
+        ["Guns N' Roses", "logotipo oficial de la banda Guns N' Roses, círculo dorado con dos pistolas y rosas"],
+        ["The Rolling Stones", "logotipo oficial de The Rolling Stones, la boca roja con la lengua afuera"],
+        ["Nirvana", "logotipo oficial de la banda Nirvana, carita amarilla sonriente con ojos de X y la lengua afuera y la palabra «NIRVANA»"],
+        ["Pink Floyd", "logotipo oficial de Pink Floyd, el prisma triangular con el rayo de luz y el arcoíris sobre negro"],
+        ["The Beatles", "logotipo oficial de The Beatles, letras negras con la T alargada hacia abajo"],
+        ["Kiss", "logotipo oficial de la banda KISS, letras con las dos S en forma de rayo"],
+        ["Iron Maiden", "logotipo oficial de la banda Iron Maiden, letras rojas angulosas con borde blanco"],
+        ["Ramones", "logotipo oficial de la banda Ramones, sello circular con águila y la palabra «RAMONES»"],
+        ["Led Zeppelin", "logotipo oficial de la banda Led Zeppelin, letras con su tipografía clásica y los cuatro símbolos"]
+      ]
+    },
+    {
+      "id": "rock_latino", "nombre": "Rock latino", "categoria": "musica", "estilo": "logo",
+      "pregunta": "¿Qué banda en español te sabes completa?",
+      "opciones": [
+        ["Soda Stereo", "logotipo oficial de la banda argentina «Soda Stereo»"],
+        ["Los Prisioneros", "logotipo oficial de la banda chilena «Los Prisioneros»"],
+        ["Maná", "logotipo oficial de la banda mexicana «Maná»"],
+        ["Enanitos Verdes", "logotipo oficial de la banda argentina «Enanitos Verdes»"],
+        ["Los Fabulosos Cadillacs", "logotipo oficial de la banda argentina «Los Fabulosos Cadillacs»"],
+        ["Café Tacvba", "logotipo oficial de la banda mexicana «Café Tacvba»"],
+        ["La Ley", "logotipo oficial de la banda chilena «La Ley»"],
+        ["Los Bunkers", "logotipo oficial de la banda chilena «Los Bunkers»"],
+        ["Los Tres", "logotipo oficial de la banda chilena «Los Tres»"],
+        ["Héroes del Silencio", "logotipo oficial de la banda española «Héroes del Silencio»"],
+        ["Hombres G", "logotipo oficial de la banda española «Hombres G»"],
+        ["Caifanes", "logotipo oficial de la banda mexicana «Caifanes»"]
+      ]
+    },
+    {
+      "id": "banda_2000", "nombre": "Banda de los 2000", "categoria": "musica", "estilo": "logo",
+      "pregunta": "¿Qué banda de los 2000 pondrías a todo volumen?",
+      "opciones": [
+        ["Linkin Park", "logotipo oficial de la banda Linkin Park, con el nombre «LINKIN PARK» y el emblema LP"],
+        ["Green Day", "logotipo oficial de la banda «Green Day», con la granada en forma de corazón"],
+        ["Blink-182", "logotipo oficial de la banda «blink-182», con la carita sonriente de ojos de X y flechas"],
+        ["My Chemical Romance", "logotipo oficial de la banda «My Chemical Romance»"],
+        ["Coldplay", "logotipo oficial de la banda «Coldplay»"],
+        ["Red Hot Chili Peppers", "logotipo oficial de Red Hot Chili Peppers, asterisco rojo de ocho puntas con el nombre alrededor"],
+        ["Evanescence", "logotipo oficial de la banda «Evanescence»"],
+        ["System of a Down", "logotipo oficial de la banda «System of a Down»"],
+        ["Gorillaz", "logotipo oficial de la banda «Gorillaz», letras de grafiti"],
+        ["Arctic Monkeys", "logotipo oficial de la banda «Arctic Monkeys», letras onduladas"],
+        ["The Strokes", "logotipo oficial de la banda «The Strokes»"],
+        ["Foo Fighters", "logotipo oficial de la banda Foo Fighters, círculo con FF y el nombre «FOO FIGHTERS»"]
+      ]
+    },
+    {
+      "id": "grupo_pop", "nombre": "Grupo pop", "categoria": "musica", "estilo": "logo",
+      "pregunta": "¿Con qué grupo pop bailarías?",
+      "opciones": [
+        ["ABBA", "logotipo oficial de el grupo ABBA, con la primera B invertida"],
+        ["Backstreet Boys", "logotipo oficial de el grupo «Backstreet Boys»"],
+        ["Spice Girls", "logotipo oficial de el grupo «Spice Girls»"],
+        ["RBD", "logotipo oficial de el grupo mexicano «RBD» (Rebelde)"],
+        ["BTS", "logotipo oficial de el grupo coreano BTS, dos trapecios y las letras «BTS»"],
+        ["Blackpink", "logotipo oficial de el grupo coreano «BLACKPINK», rosado sobre negro"],
+        ["One Direction", "logotipo oficial de el grupo «One Direction», 1D"],
+        ["Jonas Brothers", "logotipo oficial de el grupo «Jonas Brothers»"],
+        ["Village People", "logotipo oficial de el grupo «Village People»"],
+        ["The Jackson 5", "logotipo oficial de el grupo «The Jackson 5»"],
+        ["Maroon 5", "logotipo oficial de el grupo «Maroon 5»"],
+        ["The Black Eyed Peas", "logotipo oficial de el grupo «The Black Eyed Peas»"]
+      ]
+    },
+    {
+      "id": "artista_ingles", "nombre": "Artista en inglés", "categoria": "musica", "estilo": "cartel",
+      "pregunta": "¿A qué artista le pedirías una canción?",
+      "opciones": [
+        ["Michael Jackson", "🕺"],
+        ["Madonna", "👑"],
+        ["Taylor Swift", "🎸"],
+        ["Beyoncé", "🐝"],
+        ["Elvis Presley", "🎙️"],
+        ["Lady Gaga", "⚡"],
+        ["Eminem", "🎤"],
+        ["Rihanna", "💎"],
+        ["Bob Marley", "🌿"],
+        ["David Bowie", "🪐"],
+        ["Elton John", "🎹"],
+        ["Billie Eilish", "🕷️"]
+      ]
+    },
+    {
+      "id": "artista_latino", "nombre": "Artista latino", "categoria": "musica", "estilo": "cartel",
+      "pregunta": "¿Qué artista latino cantarías en el karaoke?",
+      "opciones": [
+        ["Shakira", "🐺"],
+        ["Bad Bunny", "🐰"],
+        ["Luis Miguel", "☀️"],
+        ["Karol G", "💗"],
+        ["Daddy Yankee", "🔥"],
+        ["Juan Gabriel", "🌹"],
+        ["Rosalía", "🦋"],
+        ["Ricky Martin", "⚽"],
+        ["Mon Laferte", "🥀"],
+        ["Romeo Santos", "💋"],
+        ["Violeta Parra", "🌻"],
+        ["Marc Anthony", "🎺"]
+      ]
+    },
+    {
+      "id": "serie_retro", "nombre": "Serie retro", "categoria": "series", "estilo": "logo",
+      "pregunta": "¿Qué serie antigua volverías a ver?",
+      "opciones": [
+        ["Friends", "logotipo oficial de la serie F·R·I·E·N·D·S con puntos de colores entre las letras"],
+        ["Alf", "logotipo oficial de la serie «ALF», letras de los años 80"],
+        ["El príncipe del rap", "logotipo oficial de la serie «The Fresh Prince of Bel-Air», letras de grafiti"],
+        ["Los expedientes X", "logotipo oficial de la serie «The X-Files», con la X en un círculo"],
+        ["El auto fantástico", "logotipo oficial de la serie «Knight Rider», con el auto negro de luz roja"],
+        ["Baywatch", "logotipo oficial de la serie «Baywatch», con un salvavidas"],
+        ["Los Magníficos", "logotipo oficial de la serie «The A-Team», con la camioneta negra y roja"],
+        ["MacGyver", "logotipo oficial de la serie «MacGyver»"],
+        ["Tres por tres", "logotipo oficial de la serie «Full House», con el puente rojo de fondo"],
+        ["Beverly Hills 90210", "logotipo oficial de la serie «Beverly Hills, 90210»"],
+        ["Hechiceras", "logotipo oficial de la serie «Charmed», con el símbolo de la triqueta"],
+        ["Buffy", "logotipo oficial de la serie «Buffy the Vampire Slayer»"]
+      ]
+    },
+    {
+      "id": "serie_moderna", "nombre": "Serie famosa", "categoria": "series", "estilo": "logo",
+      "pregunta": "¿Qué serie te verías de una sentada?",
+      "opciones": [
+        ["Breaking Bad", "logotipo oficial de la serie Breaking Bad, con los elementos Br y Ba en verde"],
+        ["Game of Thrones", "logotipo oficial de la serie «Game of Thrones», letras de metal"],
+        ["Stranger Things", "logotipo oficial de la serie «Stranger Things», letras rojas de neón sobre negro"],
+        ["La casa de papel", "logotipo oficial de la serie «La casa de papel», con la máscara de bigotes"],
+        ["The Walking Dead", "logotipo oficial de la serie «The Walking Dead»"],
+        ["El juego del calamar", "logotipo oficial de la serie «Squid Game», con círculo, triángulo y cuadrado"],
+        ["Peaky Blinders", "logotipo oficial de la serie «Peaky Blinders», con una boina"],
+        ["Merlina", "logotipo oficial de la serie «Wednesday», letras góticas"],
+        ["The Mandalorian", "logotipo oficial de la serie «The Mandalorian», con el casco plateado"],
+        ["The Last of Us", "logotipo oficial de la serie «The Last of Us»"],
+        ["Vikingos", "logotipo oficial de la serie «Vikings», con la V metálica"],
+        ["Black Mirror", "logotipo oficial de la serie «Black Mirror», vidrio trizado"]
+      ]
+    },
+    {
+      "id": "serie_comedia", "nombre": "Serie de comedia", "categoria": "series", "estilo": "logo",
+      "pregunta": "¿Qué comedia te hace reír más?",
+      "opciones": [
+        ["The Office", "logotipo oficial de la serie «the office»"],
+        ["The Big Bang Theory", "logotipo oficial de la serie «The Big Bang Theory», con un átomo"],
+        ["Malcolm", "logotipo oficial de la serie «Malcolm in the Middle»"],
+        ["How I Met Your Mother", "logotipo oficial de la serie «How I Met Your Mother», con un paraguas amarillo"],
+        ["Two and a Half Men", "logotipo oficial de la serie «Two and a Half Men»"],
+        ["Modern Family", "logotipo oficial de la serie «Modern Family», con marcos de foto"],
+        ["Brooklyn Nine-Nine", "logotipo oficial de la serie «Brooklyn Nine-Nine», letras amarillas con placa policial"],
+        ["Seinfeld", "logotipo oficial de la serie «Seinfeld», letras rojas sobre óvalo amarillo"],
+        ["Casado con hijos", "logotipo oficial de la serie «Casado con hijos»"],
+        ["31 minutos", "logotipo oficial de el noticiero chileno de títeres «31 minutos»"],
+        ["La familia P. Luche", "logotipo oficial de la serie mexicana «La familia P. Luche», con peluche de colores"],
+        ["El chapulín colorado", "logotipo oficial de la serie «El Chapulín Colorado», corazón amarillo con CH rojo"]
+      ]
+    },
+    {
+      "id": "dibujo_clasico", "nombre": "Dibujo animado clásico", "categoria": "series", "estilo": "logo",
+      "pregunta": "¿Con qué dibujo animado almorzarías?",
+      "opciones": [
+        ["Looney Tunes", "logotipo oficial del título de la serie animada «Looney Tunes», con anillos rojos y naranjos"],
+        ["Scooby-Doo", "logotipo oficial del título de la serie animada «Scooby-Doo!», letras con manchas"],
+        ["Tom y Jerry", "logotipo oficial del título de la serie animada «Tom and Jerry»"],
+        ["La Pantera Rosa", "logotipo oficial del título de la serie animada «The Pink Panther»"],
+        ["Los Picapiedra", "logotipo oficial del título de la serie animada «The Flintstones», letras de piedra"],
+        ["Los Supersónicos", "logotipo oficial del título de la serie animada «The Jetsons», letras espaciales"],
+        ["Popeye", "logotipo oficial del título de la serie animada «Popeye», con un ancla"],
+        ["He-Man", "logotipo oficial del título de la serie animada «He-Man and the Masters of the Universe»"],
+        ["Thundercats", "logotipo oficial del título de la serie animada «ThunderCats», emblema del felino en círculo rojo"],
+        ["Las Tortugas Ninja", "logotipo oficial del título de la serie animada «Teenage Mutant Ninja Turtles»"],
+        ["Transformers", "logotipo oficial del título de la serie animada «Transformers», con el emblema robótico"],
+        ["Los Pitufos", "logotipo oficial del título de la serie animada «Los Pitufos», letras azules"]
+      ]
+    },
+    {
+      "id": "dibujo_2000", "nombre": "Dibujo de los 90 y 2000", "categoria": "series", "estilo": "logo",
+      "pregunta": "¿Qué dibujo verías un sábado en la mañana?",
+      "opciones": [
+        ["Las Chicas Superpoderosas", "logotipo oficial del título de la serie animada «The Powerpuff Girls»"],
+        ["El laboratorio de Dexter", "logotipo oficial del título de la serie animada «Dexter's Laboratory»"],
+        ["Coraje, el perro cobarde", "logotipo oficial del título de la serie animada «Courage the Cowardly Dog»"],
+        ["Johnny Bravo", "logotipo oficial del título de la serie animada «Johnny Bravo»"],
+        ["Ed, Edd y Eddy", "logotipo oficial del título de la serie animada «Ed, Edd n Eddy»"],
+        ["Samurai Jack", "logotipo oficial del título de la serie animada «Samurai Jack»"],
+        ["Hora de Aventura", "logotipo oficial del título de la serie animada «Adventure Time», con una espada"],
+        ["Un show más", "logotipo oficial del título de la serie animada «Regular Show»"],
+        ["Ben 10", "logotipo oficial del título de la serie animada «Ben 10», verde y negro"],
+        ["Bob Esponja", "logotipo oficial del título de la serie animada «SpongeBob SquarePants»"],
+        ["Rugrats", "logotipo oficial del título de la serie animada «Rugrats», letras infantiles de colores"],
+        ["Oye Arnold", "logotipo oficial del título de la serie animada «Hey Arnold!»"]
+      ]
+    },
+    {
+      "id": "anime", "nombre": "Anime", "categoria": "anime", "estilo": "logo",
+      "pregunta": "¿Qué anime volverías a ver completo?",
+      "opciones": [
+        ["Dragon Ball Z", "logotipo oficial del título de el anime «Dragon Ball Z»"],
+        ["Naruto", "logotipo oficial del título de el anime «NARUTO», con el remolino"],
+        ["One Piece", "logotipo oficial del título de el anime «ONE PIECE», con la calavera del sombrero de paja"],
+        ["Sailor Moon", "logotipo oficial del título de el anime «Sailor Moon», con una luna"],
+        ["Caballeros del Zodiaco", "logotipo oficial del título de el anime «Saint Seiya», letras metálicas"],
+        ["Supercampeones", "logotipo oficial del título de el anime «Captain Tsubasa», con una pelota"],
+        ["Slam Dunk", "logotipo oficial del título de el anime «SLAM DUNK», con pelota de básquetbol"],
+        ["Evangelion", "logotipo oficial del título de el anime «Neon Genesis Evangelion», letras blancas sobre negro"],
+        ["Death Note", "logotipo oficial del título de el anime «DEATH NOTE», letras góticas"],
+        ["Digimon", "logotipo oficial del título de el anime «Digimon»"],
+        ["Yu-Gi-Oh!", "logotipo oficial del título de el anime «Yu-Gi-Oh!»"],
+        ["Attack on Titan", "logotipo oficial del título de el anime «Attack on Titan», con el escudo de alas"]
+      ]
+    },
+    {
+      "id": "protagonista_anime", "nombre": "Protagonista de anime", "categoria": "anime", "estilo": "personaje",
+      "pregunta": "¿Qué protagonista de anime serías?",
+      "opciones": [
+        ["Goku", "Goku de Dragon Ball con dogi naranjo"],
+        ["Naruto", "Naruto Uzumaki con traje naranjo y bandana"],
+        ["Luffy", "Monkey D. Luffy con sombrero de paja"],
+        ["Sailor Moon", "Sailor Moon con su uniforme de marinera y cetro, pose heroica"],
+        ["Seiya", "Seiya de Pegaso con su armadura"],
+        ["Ash Ketchum", "Ash Ketchum con gorra y una pokébola"],
+        ["Oliver Atom", "Oliver Atom (Tsubasa) de Supercampeones pateando la pelota"],
+        ["Sakura", "Sakura Kinomoto, la cazadora de cartas, con su báculo y Kero"],
+        ["Inuyasha", "Inuyasha con kimono rojo y espada"],
+        ["Hanamichi Sakuragi", "Hanamichi Sakuragi de Slam Dunk con pelo rojo y pelota de básquetbol"],
+        ["Tanjiro", "Tanjiro Kamado con kimono a cuadros verde y negro y katana"],
+        ["Heidi", "Heidi, la niña de los Alpes, con vestido rojo y una cabrita"]
+      ]
+    },
+    {
+      "id": "personaje_one_piece", "nombre": "Personaje de One Piece", "categoria": "anime", "estilo": "personaje",
+      "pregunta": "¿A quién de One Piece subirías a tu barco?",
+      "opciones": [
+        ["Luffy", "Monkey D. Luffy con sombrero de paja, riendo, de One Piece"],
+        ["Zoro", "Roronoa Zoro con pelo verde y tres espadas, de One Piece"],
+        ["Nami", "Nami con pelo naranjo, polera y mapa de navegación, de One Piece"],
+        ["Usopp", "Usopp con nariz larga y resortera, de One Piece"],
+        ["Sanji", "Sanji con traje negro y ceja en espiral, sirviendo un plato, de One Piece"],
+        ["Chopper", "Tony Tony Chopper, el renito con gorro rosado, de One Piece"],
+        ["Robin", "Nico Robin leyendo un libro, ropa de exploradora, de One Piece"],
+        ["Franky", "Franky con pelo celeste, brazos metálicos y pose Súper, de One Piece"],
+        ["Brook", "Brook, el esqueleto con afro, sombrero de copa y violín, de One Piece"],
+        ["Ace", "Portgas D. Ace con sombrero naranjo y fuego en la mano, de One Piece"],
+        ["Shanks", "Shanks el pelirrojo con capa negra, de One Piece"],
+        ["Buggy", "Buggy el payaso pirata con nariz roja, de One Piece"]
+      ]
+    },
+    {
+      "id": "personaje_naruto", "nombre": "Personaje de Naruto", "categoria": "anime", "estilo": "personaje",
+      "pregunta": "¿Qué ninja de Naruto te acompaña a una misión?",
+      "opciones": [
+        ["Naruto", "Naruto Uzumaki sonriendo con traje naranjo"],
+        ["Sasuke", "Sasuke Uchiha con ropa azul y sharingan"],
+        ["Sakura", "Sakura Haruno, pelo rosado, puño en alto"],
+        ["Kakashi", "Kakashi Hatake con máscara y pelo plateado, leyendo"],
+        ["Itachi", "Itachi Uchiha con capa de Akatsuki negra con nubes rojas"],
+        ["Gaara", "Gaara con su calabaza de arena"],
+        ["Hinata", "Hinata Hyuga con chaqueta lila clara"],
+        ["Rock Lee", "Rock Lee con traje verde en pose de combate"],
+        ["Jiraiya", "Jiraiya con pelo blanco largo y un sapo"],
+        ["Tsunade", "Tsunade con abrigo verde, brazos cruzados"],
+        ["Orochimaru", "Orochimaru con serpientes"],
+        ["Shikamaru", "Shikamaru Nara con cara de flojera mirando las nubes"]
+      ]
+    },
+    {
+      "id": "caballeros_zodiaco", "nombre": "Caballero del Zodiaco", "categoria": "anime", "estilo": "personaje",
+      "pregunta": "¿Qué Caballero del Zodiaco te defendería?",
+      "opciones": [
+        ["Seiya", "Seiya de Pegaso con armadura blanca, de Los Caballeros del Zodiaco (Saint Seiya)"],
+        ["Shiryu", "Shiryu de Dragón con armadura verde y pelo negro largo, de Los Caballeros del Zodiaco (Saint Seiya)"],
+        ["Hyoga", "Hyoga de Cisne con armadura blanca y pelo rubio, de Los Caballeros del Zodiaco (Saint Seiya)"],
+        ["Shun", "Shun de Andrómeda con armadura rosada, cadenas y pelo verde, de Los Caballeros del Zodiaco (Saint Seiya)"],
+        ["Ikki", "Ikki de Fénix con armadura azul y cola de plumas, de Los Caballeros del Zodiaco (Saint Seiya)"],
+        ["Mu de Aries", "Mu de Aries con armadura dorada y pelo lila largo, de Los Caballeros del Zodiaco (Saint Seiya)"],
+        ["Aldebarán de Tauro", "Aldebarán de Tauro, enorme, con armadura dorada con cuernos, de Los Caballeros del Zodiaco (Saint Seiya)"],
+        ["Saga de Géminis", "Saga de Géminis con armadura dorada y pelo azul, de Los Caballeros del Zodiaco (Saint Seiya)"],
+        ["Aioria de Leo", "Aioria de Leo con armadura dorada y pelo castaño corto, de Los Caballeros del Zodiaco (Saint Seiya)"],
+        ["Shaka de Virgo", "Shaka de Virgo con armadura dorada, ojos cerrados y pelo rubio largo, de Los Caballeros del Zodiaco (Saint Seiya)"],
+        ["Milo de Escorpio", "Milo de Escorpio con armadura dorada y uña roja, de Los Caballeros del Zodiaco (Saint Seiya)"],
+        ["Camus de Acuario", "Camus de Acuario con armadura dorada, pelo azul verdoso y hielo, de Los Caballeros del Zodiaco (Saint Seiya)"]
+      ]
+    },
+    {
+      "id": "superheroe", "nombre": "Superhéroe", "categoria": "cine", "estilo": "logo",
+      "pregunta": "¿Qué superhéroe te gustaría ser?",
+      "opciones": [
+        ["Superman", "logotipo o emblema oficial de Superman, la S en el escudo"],
+        ["Batman", "logotipo o emblema oficial de Batman, el murciélago en óvalo amarillo"],
+        ["Spider-Man", "logotipo o emblema oficial de Spider-Man, título con telaraña"],
+        ["Iron Man", "logotipo o emblema oficial de Iron Man, título metálico"],
+        ["Capitán América", "logotipo o emblema oficial de Capitán América, el escudo con estrella"],
+        ["Hulk", "logotipo o emblema oficial de Hulk, título verde agrietado"],
+        ["Thor", "logotipo o emblema oficial de Thor, título con martillo"],
+        ["Mujer Maravilla", "logotipo o emblema oficial de Wonder Woman, la doble W dorada"],
+        ["Flash", "logotipo o emblema oficial de The Flash, el rayo en círculo"],
+        ["Linterna Verde", "logotipo o emblema oficial de Green Lantern, el emblema de la linterna"],
+        ["Deadpool", "logotipo o emblema oficial de Deadpool, círculo rojo y negro"],
+        ["Pantera Negra", "logotipo o emblema oficial de Black Panther, título plateado"]
+      ]
+    },
+    {
+      "id": "villano", "nombre": "Villano", "categoria": "cine", "estilo": "personaje",
+      "pregunta": "¿Qué villano te daría más miedo?",
+      "opciones": [
+        ["El Joker", "el Joker de los cómics con traje morado"],
+        ["Darth Vader", "Darth Vader con sable láser rojo"],
+        ["Thanos", "Thanos con el guante dorado"],
+        ["Voldemort", "Lord Voldemort con varita, dibujado como caricatura"],
+        ["Freddy Krueger", "Freddy Krueger con chaleco a rayas y guante de cuchillas, caricatura sin sangre"],
+        ["Jason", "Jason Voorhees con máscara de hockey, caricatura sin sangre"],
+        ["Chucky", "el muñeco Chucky con jardinera, caricatura sin sangre"],
+        ["Pennywise", "el payaso Pennywise con globo rojo, caricatura"],
+        ["Ghostface", "Ghostface, máscara blanca y túnica negra, caricatura sin sangre"],
+        ["Maléfica", "Maléfica con cuernos negros y cuervo"],
+        ["Cruella de Vil", "Cruella de Vil animada, pelo blanco y negro"],
+        ["Freezer", "Freezer de Dragon Ball Z"]
+      ]
+    },
+    {
+      "id": "saga_de_cine", "nombre": "Saga de cine", "categoria": "cine", "estilo": "logo",
+      "pregunta": "¿Qué película verías esta noche?",
+      "opciones": [
+        ["Star Wars", "logotipo oficial de «STAR WARS», letras amarillas sobre espacio negro"],
+        ["Harry Potter", "logotipo oficial de «Harry Potter», letras con la P en forma de rayo"],
+        ["El Señor de los Anillos", "logotipo oficial de «The Lord of the Rings», con el anillo dorado"],
+        ["Jurassic Park", "logotipo oficial de «Jurassic Park», con el esqueleto del tiranosaurio"],
+        ["Volver al futuro", "logotipo oficial de «Back to the Future», letras rojas y amarillas inclinadas"],
+        ["Matrix", "logotipo oficial de «THE MATRIX», letras verdes con código digital"],
+        ["Rocky", "logotipo oficial de «ROCKY», grandes letras negras con guantes de box"],
+        ["Terminator", "logotipo oficial de «THE TERMINATOR», letras rojas y ojo rojo robótico"],
+        ["Indiana Jones", "logotipo oficial de «Indiana Jones», letras naranjas con sombrero y látigo"],
+        ["Los Cazafantasmas", "logotipo oficial de «Ghostbusters», el fantasma en el círculo rojo de prohibido"],
+        ["Rápido y Furioso", "logotipo oficial de «Fast & Furious»"],
+        ["Toy Story", "logotipo oficial de «Toy Story», letras amarillas y azules"]
+      ]
+    },
+    {
+      "id": "videojuego", "nombre": "Videojuego", "categoria": "cine", "estilo": "logo",
+      "pregunta": "¿Qué videojuego jugarías toda la noche?",
+      "opciones": [
+        ["Super Mario", "logotipo oficial del título del videojuego «Super Mario Bros.»"],
+        ["Zelda", "logotipo oficial del título del videojuego «The Legend of Zelda», con la trifuerza"],
+        ["Sonic", "logotipo oficial del título del videojuego «Sonic the Hedgehog»"],
+        ["Pac-Man", "logotipo oficial del título del videojuego «PAC-MAN»"],
+        ["Minecraft", "logotipo oficial del título del videojuego «Minecraft», letras de piedra"],
+        ["Fortnite", "logotipo oficial del título del videojuego «Fortnite»"],
+        ["GTA", "logotipo oficial del título del videojuego «Grand Theft Auto»"],
+        ["Street Fighter", "logotipo oficial del título del videojuego «Street Fighter II»"],
+        ["Mortal Kombat", "logotipo oficial del título del videojuego «Mortal Kombat», con el dragón"],
+        ["Tetris", "logotipo oficial del título del videojuego «Tetris», con bloques"],
+        ["Crash Bandicoot", "logotipo oficial del título del videojuego «Crash Bandicoot»"],
+        ["Los Sims", "logotipo oficial del título del videojuego «The Sims», con el rombo verde"]
       ]
     }
   ]

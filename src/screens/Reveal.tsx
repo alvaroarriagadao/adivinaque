@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
 import { duckMusic, playEffect, stopEffect, vibrate } from '../audio/sound';
-import { rankPlayers } from '../game/logic';
+import { playerTags, rankPlayers } from '../game/logic';
 import { useGameStore } from '../store/gameStore';
 import Avatar from '../ui/Avatar';
 import Burst from '../ui/Burst';
@@ -28,6 +28,7 @@ const RevealScreen = ({ onExit }: { onExit: () => void }) => {
   const chooser = players[chooserIndex];
   const next = players[(chooserIndex + 1) % players.length];
   const ranked = useMemo(() => rankPlayers(players), [players]);
+  const tags = useMemo(() => playerTags(players), [players]);
   const hits = results.filter(r => r.correct).length;
 
   // Con mala señal no espera más de 5 s
@@ -87,7 +88,7 @@ const RevealScreen = ({ onExit }: { onExit: () => void }) => {
   return (
     <Screen color={chooser.color}>
       <GameBar onExit={onExit} />
-      <Animated.Text key={revealed ? 'b' : 'a'} entering={ZoomIn.springify().damping(10)} style={[T.title, styles.title]} numberOfLines={1} adjustsFontSizeToFit>{title}</Animated.Text>
+      <Animated.Text key={revealed ? 'b' : 'a'} entering={ZoomIn.springify().damping(10)} style={[T.title, styles.title, title.length > 22 && styles.longTitle]} numberOfLines={2} adjustsFontSizeToFit>{title}</Animated.Text>
       <View style={stage === 'scores' ? styles.gridSmall : styles.grid}>
         <CardGrid
           options={round.options}
@@ -105,7 +106,7 @@ const RevealScreen = ({ onExit }: { onExit: () => void }) => {
                   const voter = players.find(p => p.id === g.playerId)!;
                   return (
                     <Animated.View key={g.playerId} entering={ZoomIn.springify().damping(8)}>
-                      <Avatar name={voter.name} color={voter.color} size={Math.max(20, Math.min(34, Math.floor(size * 0.27)))} />
+                      <Avatar tag={tags[voter.id]} color={voter.color} size={Math.max(20, Math.min(34, Math.floor(size * 0.27)))} />
                     </Animated.View>
                   );
                 })}
@@ -122,9 +123,9 @@ const RevealScreen = ({ onExit }: { onExit: () => void }) => {
               const result = results.find(r => r.playerId === player.id)!;
               return (
                 <Animated.View key={player.id} entering={FadeInDown.delay(i * 130).duration(260)} style={[styles.row, result.correct && styles.rowHit]}>
-                  <Avatar name={player.name} color={player.color} size={34} />
+                  <Avatar tag={tags[player.id]} color={player.color} size={34} />
                   <View style={{ flex: 1 }}>
-                    <Text style={styles.name} numberOfLines={1}>{player.name}</Text>
+                    <Text style={styles.name} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{player.name}</Text>
                     <Text style={styles.detail} numberOfLines={2}>
                       {result.parts.length
                         ? result.parts.map(p => `${p.label} ${p.points > 0 ? '+' : '−'}${Math.abs(p.points)}`).join(', ')
@@ -158,6 +159,7 @@ const RevealScreen = ({ onExit }: { onExit: () => void }) => {
 
 const styles = StyleSheet.create({
   title: { marginTop: 4, marginBottom: 10 },
+  longTitle: { fontSize: 23, lineHeight: 29 },
   grid: { flex: 1, marginVertical: 6 },
   gridSmall: { height: '36%', marginBottom: 10 },
   voters: { position: 'absolute', left: 4, right: 2, top: 5, flexDirection: 'row', flexWrap: 'wrap', gap: 1 },

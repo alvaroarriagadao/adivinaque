@@ -3,7 +3,7 @@ import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleShee
 import { Feather } from '@expo/vector-icons';
 import Animated, { FadeOut, LinearTransition, ZoomIn } from 'react-native-reanimated';
 import { playEffect, vibrate } from '../audio/sound';
-import { DECKS, MAX_PLAYERS, MIN_PLAYERS, conceptsInDecks, newPlayer, roundsPerPlayer } from '../game/logic';
+import { DECKS, MAX_NAME, MAX_PLAYERS, MIN_PLAYERS, conceptsInDecks, newPlayer, playerTags, roundsPerPlayer } from '../game/logic';
 import { useGameStore } from '../store/gameStore';
 import { useSettingsStore } from '../store/settingsStore';
 import Avatar from '../ui/Avatar';
@@ -31,7 +31,7 @@ const LobbyScreen = ({ navigation }: { navigation: any }) => {
     const clean = text.trim();
     if (!clean) return;
     if (useGameStore.getState().players.some(p => p.name.toLowerCase() === clean.toLowerCase())) {
-      Alert.alert('Ese nombre ya está', 'Agrégale una letra o un apodo para distinguirlos.');
+      Alert.alert('Ese nombre ya está', 'Agrégale el apellido o un apodo para distinguirlos.');
       return;
     }
     addPlayer(clean);
@@ -57,6 +57,7 @@ const LobbyScreen = ({ navigation }: { navigation: any }) => {
   const turns = players.length * roundsPerPlayer(players.length);
   const available = conceptsInDecks(concepts, decks).length;
   const willRepeat = concepts.length > 0 && players.length >= MIN_PLAYERS && available < turns;
+  const tags = playerTags(players);
   const full = players.length >= MAX_PLAYERS;
 
   return (
@@ -81,7 +82,7 @@ const LobbyScreen = ({ navigation }: { navigation: any }) => {
               onChangeText={setName}
               onSubmitEditing={e => handleAdd(e.nativeEvent.text)}
               submitBehavior="submit"
-              maxLength={12}
+              maxLength={MAX_NAME}
               editable={!full}
               autoCorrect={false}
               accessibilityLabel="Nombre del jugador"
@@ -92,9 +93,9 @@ const LobbyScreen = ({ navigation }: { navigation: any }) => {
           {players.map((player, i) => (
             <Animated.View key={player.id} style={styles.player} entering={ZoomIn.duration(200)} exiting={FadeOut.duration(120)} layout={LinearTransition.springify().damping(16)}>
               <Pressable onPress={() => { cycleColor(player.id); playEffect('select'); }} hitSlop={6} accessibilityRole="button" accessibilityLabel={`Cambiar color de ${player.name}`}>
-                <Avatar name={player.name} color={player.color} />
+                <Avatar tag={tags[player.id]} color={player.color} />
               </Pressable>
-              <Text style={styles.playerName} numberOfLines={1}>{player.name}</Text>
+              <Text style={[styles.playerName, player.name.length > 11 && styles.longName]} numberOfLines={2}>{player.name}</Text>
               <RowButton icon="chevron-up" label={`Subir a ${player.name}`} disabled={i === 0} onPress={() => movePlayer(i, -1)} />
               <RowButton icon="chevron-down" label={`Bajar a ${player.name}`} disabled={i === players.length - 1} onPress={() => movePlayer(i, 1)} />
               <RowButton icon="x" label={`Quitar a ${player.name}`} onPress={() => removePlayer(player.id)} />
@@ -142,6 +143,7 @@ const styles = StyleSheet.create({
   input: { flex: 1, minWidth: 0, height: 52, borderRadius: 16, borderWidth: OUTLINE, borderColor: C.ink, backgroundColor: C.white, paddingHorizontal: 16, fontFamily: FONT.bold, fontSize: 17, color: C.ink },
   player: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.bone, borderRadius: 18, borderWidth: OUTLINE, borderColor: C.ink, paddingLeft: 10, paddingVertical: 5, marginBottom: 8 },
   playerName: { flex: 1, fontFamily: FONT.bold, fontSize: 17, color: C.ink, marginLeft: 12 },
+  longName: { fontSize: 15, lineHeight: 19 },
   rowButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   section: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 20, lineHeight: 26, paddingTop: 4, color: C.ink, marginTop: 12, marginBottom: 8 },
   decks: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
