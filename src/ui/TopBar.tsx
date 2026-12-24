@@ -54,7 +54,7 @@ const TopBar: React.FC<Props> = ({ left, title, progress, darkText }) => (
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 8 },
   middle: { flex: 1, alignItems: 'center', gap: 5 },
-  title: { fontFamily: FONT.bold, fontSize: 15, color: C.white },
+  title: { alignSelf: 'stretch', textAlign: 'center', fontFamily: FONT.bold, fontSize: 15, color: C.white },
   track: { width: '100%', maxWidth: 210, height: 12, borderRadius: 6, borderWidth: 2, borderColor: C.ink, backgroundColor: 'rgba(15,42,48,0.35)', overflow: 'hidden' },
   fill: { height: '100%', backgroundColor: C.yellow },
   icon: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.bone, borderWidth: OUTLINE, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },

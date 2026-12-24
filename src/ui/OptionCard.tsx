@@ -5,7 +5,7 @@ import { Feather } from '@expo/vector-icons';
 import { Option } from '../game/logic';
 import { playEffect } from '../audio/sound';
 import Logo from './Logo';
-import { C, FONT, OUTLINE } from './theme';
+import { C, FONT, OUTLINE, fitBold } from './theme';
 
 export const LABEL_HEIGHT = 28;
 const MAX_RETRIES = 3;
@@ -91,7 +91,7 @@ const OptionCard: React.FC<Props> = ({ option, size, index, state = 'idle', onPr
             <Image key={attempt} source={{ uri: option.uri }} style={styles.image} onLoad={reveal} onError={handleError} fadeDuration={0} />
           )}
           {!!option.nombre && (
-            <Text style={styles.name} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{option.nombre}</Text>
+            <Text style={[styles.name, { fontSize: fitBold(option.nombre, size - 14, 13, 6) }]} numberOfLines={1} allowFontScaling={false}>{option.nombre}</Text>
           )}
         </Animated.View>
         {state === 'selected' && <View style={styles.check}><Feather name="check" size={24} color={C.ink} /></View>}
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
   back: { backgroundColor: C.yellow, alignItems: 'center', justifyContent: 'center' },
   highlighted: { borderColor: C.yellow, borderWidth: 5 },
   image: { flex: 1, resizeMode: 'cover' },
-  name: { height: LABEL_HEIGHT - 4, lineHeight: LABEL_HEIGHT - 5, fontFamily: FONT.bold, fontSize: 13, color: C.ink, textAlign: 'center', paddingHorizontal: 6 },
+  name: { height: LABEL_HEIGHT - 4, lineHeight: LABEL_HEIGHT - 5, fontFamily: FONT.bold, fontSize: 13, color: C.ink, textAlign: 'center', paddingHorizontal: 2 },
   missing: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 6 },
   missingText: { fontFamily: FONT.body, fontSize: 12, color: C.ink },
   check: { position: 'absolute', top: -8, right: -8, width: 40, height: 40, borderRadius: 20, backgroundColor: C.yellow, borderWidth: OUTLINE, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' },

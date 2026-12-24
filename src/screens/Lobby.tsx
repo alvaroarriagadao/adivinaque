@@ -132,7 +132,7 @@ const RowButton = ({ icon, label, onPress, disabled }: { icon: keyof typeof Feat
 
 const Chip = ({ label, chosen, onPress }: { label: string; chosen: boolean; onPress: () => void }) => (
   <Pressable onPress={onPress} style={[styles.chip, chosen && styles.chipChosen]} accessibilityRole="checkbox" accessibilityState={{ checked: chosen }}>
-    <Text style={[styles.chipText, chosen && { color: C.white }]}>{label}</Text>
+    <Text style={[styles.chipText, chosen && { color: C.white }]}>{`\u00A0${label}\u00A0`}</Text>
   </Pressable>
 );
 
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   rowButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   section: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 20, lineHeight: 26, paddingTop: 4, color: C.ink, marginTop: 12, marginBottom: 8 },
   decks: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 22, borderWidth: OUTLINE, borderColor: C.ink, backgroundColor: C.bone },
+  chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 10, borderRadius: 22, borderWidth: OUTLINE, borderColor: C.ink, backgroundColor: C.bone },
   chipChosen: { backgroundColor: C.ink },
   chipText: { fontFamily: FONT.bold, fontSize: 14, color: C.ink },
   warning: { fontFamily: FONT.bold, fontSize: 14, lineHeight: 20, color: '#A3160F', marginTop: 10 },

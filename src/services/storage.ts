@@ -16,9 +16,10 @@ export const readJson = async <T>(name: string): Promise<T | null> => {
 
 // Las escrituras van en fila para que una antigua nunca pise a una nueva
 let queue: Promise<void> = Promise.resolve();
-export const writeJson = (name: string, data: unknown) => {
+export const writeJson = (name: string, data: unknown): Promise<void> => {
   const file = path(name);
-  if (!file) return;
+  if (!file) return queue;
   const text = JSON.stringify(data);
   queue = queue.then(() => FileSystem.writeAsStringAsync(file, text)).catch(() => {});
+  return queue;
 };

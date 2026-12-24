@@ -2,6 +2,7 @@ import React from 'react';
 import { Modal, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { TRACKS, playEffect } from '../audio/sound';
+import { versionLabel } from '../hooks/useAutoUpdate';
 import { useSettingsStore } from '../store/settingsStore';
 import Button from './Button';
 import { C, FONT, OUTLINE } from './theme';
@@ -40,6 +41,7 @@ const SettingsModal = ({ visible, onClose }: { visible: boolean; onClose: () => 
             );
           })}
           <Button label="Listo" onPress={onClose} color={C.red} textColor={C.white} style={{ marginTop: 14 }} />
+          <Text style={styles.version}>{versionLabel()}</Text>
         </View>
       </View>
     </Modal>
@@ -54,6 +56,7 @@ const styles = StyleSheet.create({
   label: { fontFamily: FONT.bold, fontSize: 17, color: C.ink },
   track: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 50, paddingHorizontal: 14, borderRadius: 16, borderWidth: 2, borderColor: 'transparent', marginTop: 4 },
   trackChosen: { backgroundColor: C.yellow, borderColor: C.ink },
+  version: { fontFamily: FONT.body, fontSize: 13, lineHeight: 18, color: '#33494E', textAlign: 'center', marginTop: 10, marginBottom: -6 },
   trackName: { flex: 1, fontFamily: FONT.bold, fontSize: 16, color: C.ink },
 });
 

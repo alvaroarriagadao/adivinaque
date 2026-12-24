@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
   logo: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
   seat: { position: 'absolute', alignItems: 'center', justifyContent: 'center', borderWidth: OUTLINE, borderColor: C.ink },
   seatActive: { borderColor: C.white, zIndex: 2 },
-  initial: { fontFamily: FONT.display, textTransform: 'uppercase', color: C.white, textAlign: 'center' },
+  initial: { alignSelf: 'stretch', fontFamily: FONT.display, textTransform: 'uppercase', color: C.white, textAlign: 'center' },
   phone: { position: 'absolute', width: 22, height: 34, borderRadius: 6, backgroundColor: C.ink, padding: 3, zIndex: 3 },
   phoneScreen: { flex: 1, borderRadius: 3, backgroundColor: C.yellow },
 });

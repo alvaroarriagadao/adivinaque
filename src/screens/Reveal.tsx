@@ -125,17 +125,19 @@ const RevealScreen = ({ onExit }: { onExit: () => void }) => {
                 <Animated.View key={player.id} entering={FadeInDown.delay(i * 130).duration(260)} style={[styles.row, result.correct && styles.rowHit]}>
                   <Avatar tag={tags[player.id]} color={player.color} size={34} />
                   <View style={{ flex: 1 }}>
-                    <Text style={styles.name} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{player.name}</Text>
-                    <Text style={styles.detail} numberOfLines={2}>
+                    <Text style={[styles.name, player.name.length > 11 && styles.longName]} numberOfLines={2}>{player.name}</Text>
+                    <Text style={styles.detail} numberOfLines={3}>
                       {result.parts.length
                         ? result.parts.map(p => `${p.label} ${p.points > 0 ? '+' : '−'}${Math.abs(p.points)}`).join(', ')
                         : result.isChooser ? 'Nadie le achuntó a su elección' : result.double ? 'Perdió su doble' : 'No era esa'}
                     </Text>
                   </View>
-                  {result.points !== 0 && (
-                    <Text style={[styles.gain, result.points < 0 && { color: C.red }]}>{result.points > 0 ? '+' : '−'}{Math.abs(result.points)}</Text>
-                  )}
-                  <Text style={styles.total}>{player.score}</Text>
+                  <View style={styles.points}>
+                    {result.points !== 0 && (
+                      <Text style={[styles.gain, result.points < 0 && { color: C.red }]}>{result.points > 0 ? '+' : '−'}{Math.abs(result.points)}</Text>
+                    )}
+                    <Text style={styles.total}>{player.score}</Text>
+                  </View>
                 </Animated.View>
               );
             })}
@@ -168,9 +170,11 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: C.bone, borderRadius: 16, borderWidth: OUTLINE, borderColor: C.ink, paddingHorizontal: 10, paddingVertical: 6, marginBottom: 6 },
   rowHit: { backgroundColor: '#FFE08A' },
   name: { fontFamily: FONT.bold, fontSize: 15, lineHeight: 20, color: C.ink },
+  longName: { fontSize: 13, lineHeight: 16 },
   detail: { fontFamily: FONT.body, fontSize: 12, lineHeight: 16, color: '#33494E' },
-  gain: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 18, lineHeight: 24, paddingTop: 4, color: '#0B6B55' },
-  total: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 22, lineHeight: 28, paddingTop: 4, color: C.ink, minWidth: 48, textAlign: 'right' },
+  points: { width: 66 },
+  gain: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 15, lineHeight: 20, paddingTop: 3, color: '#0B6B55', textAlign: 'right' },
+  total: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 22, lineHeight: 28, paddingTop: 4, color: C.ink, textAlign: 'right' },
 });
 
 export default RevealScreen;

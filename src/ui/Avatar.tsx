@@ -10,7 +10,7 @@ const Avatar = ({ tag, color, size = 40 }: { tag: string; color: string; size?: 
 
 const styles = StyleSheet.create({
   circle: { alignItems: 'center', justifyContent: 'center', borderColor: C.ink },
-  text: { fontFamily: FONT.display, textTransform: 'uppercase', color: C.white, textAlign: 'center' },
+  text: { alignSelf: 'stretch', fontFamily: FONT.display, textTransform: 'uppercase', color: C.white, textAlign: 'center' },
 });
 
 export default Avatar;

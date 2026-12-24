@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { playEffect } from '../audio/sound';
 import { Option, POINTS, SPEED_ZERO_MS, speedBonus } from '../game/logic';
@@ -8,7 +8,7 @@ import Button from '../ui/Button';
 import CardGrid from '../ui/CardGrid';
 import OptionCard from '../ui/OptionCard';
 import Screen from '../ui/Screen';
-import { C, FONT, T } from '../ui/theme';
+import { C, FONT, T, fitBold } from '../ui/theme';
 import GameBar from './GameBar';
 
 /** Bono por rapidez que se va gastando. */
@@ -38,6 +38,7 @@ const SpeedBar = ({ startedAt }: { startedAt: number | null }) => {
 
 const GuessScreen = ({ onExit }: { onExit: () => void }) => {
   const state = useGameStore();
+  const { width } = useWindowDimensions();
   const { players, chooserIndex, round, step, addGuess } = state;
   const guesser = players[holderIndex(state)];
   const chooser = players[chooserIndex];
@@ -69,7 +70,7 @@ const GuessScreen = ({ onExit }: { onExit: () => void }) => {
     <Screen color={guesser.color}>
       <GameBar onExit={onExit} />
       <Text style={[T.question, { marginTop: 4 }, guesser.name.length + chooser.name.length > 11 && styles.longTitle]} numberOfLines={2} adjustsFontSizeToFit>{guesser.name}, ¿qué eligió {chooser.name}?</Text>
-      <Text style={[T.strong, { marginBottom: 6 }]} numberOfLines={1} adjustsFontSizeToFit>{round.concept.pregunta}</Text>
+      <Text style={[T.strong, { marginBottom: 6, fontSize: fitBold(round.concept.pregunta, width - 36, 16, 11) }]} numberOfLines={1} allowFontScaling={false}>{round.concept.pregunta}</Text>
       <SpeedBar startedAt={startedAt} />
       <CardGrid
         options={round.options}

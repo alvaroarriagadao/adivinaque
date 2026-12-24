@@ -23,7 +23,7 @@ const Pillar = ({ player, tag, place }: { player: Player; tag: string; place: nu
   const head = useAnimatedStyle(() => ({ opacity: Math.min(1, rise.value * 3), transform: [{ scale: Math.min(1.1, rise.value) }] }));
   return (
     <View style={styles.column}>
-      <Animated.View style={[{ alignItems: 'center' }, head]}>
+      <Animated.View style={[{ alignItems: 'center', alignSelf: 'stretch' }, head]}>
         {place === 0 && <Text style={styles.crown}>👑</Text>}
         <Avatar tag={tag} color={player.color} size={place === 0 ? 72 : 54} />
         <Text style={[styles.pillarName, player.name.length > 12 && styles.longPillarName]} numberOfLines={2}>{player.name}</Text>
@@ -119,15 +119,15 @@ const styles = StyleSheet.create({
   podium: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 8, height: 312, marginBottom: 14 },
   column: { flex: 1, maxWidth: 120, alignItems: 'center' },
   crown: { fontSize: 32, lineHeight: 40 },
-  pillarName: { fontFamily: FONT.bold, fontSize: 15, lineHeight: 24, color: C.white, maxWidth: 110 },
-  longPillarName: { fontSize: 13, lineHeight: 17, textAlign: 'center' },
+  pillarName: { fontFamily: FONT.bold, fontSize: 15, lineHeight: 24, color: C.white, alignSelf: 'stretch', textAlign: 'center' },
+  longPillarName: { fontSize: 13, lineHeight: 17 },
   pillar: { width: '100%', borderTopLeftRadius: 16, borderTopRightRadius: 16, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  place: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 30, lineHeight: 38, paddingTop: 6, color: C.ink },
-  pillarScore: { fontFamily: FONT.bold, fontSize: 16, lineHeight: 22, color: C.ink },
+  place: { alignSelf: 'stretch', textAlign: 'center', fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 30, lineHeight: 38, paddingTop: 6, color: C.ink },
+  pillarScore: { alignSelf: 'stretch', textAlign: 'center', fontFamily: FONT.bold, fontSize: 16, lineHeight: 22, color: C.ink },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: C.bone, borderRadius: 16, borderWidth: OUTLINE, borderColor: C.ink, paddingHorizontal: 12, paddingVertical: 6, marginBottom: 6 },
   rowPlace: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 18, lineHeight: 24, paddingTop: 4, color: C.ink, width: 24, textAlign: 'center' },
   rowName: { flex: 1, fontFamily: FONT.bold, fontSize: 16, color: C.ink },
-  rowScore: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 20, lineHeight: 26, paddingTop: 4, color: C.ink },
+  rowScore: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 20, lineHeight: 26, paddingTop: 4, color: C.ink, minWidth: 60, textAlign: 'right' },
   award: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 8, paddingHorizontal: 12 },
   awardTitle: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 18, lineHeight: 24, paddingTop: 3, color: C.yellow },
   awardDetail: { fontFamily: FONT.body, fontSize: 14, lineHeight: 20, color: C.white },

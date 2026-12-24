@@ -84,7 +84,7 @@ const PassScreen = () => {
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 22 },
-  text: { alignItems: 'center', minHeight: 130, width: '100%' },
+  text: { minHeight: 130, width: '100%' },
   name: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 52, lineHeight: 62, paddingTop: 8, color: C.white, textAlign: 'center', ...titleShadow, textShadowOffset: { width: 0, height: 5 } },
   longName: { fontSize: 38, lineHeight: 46 },
   longestName: { fontSize: 30, lineHeight: 37 },

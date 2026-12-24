@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   score: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52 },
   divider: { borderTopWidth: 1, borderTopColor: 'rgba(15,42,48,0.18)' },
   scoreLabel: { flex: 1, fontFamily: FONT.body, fontSize: 15, lineHeight: 20, color: C.ink },
-  points: { fontFamily: FONT.bold, fontSize: 15, color: C.ink },
+  points: { minWidth: 96, textAlign: 'right', fontFamily: FONT.bold, fontSize: 15, color: C.ink },
 });
 
 export default RulesScreen;

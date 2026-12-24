@@ -43,6 +43,9 @@ export const titleShadow: TextStyle = {
 
 export const OUTLINE = 3;
 
+/** Tamaño para que un texto en Poppins Bold quepa en una línea de `width`, con algo de holgura. */
+export const fitBold = (text: string, width: number, max: number, min = 9) => Math.max(min, Math.min(max, width / (text.length * 0.66)));
+
 export const T = StyleSheet.create({
   title: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 30, lineHeight: 38, color: C.white, textAlign: 'center', paddingTop: 4, ...titleShadow },
   question: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 24, lineHeight: 30, color: C.white, textAlign: 'center', paddingTop: 4, ...titleShadow },

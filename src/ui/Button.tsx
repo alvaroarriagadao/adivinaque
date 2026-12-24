@@ -1,11 +1,16 @@
-import React, { useRef } from 'react';
-import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { PixelRatio, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { Feather } from '@expo/vector-icons';
 import { EffectName, playEffect } from '../audio/sound';
 import { C, FONT, OUTLINE } from './theme';
 
 const DEPTH = 7;
+
+// Ancho de cada letra respecto del tamaño de la fuente (LuckiestGuy en mayúsculas)
+const WIDE = 'MWÑ';
+const NARROW = "IÍ1.,:;!¡' ()";
+const textWidth = (text: string) => [...text].reduce((sum, c) => sum + (WIDE.includes(c) ? 0.9 : NARROW.includes(c) ? 0.36 : 0.66), 0.5);
 
 interface Props {
   label: string;
@@ -23,6 +28,15 @@ interface Props {
 const Button: React.FC<Props> = ({ label, onPress, color = C.yellow, textColor = C.ink, icon, small, disabled, sound = 'tap', style }) => {
   const down = useSharedValue(0);
   const lastPress = useRef(0);
+  const [width, setWidth] = useState(0);
+  // Algunos Android dibujan el texto más ancho de lo que lo miden y se comen la última palabra.
+  // Por eso el ancho y el tamaño del texto se calculan aquí, dejando holgura.
+  const text = label.toLocaleUpperCase('es');
+  const ems = textWidth(text);
+  const wanted = (small ? 17 : 22) * Math.min(PixelRatio.getFontScale(), 1.2);
+  const space = width - 2 * (OUTLINE + (small ? 6 : 18)) - (icon ? (small ? 17 + 6 : 22 + 10) : 0);
+  const fontSize = width ? Math.max(9, Math.min(wanted, space / ems)) : small ? 12 : 15;
+  const lineHeight = Math.ceil(fontSize * 1.35);
   const face = useAnimatedStyle(() => ({ transform: [{ translateY: down.value * DEPTH }] }));
 
   const handlePress = () => {
@@ -44,12 +58,12 @@ const Button: React.FC<Props> = ({ label, onPress, color = C.yellow, textColor =
       accessibilityState={{ disabled: !!disabled }}
       style={[disabled && styles.disabled, style]}
     >
-      <View style={[styles.base, small && styles.baseSmall]}>
+      <View onLayout={e => setWidth(e.nativeEvent.layout.width)} style={[styles.base, small && styles.baseSmall]}>
         <Animated.View style={[styles.face, small && styles.faceSmall, { backgroundColor: color }, face]}>
           <View style={styles.shine} />
           {icon && <Feather name={icon} size={small ? 17 : 22} color={textColor} />}
-          <Text style={[styles.label, label.length > 24 && styles.labelLong, small && styles.labelSmall, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-            {label}
+          <Text style={[styles.label, { color: textColor, fontSize, lineHeight, paddingTop: fontSize * 0.22, width: Math.ceil(ems * fontSize) }]} numberOfLines={1} allowFontScaling={false}>
+            {text}
           </Text>
         </Animated.View>
       </View>
@@ -67,9 +81,7 @@ const styles = StyleSheet.create({
   },
   faceSmall: { minHeight: 48, borderRadius: 16, paddingHorizontal: 6, gap: 6 },
   shine: { position: 'absolute', top: 4, left: 10, right: 10, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.35)' },
-  label: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 22, lineHeight: 28, paddingTop: 5, flexShrink: 1 },
-  labelLong: { fontSize: 15, lineHeight: 21 },
-  labelSmall: { fontSize: 14, lineHeight: 20, paddingTop: 4 },
+  label: { fontFamily: FONT.display, textAlign: 'center' },
 });
 
 export default Button;
