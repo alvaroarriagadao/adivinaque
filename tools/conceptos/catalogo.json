@@ -3,7 +3,8 @@
     "objeto": "Fotografía de producto realista y nítida, luz de estudio suave, sombra tenue bajo el objeto, fondo blanco puro continuo. El objeto va centrado y completo, ocupa cerca del 75% de su cuadrante y deja margen blanco por los cuatro lados.",
     "escena": "Fotografía realista de alta calidad, luz natural atractiva, colores vivos. La escena llena por completo su cuadrante, con el elemento principal centrado.",
     "logo": "Cada cuadrante es el logotipo o emblema más reconocible, fiel al original en forma, tipografía y colores, grande y centrado con margen, sobre un fondo liso del color que mejor le quede. Las palabras entre comillas se escriben con ortografía exacta, incluidas tildes. Si no recuerdas el logotipo, escribe el nombre completo con letras grandes, legibles y con el carácter de la obra. Sin personas ni rostros.",
-    "personaje": "Ilustración a color fiel al diseño original y reconocible del personaje, trazo limpio de animación o cómic, nunca fotografía ni parecido con actores reales. Personaje centrado, visible al menos hasta la cintura, sobre un fondo simple y colorido. Apto para todo público."
+    "personaje": "Ilustración a color fiel al diseño original y reconocible del personaje, trazo limpio de animación o cómic, nunca fotografía ni parecido con actores reales. Personaje centrado, visible al menos hasta la cintura, sobre un fondo simple y colorido. Apto para todo público.",
+    "divertido": "Ilustración 3D tipo película animada, colores vivos, expresiva y graciosa, con iluminación de estudio. Personajes inventados, adultos y variados, sin parecido con personas ni personajes conocidos. La escena llena por completo su cuadrante, con el elemento principal grande y centrado, y se entiende de un vistazo. Apto para todo público."
   },
   "conceptos": [
     {
@@ -724,6 +725,276 @@
         ["Tetris", "logotipo oficial del título del videojuego «Tetris», con bloques"],
         ["Crash Bandicoot", "logotipo oficial del título del videojuego «Crash Bandicoot»"],
         ["Los Sims", "logotipo oficial del título del videojuego «The Sims», con el rombo verde"]
+      ]
+    },
+    {
+      "id": "superpoder", "nombre": "Superpoder", "categoria": "humor", "estilo": "divertido",
+      "pregunta": "¿Qué superpoder tendrías?",
+      "opciones": [
+        ["Volar", "persona con capa volando feliz entre las nubes sobre una ciudad"],
+        ["Ser invisible", "ropa caminando sola por la calle, con sombrero y lentes flotando, sin nadie adentro"],
+        ["Leer la mente", "persona con los dedos en la sien y ondas de colores saliendo hacia la cabeza de otra persona sorprendida"],
+        ["Teletransportarte", "persona saltando por un portal luminoso, medio cuerpo en una oficina y medio en una playa"],
+        ["Superfuerza", "persona delgada levantando un auto con una sola mano y cara de aburrida"],
+        ["Parar el tiempo", "persona chasqueando los dedos en una cafetería donde todo quedó congelado en el aire, café derramado incluido"],
+        ["Hablar con animales", "persona conversando y riendo con un perro, un gato, una paloma y una vaca sentados a la mesa"],
+        ["Supervelocidad", "persona corriendo tan rápido que deja una estela de luz y echa humo por las zapatillas"],
+        ["Clonarte", "la misma persona repetida cinco veces en una casa, una cocina, otra lava, otra trabaja y otra duerme"],
+        ["Mover con la mente", "persona sentada en un sofá haciendo flotar hacia ella un control remoto, una pizza y una bebida"],
+        ["Lanzar fuego", "persona con llamas en la mano asando malvaviscos tranquilamente"],
+        ["Curar a todos", "persona con las manos brillando en verde sobre un perrito con la pata vendada, que mueve la cola"]
+      ]
+    },
+    {
+      "id": "excusa_para_faltar", "nombre": "Excusa para faltar", "categoria": "humor", "estilo": "divertido",
+      "pregunta": "¿Qué excusa pondrías para faltar al trabajo?",
+      "opciones": [
+        ["Me enfermé", "persona en cama con termómetro, bolsa de hielo en la cabeza y pañuelos por todas partes"],
+        ["Me quedé dormido", "persona durmiendo profundamente mientras un reloj despertador salta enojado en el velador"],
+        ["Se rompió el auto", "persona rascándose la cabeza frente a un auto con el capó abierto echando mucho humo"],
+        ["El perro se lo comió", "perro culpable con pedazos de papel en la boca junto a un computador portátil mordido"],
+        ["No hay internet", "persona angustiada levantando un módem apagado con cables enredados"],
+        ["Se inundó la casa", "persona navegando dentro de su sala inundada sobre un flotador de pato"],
+        ["Mi abuela me necesita", "persona hablando por teléfono con cara de falsa preocupación mientras su abuela, feliz y sana, juega videojuegos con audífonos a su lado"],
+        ["Había mucho tráfico", "fila interminable de autos detenidos y un conductor jugando cartas sobre el techo"],
+        ["Me secuestró un ovni", "platillo volador subiendo con su rayo de luz a un oficinista con maletín"],
+        ["Me atrapó el ascensor", "persona apretada entre las puertas de un ascensor saludando con cara de resignación"],
+        ["Comí algo malo", "persona con cara verde sujetándose la panza junto a un plato de mariscos sospechoso"],
+        ["Era feriado, ¿o no?", "persona en bata y pantuflas mirando confundida un calendario en blanco sin números"]
+      ]
+    },
+    {
+      "id": "lo_que_mas_molesta", "nombre": "Lo que más molesta", "categoria": "humor", "estilo": "divertido",
+      "pregunta": "¿Qué te molesta más?",
+      "opciones": [
+        ["Pisar un bloque", "pie descalzo a punto de pisar un bloque de juguete puntiagudo y persona gritando de dolor"],
+        ["Mosquito de noche", "persona despierta en la oscuridad mirando furiosa a un mosquito que ronda su oreja"],
+        ["Masticar fuerte", "persona masticando con la boca abierta y migas volando, y otra al lado tapándose los oídos"],
+        ["Celular en el cine", "persona en una sala de cine oscura con el celular brillando fuerte y todos mirándola enojados"],
+        ["Sin batería", "persona desesperada mirando su teléfono con el símbolo de batería roja vacía"],
+        ["Calcetín mojado", "persona con calcetines pisando un charco en la cocina con cara de asco"],
+        ["Sin papel higiénico", "mano sosteniendo un rollo de papel higiénico vacío de cartón en un baño, con cara de pánico al fondo"],
+        ["El taladro del vecino", "persona en la cama tapándose la cabeza con la almohada mientras la pared tiembla por un taladro"],
+        ["La fila lenta", "persona envejeciendo con telarañas en una fila de supermercado que no avanza"],
+        ["Audios eternos", "persona con un teléfono en la oreja y cara de agotada, rodeada por una onda de sonido larguísima que da vueltas"],
+        ["El lunes temprano", "persona despeinada con ojeras apagando un despertador al amanecer"],
+        ["Que te roben papas", "mano ajena sacando papas fritas de un plato mientras su dueño mira indignado"]
+      ]
+    },
+    {
+      "id": "mayor_miedo", "nombre": "Mayor miedo", "categoria": "humor", "estilo": "divertido",
+      "pregunta": "¿Qué te daría más miedo?",
+      "opciones": [
+        ["Arañas", "araña peluda enorme de ojos grandes bajando por su hilo frente a una persona paralizada"],
+        ["Payasos", "payaso con sonrisa inquietante sosteniendo un globo rojo en un pasillo oscuro"],
+        ["Las alturas", "persona abrazada a un poste en la punta de un rascacielos, mirando hacia abajo"],
+        ["La oscuridad", "persona con una linterna pequeña en un pasillo muy oscuro donde brillan varios pares de ojos"],
+        ["Hablar en público", "persona sudando frente a un micrófono con un público enorme mirándola"],
+        ["El dentista", "persona aferrada a la silla mientras un dentista sonriente acerca un taladro"],
+        ["Tiburones", "aleta y boca de tiburón enorme asomando detrás de una persona en un flotador"],
+        ["Serpientes", "serpiente verde gigante enrollada mirando de frente a una persona congelada"],
+        ["Fantasmas", "fantasma blanco traslúcido saliendo de un clóset frente a una persona tapada con la sábana"],
+        ["Quedar encerrado", "persona dentro de un ascensor detenido y a oscuras apretando todos los botones"],
+        ["Las inyecciones", "enfermera amable con una jeringa exageradamente grande y paciente adulto desmayándose"],
+        ["Muñecas antiguas", "muñeca de porcelana antigua de mirada fija sentada sola en una mecedora a la luz de la luna"]
+      ]
+    },
+    {
+      "id": "ganar_la_loteria", "nombre": "Ganar la lotería", "categoria": "experiencias", "estilo": "escena",
+      "pregunta": "¿Qué harías si te ganas la lotería?",
+      "opciones": [
+        ["Una mansión", "mansión moderna con jardines y gran piscina al atardecer"],
+        ["Un yate", "yate blanco de lujo en una bahía turquesa"],
+        ["Vuelta al mundo", "maleta con un globo terráqueo, mapa y cámara frente a la ventana de un aeropuerto con un avión"],
+        ["Auto deportivo", "auto deportivo rojo de lujo sin marcas frente a un camino costero"],
+        ["Una isla propia", "pequeña isla tropical con una sola casa y un muelle, vista desde el aire"],
+        ["Viaje al espacio", "cabina de nave espacial con una gran ventana y la Tierra al fondo"],
+        ["Cine en casa", "sala de cine privada con sillones de cuero y pantalla gigante"],
+        ["Chef privado", "chef sirviendo una mesa elegante llena de platos en una cocina de lujo"],
+        ["Una gran fiesta", "fiesta enorme al aire libre con luces, confeti y fuegos artificiales"],
+        ["Refugio de animales", "campo verde con decenas de perros y gatos felices corriendo junto a un refugio de madera"],
+        ["Dejar de trabajar", "persona vista de espaldas en una hamaca frente al mar con un computador tirado en la arena"],
+        ["Guardarlo todo", "bóveda de banco abierta con montones de billetes y lingotes de oro"]
+      ]
+    },
+    {
+      "id": "epoca_historica", "nombre": "Época histórica", "categoria": "lugares", "estilo": "escena",
+      "pregunta": "¿A qué época viajarías?",
+      "opciones": [
+        ["Dinosaurios", "selva prehistórica con un tiranosaurio y dinosaurios de cuello largo"],
+        ["Cavernas", "cueva prehistórica con una fogata, pinturas rupestres y mamuts afuera"],
+        ["Antiguo Egipto", "pirámides y templos egipcios recién construidos junto al Nilo"],
+        ["Imperio Romano", "coliseo romano nuevo y lleno en un día de sol"],
+        ["Vikingos", "barcos vikingos con velas a rayas entrando a un fiordo nevado"],
+        ["Edad Media", "castillo medieval con caballeros a caballo y banderas"],
+        ["Piratas", "barco pirata con velas negras en una isla del Caribe"],
+        ["Lejano Oeste", "calle de un pueblo del lejano oeste con salón de madera y caballos"],
+        ["Años 20", "salón de baile de los años veinte con orquesta de jazz y decoración art déco"],
+        ["Años 60", "festival hippie de los sesenta con furgoneta de flores y colores psicodélicos"],
+        ["Años 80", "sala de videojuegos arcade de los ochenta con luces de neón"],
+        ["El futuro", "ciudad futurista con autos voladores y rascacielos luminosos"]
+      ]
+    },
+    {
+      "id": "apocalipsis_zombie", "nombre": "Apocalipsis zombie", "categoria": "humor", "estilo": "objeto",
+      "pregunta": "¿Qué llevarías a un apocalipsis zombie?",
+      "opciones": [
+        ["Bate de béisbol", "bate de béisbol de madera gastado con cinta en el mango"],
+        ["Sartén", "sartén grande de hierro fundido"],
+        ["Motosierra", "motosierra naranja"],
+        ["Katana", "katana japonesa con su funda negra"],
+        ["Arco y flechas", "arco de madera con un carcaj de flechas"],
+        ["Casa rodante", "casa rodante blindada con placas de metal y rejas"],
+        ["Perro guardián", "pastor alemán sentado con chaleco protector"],
+        ["Comida enlatada", "torre de latas de conserva con etiquetas de colores lisos"],
+        ["Botiquín", "botiquín rojo de primeros auxilios abierto con vendas"],
+        ["Guitarra eléctrica", "guitarra eléctrica roja con púas metálicas y abolladuras"],
+        ["Patineta", "patineta gastada con ruedas verdes"],
+        ["Traje de armadura", "armadura medieval completa de pie"]
+      ]
+    },
+    {
+      "id": "comida_rara", "nombre": "Comida rara", "categoria": "comida", "estilo": "objeto",
+      "pregunta": "¿Qué comida rara te atreverías a probar?",
+      "opciones": [
+        ["Grillos fritos", "pocillo de grillos fritos con limón y ají"],
+        ["Tarántula frita", "tarántula frita servida en un plato blanco"],
+        ["Caracoles", "plato de caracoles al ajillo con mantequilla y perejil"],
+        ["Durián", "fruta durián espinosa abierta mostrando su pulpa amarilla"],
+        ["Huevo centenario", "huevos centenarios chinos de color negro partidos por la mitad"],
+        ["Patas de pollo", "canasto de bambú con patas de pollo al vapor en salsa"],
+        ["Ostras crudas", "plato de ostras crudas con hielo y limón"],
+        ["Queso muy azul", "trozo de queso azul muy maduro con mucho moho"],
+        ["Pulpo entero", "pulpo entero a la parrilla en un plato"],
+        ["Helado de ajo", "cono de helado cremoso con dientes de ajo encima"],
+        ["Escorpión en palito", "brochetas de escorpiones fritos"],
+        ["Pizza de insectos", "pizza con queso fundido y gusanos tostados encima"]
+      ]
+    },
+    {
+      "id": "dulce", "nombre": "Dulce", "categoria": "comida", "estilo": "objeto",
+      "pregunta": "¿Qué dulce no podrías dejar?",
+      "opciones": [
+        ["Chocolate", "barra de chocolate de leche partida en trozos"],
+        ["Alfajor", "alfajor de chocolate partido mostrando el manjar"],
+        ["Dona", "dona glaseada rosada con chispas de colores"],
+        ["Brownie", "brownie húmedo con nueces"],
+        ["Churros", "churros con azúcar y una taza de chocolate"],
+        ["Gomitas", "montón de gomitas de ositos de colores"],
+        ["Algodón de azúcar", "algodón de azúcar rosado y celeste en un palito"],
+        ["Macarons", "torre de macarons de colores pastel"],
+        ["Flan", "flan con caramelo en un plato"],
+        ["Galletas con chips", "galletas con chips de chocolate apiladas"],
+        ["Berlín", "berlín relleno de crema pastelera con azúcar flor"],
+        ["Chupete", "chupete redondo gigante en espiral de colores"]
+      ]
+    },
+    {
+      "id": "baile", "nombre": "Baile", "categoria": "musica", "estilo": "divertido",
+      "pregunta": "¿Qué bailarías en una fiesta?",
+      "opciones": [
+        ["Salsa", "pareja bailando salsa con ropa elegante y colorida en una pista tropical"],
+        ["Cueca", "pareja con traje de huaso y vestido de china bailando cueca con pañuelos blancos en una ramada"],
+        ["Tango", "pareja vestida de negro y rojo en pose de tango en una calle empedrada de noche"],
+        ["Breakdance", "bailarín girando sobre la cabeza en una calle con grafitis abstractos"],
+        ["Ballet", "bailarín grandote y con barba con tutú rosado haciendo una pose perfecta de ballet"],
+        ["Cumbia", "grupo de amigos bailando cumbia en ronda con sombreros y guirnaldas"],
+        ["Vals", "pareja elegante bailando vals en un palacio con candelabros"],
+        ["Disco", "persona con traje blanco brillante apuntando al cielo sobre una pista de luces de colores"],
+        ["Flamenco", "bailaora con vestido rojo de lunares y abanico sobre un tablao"],
+        ["Coreografía K-pop", "grupo de cinco artistas inventados con ropa llamativa en una coreografía sincronizada"],
+        ["El robot", "persona bailando rígida como robot con ropa plateada"],
+        ["Swing", "pareja con ropa de los años cuarenta bailando swing, uno lanzando a la otra por el aire"]
+      ]
+    },
+    {
+      "id": "trabajo_por_un_dia", "nombre": "Trabajo por un día", "categoria": "experiencias", "estilo": "divertido",
+      "pregunta": "¿En qué trabajarías por un día?",
+      "opciones": [
+        ["Astronauta", "astronauta flotando en el espacio y saludando con la Tierra atrás"],
+        ["Piloto de avión", "piloto con lentes de sol en la cabina de un avión sobre las nubes"],
+        ["Chef", "chef lanzando una llamarada con el sartén en una cocina"],
+        ["Bombero", "bombero rescatando un gato de un árbol junto a su carro"],
+        ["DJ", "DJ con audífonos en un festival lleno de luces"],
+        ["Cuidador de zoológico", "cuidador alimentando a una jirafa que le saca el sombrero con la lengua"],
+        ["Detective", "detective con gabardina y lupa siguiendo huellas bajo un farol"],
+        ["Doble de acción", "doble de acción saltando en moto a través de un aro de fuego"],
+        ["Catador de helados", "persona feliz frente a una mesa con decenas de helados y una cuchara enorme"],
+        ["Buzo", "buzo saludando a una tortuga gigante en un arrecife de coral"],
+        ["Piloto de carreras", "piloto de carreras celebrando sobre su auto con un trofeo"],
+        ["Director de cine", "director de cine en su silla con megáfono en medio de un set con luces y cámara"]
+      ]
+    },
+    {
+      "id": "juego_de_infancia", "nombre": "Juego de infancia", "categoria": "entretencion", "estilo": "objeto",
+      "pregunta": "¿Con qué jugabas más de niño?",
+      "opciones": [
+        ["Trompo", "trompo de madera pintado con su cuerda"],
+        ["Bolitas", "montón de bolitas de vidrio de colores"],
+        ["Yoyó", "yoyó rojo clásico con su cuerda"],
+        ["Volantín", "volantín chileno de papel de colores con su hilo"],
+        ["Bloques", "castillo de bloques de plástico de colores para armar"],
+        ["Autitos", "autitos metálicos de colores en una pequeña pista"],
+        ["Muñeca", "muñeca de trapo con trenzas de lana y vestido floreado"],
+        ["Peluche", "oso de peluche café un poco gastado"],
+        ["Cuerda de saltar", "cuerda de saltar con mangos de madera"],
+        ["Consola antigua", "consola de videojuegos antigua genérica con dos controles y cartucho"],
+        ["Patines", "patines de cuatro ruedas coloridos"],
+        ["Pistola de agua", "pistola de agua de juguete de plástico naranja y verde transparente"]
+      ]
+    },
+    {
+      "id": "deporte", "nombre": "Deporte", "categoria": "deportes", "estilo": "divertido",
+      "pregunta": "¿Qué deporte practicarías?",
+      "opciones": [
+        ["Fútbol", "jugador de fútbol haciendo una chilena en un estadio"],
+        ["Básquetbol", "jugadora de básquetbol encestando con un gran salto"],
+        ["Tenis", "tenista estirándose para alcanzar una pelota en una cancha de arcilla"],
+        ["Surf", "surfista dentro del tubo de una ola turquesa"],
+        ["Boxeo", "boxeadora con guantes rojos en posición de pelea sobre el ring"],
+        ["Esquí", "esquiador bajando a toda velocidad por una montaña nevada"],
+        ["Escalada", "escalador colgando de una pared de roca con una gran vista"],
+        ["Skate", "skater en el aire sobre una rampa de cemento"],
+        ["Natación", "nadadora con gorra y lentes saltando desde el partidor a la piscina"],
+        ["Karate", "karateca con cinturón negro partiendo una pila de tablas"],
+        ["Ajedrez", "dos personas muy concentradas y sudando frente a un tablero de ajedrez con público"],
+        ["Sumo", "dos luchadores de sumo con mawashi empujándose en el dohyo, vistos hasta la cintura"]
+      ]
+    },
+    {
+      "id": "juego_del_parque", "nombre": "Juego del parque", "categoria": "experiencias", "estilo": "escena",
+      "pregunta": "¿A qué juego del parque te subirías?",
+      "opciones": [
+        ["Montaña rusa", "montaña rusa con un gran giro y gente con los brazos arriba"],
+        ["Rueda gigante", "rueda de la fortuna iluminada al anochecer"],
+        ["Autos chocadores", "pista de autos chocadores de colores con luces"],
+        ["Barco pirata", "barco pirata columpio en lo más alto de su vuelo"],
+        ["Casa del terror", "fachada de casa del terror de parque con niebla y luces verdes"],
+        ["Carrusel", "carrusel antiguo con caballos dorados iluminado"],
+        ["Caída libre", "torre de caída libre altísima con pasajeros bajando"],
+        ["Tazas giratorias", "tazas giratorias de colores en un parque"],
+        ["Tronquitos", "tronco de agua cayendo por un tobogán con una gran salpicadura"],
+        ["Sillas voladoras", "sillas voladoras girando contra el cielo azul"],
+        ["Karts", "carrera de karts en una pista con neumáticos de colores"],
+        ["Bungee inverso", "cápsula esférica con dos pasajeros lanzada al cielo por cuerdas elásticas de noche"]
+      ]
+    },
+    {
+      "id": "criatura_fantastica", "nombre": "Criatura fantástica", "categoria": "animales", "estilo": "divertido",
+      "pregunta": "¿Qué criatura fantástica adoptarías?",
+      "opciones": [
+        ["Dragón", "dragón bebé verde regordete echando una llamita, sentado en una sala"],
+        ["Unicornio", "unicornio blanco con crin arcoíris en un prado"],
+        ["Fénix", "ave fénix de plumas de fuego posada en una rama"],
+        ["Yeti", "yeti blanco peludo y tierno con bufanda en la nieve"],
+        ["Monstruo del lago", "monstruo de lago de cuello largo asomando sonriente con un pato en la cabeza"],
+        ["Extraterrestre", "extraterrestre turquesa peludo y redondo, con un solo ojo grande, cuatro brazos cortos y bufanda amarilla, saludando junto a su nave"],
+        ["Pegaso", "caballo alado gris plateado despegando entre nubes"],
+        ["Kraken bebé", "pulpo gigante bebé morado abrazando un barquito"],
+        ["Gigante de piedra", "gigante de piedra con musgo y flores sosteniendo un pajarito en la mano"],
+        ["Grifo", "grifo con cabeza de águila y cuerpo de león sobre una torre"],
+        ["Duende", "duende travieso con gorro verde y barba roja sobre una olla de oro"],
+        ["Perro de tres cabezas", "perro de tres cabezas tierno, cada una con una expresión distinta y una sola pelota"]
       ]
     }
   ]
