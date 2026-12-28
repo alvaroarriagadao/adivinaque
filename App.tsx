@@ -30,8 +30,10 @@ export default function App() {
 
   useEffect(() => {
     // Los conceptos se cargan aparte: la app abre aunque no haya internet
-    useGameStore.getState().load();
-    useSettingsStore.getState().load().then(initAudio);
+    useSettingsStore.getState().load().then(() => {
+      useGameStore.getState().load();
+      initAudio();
+    });
   }, []);
 
   useEffect(() => {

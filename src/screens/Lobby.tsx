@@ -3,7 +3,7 @@ import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleShee
 import { Feather } from '@expo/vector-icons';
 import Animated, { FadeOut, LinearTransition, ZoomIn } from 'react-native-reanimated';
 import { playEffect, vibrate } from '../audio/sound';
-import { DECKS, MAX_NAME, MAX_PLAYERS, MIN_PLAYERS, conceptsInDecks, newPlayer, playerTags, roundsPerPlayer } from '../game/logic';
+import { DECKS, MAX_NAME, MAX_PLAYERS, MIN_PLAYERS, newPlayer, playerTags, roundsPerPlayer } from '../game/logic';
 import { useGameStore } from '../store/gameStore';
 import { useSettingsStore } from '../store/settingsStore';
 import Avatar from '../ui/Avatar';
@@ -14,7 +14,7 @@ import TopBar from '../ui/TopBar';
 import { C, FONT, OUTLINE } from '../ui/theme';
 
 const LobbyScreen = ({ navigation }: { navigation: any }) => {
-  const { players, concepts, starting, addPlayer, removePlayer, movePlayer, cycleColor, startGame } = useGameStore();
+  const { players, concepts, starting, addPlayer, removePlayer, movePlayer, cycleColor, startGame, playable } = useGameStore();
   const { decks, lastPlayers, update } = useSettingsStore();
   const [name, setName] = useState('');
   const { height } = useWindowDimensions();
@@ -44,7 +44,7 @@ const LobbyScreen = ({ navigation }: { navigation: any }) => {
     if (await startGame()) {
       navigation.navigate('Game');
     } else {
-      Alert.alert('Sin conexión', 'No se pudieron cargar las preguntas. Revisa tu internet e inténtalo de nuevo.');
+      Alert.alert('Sin conexión', 'Para jugar sin internet, primero conéctate y toca «Jugar sin internet» en el inicio.');
     }
   };
 
@@ -55,7 +55,7 @@ const LobbyScreen = ({ navigation }: { navigation: any }) => {
   };
 
   const turns = players.length * roundsPerPlayer(players.length);
-  const available = conceptsInDecks(concepts, decks).length;
+  const available = playable().length;
   const willRepeat = concepts.length > 0 && players.length >= MIN_PLAYERS && available < turns;
   const tags = playerTags(players);
   const full = players.length >= MAX_PLAYERS;

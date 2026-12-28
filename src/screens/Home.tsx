@@ -5,13 +5,17 @@ import Animated, { BounceInDown, Easing, ZoomIn, useAnimatedStyle, useReducedMot
 import { useAutoUpdate } from '../hooks/useAutoUpdate';
 import Button from '../ui/Button';
 import Logo from '../ui/Logo';
+import OfflineStatus from '../ui/OfflineStatus';
 import Screen from '../ui/Screen';
 import { SoundButton } from '../ui/TopBar';
 import { C, FONT } from '../ui/theme';
 
+const TEXTS = 192; // Título, subtítulo y sus separaciones
+
 const HomeScreen = ({ navigation }: { navigation: any }) => {
   const { width, height } = useWindowDimensions();
-  const logo = Math.round(Math.min(width * 0.86, height * 0.42));
+  const [stage, setStage] = useState(height * 0.6); // Alto libre sobre los botones
+  const logo = Math.round(Math.max(110, Math.min(width * 0.86, height * 0.42, stage - TEXTS)));
   const reduced = useReducedMotion();
   const sway = useSharedValue(-1);
   const [untouched, setUntouched] = useState(true); // Recién abierta: se puede reiniciar sin molestar
@@ -37,7 +41,7 @@ const HomeScreen = ({ navigation }: { navigation: any }) => {
   return (
     <Screen color={C.yellow} darkText>
       <View style={styles.top}><SoundButton /></View>
-      <View style={styles.stage}>
+      <View style={styles.stage} onLayout={e => setStage(e.nativeEvent.layout.height)}>
         <Animated.View entering={BounceInDown.duration(700)} style={{ alignSelf: 'stretch' }}>
           <Text style={styles.title} accessibilityRole="header">¡Adivina{'\n'}qué!</Text>
         </Animated.View>
@@ -49,6 +53,7 @@ const HomeScreen = ({ navigation }: { navigation: any }) => {
       <View style={styles.buttons}>
         <Button label="Jugar" icon="play" onPress={() => open('Lobby')} color={C.red} textColor={C.white} />
         <Button label="Cómo se juega" onPress={() => open('Rules')} color={C.bone} small />
+        <OfflineStatus onStart={() => setUntouched(false)} />
         {update.pending && <Button label="Actualizar el juego" icon="download" onPress={update.apply} color={C.green} textColor={C.white} small />}
       </View>
     </Screen>

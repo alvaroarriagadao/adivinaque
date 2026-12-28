@@ -11,6 +11,7 @@ interface SavedSettings {
   track: TrackId;
   decks: string[];
   lastPlayers: { name: string; color: string }[];
+  offline: boolean; // Pidió guardar las imágenes en el teléfono
 }
 
 interface SettingsState extends SavedSettings {
@@ -25,6 +26,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   track: 'original',
   decks: [],
   lastPlayers: [],
+  offline: false,
   loaded: false,
 
   load: async () => {
@@ -34,7 +36,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
 
   update: (changes) => {
     set(changes);
-    const { musicOn, effectsOn, track, decks, lastPlayers } = get();
-    writeJson(FILE, { musicOn, effectsOn, track, decks, lastPlayers });
+    const { musicOn, effectsOn, track, decks, lastPlayers, offline } = get();
+    writeJson(FILE, { musicOn, effectsOn, track, decks, lastPlayers, offline });
   },
 }));

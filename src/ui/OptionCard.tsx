@@ -4,6 +4,7 @@ import Animated, { interpolate, useAnimatedStyle, useSharedValue, withDelay, wit
 import { Feather } from '@expo/vector-icons';
 import { Option } from '../game/logic';
 import { playEffect } from '../audio/sound';
+import { localUri } from '../store/offlineStore';
 import Logo from './Logo';
 import { C, FONT, OUTLINE, fitBold } from './theme';
 
@@ -88,7 +89,7 @@ const OptionCard: React.FC<Props> = ({ option, size, index, state = 'idle', onPr
               <Text style={styles.missingText}>No se pudo cargar</Text>
             </View>
           ) : (
-            <Image key={attempt} source={{ uri: option.uri }} style={styles.image} onLoad={reveal} onError={handleError} fadeDuration={0} />
+            <Image key={attempt} source={{ uri: attempt === 0 ? localUri(option.uri) : option.uri }} style={styles.image} onLoad={reveal} onError={handleError} fadeDuration={0} />
           )}
           {!!option.nombre && (
             <Text style={[styles.name, { fontSize: fitBold(option.nombre, size - 14, 13, 6) }]} numberOfLines={1} allowFontScaling={false}>{option.nombre}</Text>

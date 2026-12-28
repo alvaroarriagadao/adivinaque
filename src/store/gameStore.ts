@@ -1,4 +1,4 @@
-import { Image } from 'react-native';
+import { AppState, Image } from 'react-native';
 import { create } from 'zustand';
 import {
   Concept, Guess, MAX_PLAYERS, MIN_PLAYERS, Option, Player, RoundResult,
@@ -7,6 +7,7 @@ import {
 import { fetchConcepts } from '../services/firebaseService';
 import { readJson, writeJson } from '../services/storage';
 import { PLAYER_COLORS } from '../ui/theme';
+import { localConcepts, localUri, useOfflineStore } from './offlineStore';
 import { useSettingsStore } from './settingsStore';
 
 const CONCEPTS_FILE = 'conceptos.json';
@@ -21,6 +22,7 @@ interface Round {
 
 interface GameState {
   concepts: Concept[];
+  online: boolean | null; // Si respondió Firebase la última vez; null mientras no se sabe
   history: string[]; // Conceptos jugados, del más antiguo al más reciente
   seen: Record<string, string[]>; // Imágenes ya vistas de cada concepto, en orden
 
@@ -43,6 +45,8 @@ interface GameState {
   recentCategories: string[];
 
   load: () => Promise<void>;
+  download: () => Promise<boolean>;
+  playable: () => Concept[];
   addPlayer: (name: string) => void;
   removePlayer: (id: string) => void;
   movePlayer: (index: number, direction: -1 | 1) => void;
@@ -62,12 +66,11 @@ export const holderIndex = (s: Pick<GameState, 'phase' | 'chooserIndex' | 'guess
   s.phase === 'guessing' ? guesserIndex(s.chooserIndex, s.guesses.length, s.players.length) : s.chooserIndex;
 
 export const useGameStore = create<GameState>((set, get) => {
-  const prefetch = (options: Option[]) => options.forEach(o => { Image.prefetch(o.uri).catch(() => {}); });
+  const prefetch = (options: Option[]) => options.forEach(o => { if (localUri(o.uri) === o.uri) Image.prefetch(o.uri).catch(() => {}); });
 
   const prepareRound = (excludeIds: string[]): Round => {
-    const { concepts, history, recentCategories, seen } = get();
-    const pool = conceptsInDecks(concepts, useSettingsStore.getState().decks);
-    const concept = pickConcept(pool.length ? pool : concepts, history, recentCategories, excludeIds);
+    const { playable, history, recentCategories, seen } = get();
+    const concept = pickConcept(playable(), history, recentCategories, excludeIds);
     const options = pickOptions(concept, seen[concept.id] ?? []);
     prefetch(options);
     return { concept, options };
@@ -91,17 +94,41 @@ export const useGameStore = create<GameState>((set, get) => {
     set({ nextRound: prepareRound([round.concept.id]) });
   };
 
-  const refreshConcepts = async () => {
-    const concepts = await fetchConcepts();
-    if (concepts.length === 0) throw new Error('Firebase no devolvió conceptos');
-    set({ concepts });
-    writeJson(CONCEPTS_FILE, concepts);
+  let refreshing: Promise<void> | null = null;
+  const refreshConcepts = () => {
+    refreshing ??= (async () => {
+      try {
+        const concepts = await fetchConcepts();
+        if (concepts.length === 0) throw new Error('Firebase no devolvió conceptos');
+        set({ concepts, online: true });
+        useOfflineStore.getState().measure(concepts);
+        writeJson(CONCEPTS_FILE, concepts);
+      } catch (error) {
+        set({ online: false });
+        throw error;
+      } finally {
+        refreshing = null;
+      }
+    })();
+    return refreshing;
   };
+
+  /** Actualiza los conceptos y, si se pidió jugar sin internet, baja las imágenes nuevas. */
+  const update = async () => {
+    await refreshConcepts().catch(() => {}); // Sin conexión se juega con lo guardado
+    if (useSettingsStore.getState().offline) useOfflineStore.getState().sync(get().concepts, !!get().online);
+  };
+
+  const localInDecks = () => conceptsInDecks(localConcepts(get().concepts), useSettingsStore.getState().decks);
+  /** Con la mayoría guardada se juega solo con eso, haya o no internet. */
+  const enoughLocal = (local: Concept[]) =>
+    local.length > 0 && local.length >= conceptsInDecks(get().concepts, useSettingsStore.getState().decks).length / 2;
 
   const pass = (changes: Partial<GameState>) => set({ ...changes, ready: false, step: get().step + 1 });
 
   return {
     concepts: [],
+    online: null,
     history: [],
     seen: {},
     players: [],
@@ -124,12 +151,47 @@ export const useGameStore = create<GameState>((set, get) => {
       const [cached, saved] = await Promise.all([
         readJson<Concept[]>(CONCEPTS_FILE),
         readJson<string[] | { history: string[]; seen: Record<string, string[]> }>(HISTORY_FILE),
+        useOfflineStore.getState().load(),
       ]);
-      if (cached?.length) set({ concepts: cached });
+      if (cached?.length) {
+        set({ concepts: cached });
+        useOfflineStore.getState().measure(cached);
+      }
       // La versión anterior guardaba solo la lista de ids
       if (Array.isArray(saved)) set({ history: saved });
       else if (saved) set({ history: saved.history ?? [], seen: saved.seen ?? {} });
-      refreshConcepts().catch(() => {}); // Sin conexión se juega con lo guardado
+      update();
+      // Al volver a la app se retoma lo que quedó pendiente por falta de internet
+      AppState.addEventListener('change', state => {
+        const { done, total, downloading } = useOfflineStore.getState();
+        const pending = useSettingsStore.getState().offline && done < total && !downloading;
+        if (state === 'active' && (!get().online || pending)) update();
+      });
+    },
+
+    download: async () => {
+      try {
+        if (get().concepts.length === 0) await refreshConcepts();
+      } catch {
+        return false;
+      }
+      useSettingsStore.getState().update({ offline: true });
+      const before = useOfflineStore.getState().done;
+      await useOfflineStore.getState().sync(get().concepts, !!get().online);
+      const { done, total, downloading } = useOfflineStore.getState();
+      return downloading || done === total || done > before; // Si algo avanzó, el botón ofrece seguir
+    },
+
+    playable: () => {
+      const { concepts, online } = get();
+      const local = localInDecks();
+      if (local.length && (online === false || enoughLocal(local))) return local;
+      if (online === false) {
+        const anyLocal = localConcepts(concepts);
+        if (anyLocal.length) return anyLocal;
+      }
+      const pool = conceptsInDecks(concepts, useSettingsStore.getState().decks);
+      return pool.length ? pool : concepts;
     },
 
     addPlayer: (name) => {
@@ -164,7 +226,11 @@ export const useGameStore = create<GameState>((set, get) => {
       if (starting || players.length < MIN_PLAYERS) return true;
       set({ starting: true });
       try {
-        if (get().concepts.length === 0) await refreshConcepts();
+        if (!enoughLocal(localInDecks())) {
+          if (get().online === null) await refreshConcepts().catch(() => {});
+          // Sin nada guardado hace falta internet: se intenta otra vez antes de avisar
+          if (!get().online && localConcepts(get().concepts).length === 0) await refreshConcepts();
+        }
         useSettingsStore.getState().update({ lastPlayers: players.map(({ name, color }) => ({ name, color })) });
         playRound(prepareRound([]));
         pass({
