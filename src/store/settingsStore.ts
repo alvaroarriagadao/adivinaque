@@ -10,7 +10,6 @@ interface SavedSettings {
   effectsOn: boolean;
   track: TrackId;
   decks: string[];
-  lastPlayers: { name: string; color: string }[];
   offline: boolean; // Pidió guardar las imágenes en el teléfono
 }
 
@@ -25,18 +24,20 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   effectsOn: true,
   track: 'original',
   decks: [],
-  lastPlayers: [],
   offline: false,
   loaded: false,
 
   load: async () => {
-    const saved = await readJson<Partial<SavedSettings>>(FILE);
-    set({ ...saved, loaded: true });
+    const saved = await readJson<Partial<SavedSettings> & { lastPlayers?: unknown }>(FILE);
+    // Las versiones anteriores guardaban los nombres de los jugadores: se borran del teléfono
+    const { lastPlayers, ...settings } = saved ?? {};
+    set({ ...settings, loaded: true });
+    if (lastPlayers) get().update({});
   },
 
   update: (changes) => {
     set(changes);
-    const { musicOn, effectsOn, track, decks, lastPlayers, offline } = get();
-    writeJson(FILE, { musicOn, effectsOn, track, decks, lastPlayers, offline });
+    const { musicOn, effectsOn, track, decks, offline } = get();
+    writeJson(FILE, { musicOn, effectsOn, track, decks, offline });
   },
 }));

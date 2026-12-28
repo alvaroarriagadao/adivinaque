@@ -12,6 +12,8 @@ import { useSettingsStore } from './settingsStore';
 
 const CONCEPTS_FILE = 'conceptos.json';
 const HISTORY_FILE = 'conceptos-usados.json';
+// Tras tanto rato fuera de la app se da por terminada la junta y se olvidan los jugadores
+const FORGET_PLAYERS_MS = 6 * 60 * 60 * 1000;
 
 export type Phase = 'lobby' | 'choosing' | 'guessing' | 'reveal' | 'final';
 
@@ -162,7 +164,13 @@ export const useGameStore = create<GameState>((set, get) => {
       else if (saved) set({ history: saved.history ?? [], seen: saved.seen ?? {} });
       update();
       // Al volver a la app se retoma lo que quedó pendiente por falta de internet
+      let leftAt: number | null = null;
       AppState.addEventListener('change', state => {
+        if (state === 'background') leftAt = Date.now();
+        if (state === 'active') {
+          if (leftAt !== null && Date.now() - leftAt > FORGET_PLAYERS_MS) get().leaveGame(false);
+          leftAt = null;
+        }
         const { done, total, downloading } = useOfflineStore.getState();
         const pending = useSettingsStore.getState().offline && done < total && !downloading;
         if (state === 'active' && (!get().online || pending)) update();
@@ -231,7 +239,6 @@ export const useGameStore = create<GameState>((set, get) => {
           // Sin nada guardado hace falta internet: se intenta otra vez antes de avisar
           if (!get().online && localConcepts(get().concepts).length === 0) await refreshConcepts();
         }
-        useSettingsStore.getState().update({ lastPlayers: players.map(({ name, color }) => ({ name, color })) });
         playRound(prepareRound([]));
         pass({
           players: get().players.map(resetPlayer),

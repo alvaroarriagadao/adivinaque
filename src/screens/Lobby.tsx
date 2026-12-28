@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import Animated, { FadeOut, LinearTransition, ZoomIn } from 'react-native-reanimated';
 import { playEffect, vibrate } from '../audio/sound';
-import { DECKS, MAX_NAME, MAX_PLAYERS, MIN_PLAYERS, newPlayer, playerTags, roundsPerPlayer } from '../game/logic';
+import { DECKS, MAX_NAME, MAX_PLAYERS, MIN_PLAYERS, playerTags, roundsPerPlayer } from '../game/logic';
 import { useGameStore } from '../store/gameStore';
 import { useSettingsStore } from '../store/settingsStore';
 import Avatar from '../ui/Avatar';
@@ -15,26 +15,29 @@ import { C, FONT, OUTLINE } from '../ui/theme';
 
 const LobbyScreen = ({ navigation }: { navigation: any }) => {
   const { players, concepts, starting, addPlayer, removePlayer, movePlayer, cycleColor, startGame, playable } = useGameStore();
-  const { decks, lastPlayers, update } = useSettingsStore();
+  const { decks, update } = useSettingsStore();
   const [name, setName] = useState('');
+  const typed = useRef(''); // Lo que muestra el campo, tal cual
+  const leftover = useRef(''); // Nombre recién agregado que el campo quizás aún no borra
   const { height } = useWindowDimensions();
 
-  // Los mismos amigos de la última vez ya vienen puestos
-  useEffect(() => {
-    if (useGameStore.getState().players.length === 0 && lastPlayers.length > 0) {
-      useGameStore.setState({ players: lastPlayers.map((p, i) => newPlayer(`ultimo-${i}-${Date.now()}`, p.name, p.color)) });
-    }
-  }, []);
+  // El campo se vacía con un pequeño retraso: si ya se escribe el siguiente nombre, llega pegado al anterior
+  const handleType = (text: string) => {
+    typed.current = text;
+    if (text.length <= leftover.current.length || !text.startsWith(leftover.current)) leftover.current = '';
+    setName(text.slice(leftover.current.length).slice(0, MAX_NAME));
+  };
 
-  // Recibe el texto del propio campo: el estado puede ir un paso atrás si se escribe rápido
+  // Usa el texto del propio campo: el estado puede ir un paso atrás si se escribe rápido
   const handleAdd = (text: string) => {
-    const clean = text.trim();
+    const clean = (text.startsWith(leftover.current) ? text.slice(leftover.current.length) : text).trim().slice(0, MAX_NAME);
     if (!clean) return;
     if (useGameStore.getState().players.some(p => p.name.toLowerCase() === clean.toLowerCase())) {
       Alert.alert('Ese nombre ya está', 'Agrégale el apellido o un apodo para distinguirlos.');
       return;
     }
     addPlayer(clean);
+    leftover.current = text;
     setName('');
     playEffect('select');
     vibrate(30);
@@ -79,15 +82,14 @@ const LobbyScreen = ({ navigation }: { navigation: any }) => {
               placeholder={full ? `Máximo ${MAX_PLAYERS} jugadores` : 'Nombre'}
               placeholderTextColor="#5E7276"
               value={name}
-              onChangeText={setName}
+              onChangeText={handleType}
               onSubmitEditing={e => handleAdd(e.nativeEvent.text)}
               submitBehavior="submit"
-              maxLength={MAX_NAME}
               editable={!full}
               autoCorrect={false}
               accessibilityLabel="Nombre del jugador"
             />
-            <Button label="Agregar" onPress={() => handleAdd(name)} disabled={full || !name.trim()} color={C.blue} textColor={C.white} small sound="select" style={{ width: 118 }} />
+            <Button label="Agregar" onPress={() => handleAdd(typed.current)} disabled={full || !name.trim()} color={C.blue} textColor={C.white} small sound="select" style={{ width: 118 }} />
           </View>
 
           {players.map((player, i) => (

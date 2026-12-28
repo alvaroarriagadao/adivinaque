@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { Alert, BackHandler, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -17,6 +17,11 @@ const GameScreen = ({ navigation }: { navigation: any }) => {
 
   const toHome = useCallback(() => { navigation.popToTop(); leaveGame(true); }, []);
   const toLobby = useCallback(() => { navigation.goBack(); leaveGame(true); }, []);
+
+  // La partida pudo cerrarse sola tras muchas horas fuera de la app
+  useEffect(() => {
+    if (phase === 'lobby' && navigation.isFocused()) navigation.popToTop();
+  }, [phase]);
 
   const confirmExit = useCallback(() => {
     Alert.alert('Salir de la partida', 'Se perderán los puntos de esta partida.', [
