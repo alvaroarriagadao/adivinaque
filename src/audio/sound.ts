@@ -29,9 +29,10 @@ export const TRACKS: { id: TrackId; name: string; source: number }[] = [
 ];
 
 // La voz del teléfono no se puede subir: para que destaque, lo demás va más bajo
-const MUSIC_VOLUME = 0.22;
+const MUSIC_VOLUME = 0.18;
 const DUCKED_VOLUME = 0.06;
-const EFFECTS_VOLUME = 0.6;
+const VOICE_VOLUME = 0.03; // Música de fondo mientras habla el narrador
+const EFFECTS_VOLUME = 0.5;
 
 const loaded: Partial<Record<EffectName, Audio.Sound>> = {};
 
@@ -51,7 +52,7 @@ export const vibrate = (pattern: number | number[]) => {
 let music: { id: TrackId; sound: Audio.Sound } | null = null;
 let ducked = false;
 let voiceSpeaking = false;
-const musicStatus = () => ({ shouldPlay: !voiceSpeaking, volume: ducked ? DUCKED_VOLUME : MUSIC_VOLUME });
+const musicStatus = () => ({ shouldPlay: true, volume: voiceSpeaking ? VOICE_VOLUME : ducked ? DUCKED_VOLUME : MUSIC_VOLUME });
 const applyMusic = () => { music?.sound.setStatusAsync(musicStatus()).catch(() => {}); };
 let musicQueue: Promise<void> = Promise.resolve();
 
@@ -79,8 +80,8 @@ export const duckMusic = (on: boolean) => {
   applyMusic();
 };
 
-/** Pausa la música mientras habla la voz. */
-export const pauseMusicForVoice = (on: boolean) => {
+/** Deja la música muy de fondo mientras habla el narrador. */
+export const duckForVoice = (on: boolean) => {
   if (voiceSpeaking === on) return;
   voiceSpeaking = on;
   applyMusic();
@@ -92,7 +93,7 @@ export const initAudio = async () => {
   useSettingsStore.subscribe((state, previous) => {
     if (state.musicOn !== previous.musicOn || state.track !== previous.track) syncMusic();
   });
-  // Si la voz terminó con la app en segundo plano, la música se retoma al volver
+  // Si el narrador terminó con la app en segundo plano, el volumen se corrige al volver
   AppState.addEventListener('change', state => { if (state === 'active') applyMusic(); });
   for (const name of Object.keys(EFFECTS) as EffectName[]) {
     try {

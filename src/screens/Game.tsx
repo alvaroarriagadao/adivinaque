@@ -8,6 +8,7 @@ import ChooseScreen from './Choose';
 import FinalScreen from './Final';
 import GuessScreen from './Guess';
 import PassScreen from './Pass';
+import RecapScreen from './Recap';
 import RevealScreen from './Reveal';
 
 /** Muestra una sola pantalla según la fase. La clave `step` la reinicia en cada cambio de manos. */
@@ -44,6 +45,7 @@ const GameScreen = ({ navigation }: { navigation: any }) => {
   if (!ready) return <PassScreen key={step} />;
   if (phase === 'choosing') return <ChooseScreen key={step} onExit={confirmExit} />;
   if (phase === 'guessing') return <GuessScreen key={step} onExit={confirmExit} />;
+  if (phase === 'recap') return <RecapScreen key={step} onExit={confirmExit} />;
   return <RevealScreen key={step} onExit={confirmExit} />;
 };
 

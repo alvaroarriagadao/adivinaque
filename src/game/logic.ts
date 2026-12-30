@@ -63,8 +63,9 @@ export const MAX_PLAYERS = 10;
 export const MAX_NAME = 20;
 export const OPTIONS_PER_ROUND = 4;
 
-const SPEED_FULL_MS = 3000;
-const SPEED_ZERO_MS = 15000;
+// El narrador alcanza a terminar la frase antes de que el bono empiece a bajar
+const SPEED_FULL_MS = 4500;
+const SPEED_ZERO_MS = 16500;
 // Una pausa larga no debe arruinar el desempate por tiempo
 const MAX_COUNTED_MS = 60000;
 

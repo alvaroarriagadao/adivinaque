@@ -144,7 +144,7 @@ const RevealScreen = ({ onExit }: { onExit: () => void }) => {
           </ScrollView>
           <Animated.View entering={FadeIn.delay(700)}>
             <Button
-              label={turn >= totalTurns ? '¿Quién ganó?' : `Ahora elige ${next.name}`}
+              label={turn >= totalTurns ? '¿Quién ganó?' : turn % players.length === 0 ? 'Ver cómo van' : `Ahora elige ${next.name}`}
               icon={turn >= totalTurns ? 'award' : undefined}
               onPress={() => nextTurn(step)}
               sound="confirm"

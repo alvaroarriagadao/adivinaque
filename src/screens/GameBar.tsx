@@ -7,6 +7,7 @@ const GameBar = ({ onExit }: { onExit: () => void }) => {
   return (
     <TopBar
       left={{ icon: 'x', label: 'Salir de la partida', onPress: onExit }}
+      narrator
       title={`Turno ${turn} de ${totalTurns}`}
     />
   );

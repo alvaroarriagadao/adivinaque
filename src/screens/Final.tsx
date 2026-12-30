@@ -4,13 +4,15 @@ import { Feather } from '@expo/vector-icons';
 import Animated, { FadeInDown, FadeInUp, useAnimatedStyle, useSharedValue, withDelay, withSpring } from 'react-native-reanimated';
 import { playEffect, vibrate } from '../audio/sound';
 import { Player, getAwards, playerTags, rankPlayers, tieBreakReason } from '../game/logic';
+import { winnerLine } from '../game/narration';
+import { useNarration } from '../hooks/useNarration';
 import { useGameStore } from '../store/gameStore';
 import Avatar from '../ui/Avatar';
 import Burst from '../ui/Burst';
 import Button from '../ui/Button';
 import ConfettiRain from '../ui/ConfettiRain';
 import Screen from '../ui/Screen';
-import { SoundButton } from '../ui/TopBar';
+import { NarratorButton, SoundButton } from '../ui/TopBar';
 import { C, FONT, OUTLINE, T, titleShadow } from '../ui/theme';
 
 const WINNER_AT = 1900;
@@ -44,6 +46,7 @@ const FinalScreen = ({ onExit, onLobby }: { onExit: () => void; onLobby: () => v
   const tags = useMemo(() => playerTags(players), []);
   const tie = tieBreakReason(ranked);
   const [first, second] = ranked;
+  useNarration(celebrating ? winnerLine(ranked, tie === 'shared') : null, 1100); // Después de la fanfarria
 
   useEffect(() => {
     playEffect('drumroll');
@@ -62,7 +65,7 @@ const FinalScreen = ({ onExit, onLobby }: { onExit: () => void; onLobby: () => v
   return (
     <Screen color={C.ink}>
       {celebrating && <ConfettiRain />}
-      <View style={styles.top}><SoundButton /></View>
+      <View style={styles.top}><NarratorButton /><SoundButton /></View>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           {celebrating ? (
@@ -84,7 +87,7 @@ const FinalScreen = ({ onExit, onLobby }: { onExit: () => void; onLobby: () => v
           <Animated.View key={player.id} entering={FadeInDown.delay(WINNER_AT + 400 + i * 90)} style={styles.row}>
             <Text style={styles.rowPlace}>{i + 4}</Text>
             <Avatar tag={tags[player.id]} color={player.color} size={34} />
-            <Text style={styles.rowName} numberOfLines={1}>{player.name}</Text>
+            <Text style={[styles.rowName, player.name.length > 14 && styles.longRowName]} numberOfLines={2}>{player.name}</Text>
             <Text style={styles.rowScore}>{player.score}</Text>
           </Animated.View>
         ))}
@@ -111,7 +114,7 @@ const FinalScreen = ({ onExit, onLobby }: { onExit: () => void; onLobby: () => v
 };
 
 const styles = StyleSheet.create({
-  top: { alignItems: 'flex-end', paddingVertical: 8 },
+  top: { flexDirection: 'row', justifyContent: 'flex-end', gap: 10, paddingVertical: 8 },
   scroll: { paddingBottom: 12 },
   header: { minHeight: 86, justifyContent: 'center' },
   winner: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 42, lineHeight: 52, paddingTop: 6, color: C.yellow, textAlign: 'center', ...titleShadow },
@@ -127,6 +130,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: C.bone, borderRadius: 16, borderWidth: OUTLINE, borderColor: C.ink, paddingHorizontal: 12, paddingVertical: 6, marginBottom: 6 },
   rowPlace: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 18, lineHeight: 24, paddingTop: 4, color: C.ink, width: 24, textAlign: 'center' },
   rowName: { flex: 1, fontFamily: FONT.bold, fontSize: 16, color: C.ink },
+  longRowName: { fontSize: 13, lineHeight: 16 },
   rowScore: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 20, lineHeight: 26, paddingTop: 4, color: C.ink, minWidth: 60, textAlign: 'right' },
   award: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 8, paddingHorizontal: 12 },
   awardTitle: { fontFamily: FONT.display, textTransform: 'uppercase', fontSize: 18, lineHeight: 24, paddingTop: 3, color: C.yellow },

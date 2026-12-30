@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { playEffect } from '../audio/sound';
 import { Option, POINTS, speedBonus } from '../game/logic';
+import { guessLine } from '../game/narration';
 import { holderIndex, useGameStore } from '../store/gameStore';
 import Button from '../ui/Button';
 import CardGrid from '../ui/CardGrid';
@@ -37,6 +38,7 @@ const GuessScreen = ({ onExit }: { onExit: () => void }) => {
   const [selected, setSelected] = useState<Option | null>(null);
   const [double, setDouble] = useState(false);
   const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [spoken] = useState(() => guessLine(guesser.name, chooser.name));
   const shown = useRef(0);
 
   // El tiempo corre desde que se ven las cuatro imágenes; con mala señal parte igual a los 6 s
@@ -62,7 +64,7 @@ const GuessScreen = ({ onExit }: { onExit: () => void }) => {
   return (
     <Screen color={guesser.color}>
       <GameBar onExit={onExit} />
-      <SpokenTitle text={title} spoken={title} style={guesser.name.length + chooser.name.length > 11 && styles.longTitle} />
+      <SpokenTitle text={title} spoken={spoken} style={guesser.name.length + chooser.name.length > 11 && styles.longTitle} />
       <Text style={[T.strong, { marginBottom: 6, fontSize: fitBold(round.concept.pregunta, width - 36, 16, 11) }]} numberOfLines={1} allowFontScaling={false}>{round.concept.pregunta}</Text>
       <SpeedBonus startedAt={startedAt} />
       <CardGrid

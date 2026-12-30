@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { playEffect } from '../audio/sound';
 import { Option } from '../game/logic';
+import { chooseLine } from '../game/narration';
 import { useGameStore } from '../store/gameStore';
 import Button from '../ui/Button';
 import CardGrid from '../ui/CardGrid';
@@ -15,6 +16,7 @@ import GameBar from './GameBar';
 const ChooseScreen = ({ onExit }: { onExit: () => void }) => {
   const { players, chooserIndex, round, step, changeUsed, choose, changeImages, changeConcept } = useGameStore();
   const [selected, setSelected] = useState<Option | null>(null);
+  const spoken = useMemo(() => (round ? chooseLine(players[chooserIndex].name, round.concept.pregunta) : ''), [round?.concept.id]);
   if (!round) return null;
 
   const toggle = (option: Option) => {
@@ -31,7 +33,7 @@ const ChooseScreen = ({ onExit }: { onExit: () => void }) => {
     <Screen color={players[chooserIndex].color}>
       <GameBar onExit={onExit} />
       <Animated.View key={round.concept.id} entering={FadeIn.duration(300)} style={styles.question}>
-        <SpokenTitle text={round.concept.pregunta} spoken={`${players[chooserIndex].name}, ${round.concept.pregunta}`} />
+        <SpokenTitle text={round.concept.pregunta} spoken={spoken} />
       </Animated.View>
       <CardGrid
         options={round.options}

@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Pressable, StyleSheet, Text, TextStyle, StyleProp } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { hasVoice, speak, stopSpeaking } from '../audio/voice';
+import { hasVoice, speak } from '../audio/voice';
+import { useNarration } from '../hooks/useNarration';
 import { useSettingsStore } from '../store/settingsStore';
 import { C, T } from './theme';
 
@@ -11,10 +12,7 @@ interface Props { text: string; spoken: string; style?: StyleProp<TextStyle> }
 const SpokenTitle = ({ text, spoken, style }: Props) => {
   const voiceOn = useSettingsStore(s => s.voiceOn) && hasVoice;
 
-  useEffect(() => {
-    const timer = setTimeout(() => speak(spoken), 500); // Después del sonido de las cartas
-    return () => { clearTimeout(timer); stopSpeaking(); };
-  }, [spoken]);
+  useNarration(spoken);
 
   return (
     <Pressable
@@ -26,7 +24,7 @@ const SpokenTitle = ({ text, spoken, style }: Props) => {
       accessibilityHint={voiceOn ? 'Repite la pregunta en voz alta' : undefined}
     >
       <Text style={[T.question, styles.text, style]} numberOfLines={2} adjustsFontSizeToFit>{text}</Text>
-      {voiceOn && <Feather name="volume-2" size={22} color={C.white} />}
+      {voiceOn && <Feather name="repeat" size={18} color={C.white} />}
     </Pressable>
   );
 };
