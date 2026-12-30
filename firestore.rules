@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /concepts/{document} {
+      allow read: if true;
+    }
+
+    // Registro de gustos: la app solo puede agregar. Nadie puede leerlo, cambiarlo ni borrarlo desde fuera.
+    match /elecciones/{id} {
+      function esTexto(valor, largo) {
+        return valor is string && valor.size() <= largo;
+      }
+      function esValida(d) {
+        return d.keys().hasOnly(['fecha', 'partida', 'jugador', 'concepto', 'categoria', 'opciones', 'eligio', 'nombre', 'respuestas'])
+          && d.keys().hasAll(['fecha', 'partida', 'jugador', 'concepto', 'opciones', 'eligio', 'respuestas'])
+          && d.fecha is timestamp && d.fecha < request.time + duration.value(1, 'd')
+          && esTexto(d.partida, 40) && esTexto(d.jugador, 40) && esTexto(d.concepto, 80)
+          && esTexto(d.categoria, 40) && esTexto(d.nombre, 80)
+          && d.opciones is list && d.opciones.size() == 4 && d.opciones.join('').size() <= 800
+          && d.eligio in d.opciones
+          && d.respuestas is map && d.respuestas.size() >= 1 && d.respuestas.size() <= 9
+          && d.opciones.hasAll(d.respuestas.values())
+          && d.respuestas.keys().join('').size() <= 400;
+      }
+      allow create: if id.size() <= 40 && esValida(request.resource.data);
+      // Reenviar lo mismo tras un corte de internet no es un error
+      allow update: if request.resource.data == resource.data;
+    }
+  }
+}

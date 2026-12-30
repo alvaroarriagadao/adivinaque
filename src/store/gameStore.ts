@@ -5,6 +5,7 @@ import {
   conceptsInDecks, guesserIndex, newPlayer, pickConcept, pickOptions, resetPlayer, roundsPerPlayer, scoreRound, shuffle,
 } from '../game/logic';
 import { fetchConcepts } from '../services/firebaseService';
+import { loadStats, recordChoice, sendStats } from '../services/stats';
 import { readJson, writeJson } from '../services/storage';
 import { PLAYER_COLORS } from '../ui/theme';
 import { localConcepts, localUri, useOfflineStore } from './offlineStore';
@@ -15,7 +16,7 @@ const HISTORY_FILE = 'conceptos-usados.json';
 // Tras tanto rato fuera de la app se da por terminada la junta y se olvidan los jugadores
 const FORGET_PLAYERS_MS = 6 * 60 * 60 * 1000;
 
-export type Phase = 'lobby' | 'choosing' | 'guessing' | 'reveal' | 'final';
+export type Phase = 'lobby' | 'choosing' | 'guessing' | 'reveal' | 'recap' | 'final';
 
 interface Round {
   concept: Concept;
@@ -28,6 +29,7 @@ interface GameState {
   history: string[]; // Conceptos jugados, del más antiguo al más reciente
   seen: Record<string, string[]>; // Imágenes ya vistas de cada concepto, en orden
 
+  gameId: string;
   players: Player[];
   phase: Phase;
   step: number; // Sube con cada cambio de manos; sirve para ignorar toques repetidos
@@ -133,6 +135,7 @@ export const useGameStore = create<GameState>((set, get) => {
     online: null,
     history: [],
     seen: {},
+    gameId: '',
     players: [],
     phase: 'lobby',
     step: 0,
@@ -163,6 +166,7 @@ export const useGameStore = create<GameState>((set, get) => {
       if (Array.isArray(saved)) set({ history: saved });
       else if (saved) set({ history: saved.history ?? [], seen: saved.seen ?? {} });
       update();
+      loadStats();
       // Al volver a la app se retoma lo que quedó pendiente por falta de internet
       let leftAt: number | null = null;
       AppState.addEventListener('change', state => {
@@ -171,6 +175,7 @@ export const useGameStore = create<GameState>((set, get) => {
           if (leftAt !== null && Date.now() - leftAt > FORGET_PLAYERS_MS) get().leaveGame(false);
           leftAt = null;
         }
+        if (state === 'active') sendStats();
         const { done, total, downloading } = useOfflineStore.getState();
         const pending = useSettingsStore.getState().offline && done < total && !downloading;
         if (state === 'active' && (!get().online || pending)) update();
@@ -241,6 +246,7 @@ export const useGameStore = create<GameState>((set, get) => {
         }
         playRound(prepareRound([]));
         pass({
+          gameId: `g${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
           players: get().players.map(resetPlayer),
           phase: 'choosing',
           chooserIndex: Math.floor(Math.random() * players.length),
@@ -279,14 +285,20 @@ export const useGameStore = create<GameState>((set, get) => {
         pass({ guesses });
         return;
       }
+      if (s.round) recordChoice({ gameId: s.gameId, chooserId: s.players[s.chooserIndex].id, ...s.round, choice: s.choice, guesses });
       pass({ guesses, phase: 'reveal', ...scoreRound(s.players, s.chooserIndex, s.choice.uri, guesses) });
     },
 
     nextTurn: (step) => {
       const s = get();
-      if (s.step !== step || s.phase !== 'reveal' || !s.ready) return;
+      if (s.step !== step || (s.phase !== 'reveal' && s.phase !== 'recap') || !s.ready) return;
       if (s.turn >= s.totalTurns) {
         pass({ phase: 'final' });
+        return;
+      }
+      // Al completar una vuelta de la mesa se muestra cómo van
+      if (s.phase === 'reveal' && s.turn % s.players.length === 0) {
+        set({ phase: 'recap', step: s.step + 1 });
         return;
       }
       playRound(s.nextRound ?? prepareRound([]));

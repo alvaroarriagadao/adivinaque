@@ -2,7 +2,7 @@ import { getApps, initializeApp } from 'firebase/app';
 import { collection, getDocs, getFirestore } from 'firebase/firestore';
 import { Concept, OPTIONS_PER_ROUND } from '../game/logic';
 
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyCTCwAlQGuUBYCeYlBahFUxhKCq8W1gc1M",
   authDomain: "adivinaque-405d6.firebaseapp.com",
   projectId: "adivinaque-405d6",
@@ -11,8 +11,10 @@ const firebaseConfig = {
   appId: "1:781408946125:web:a7828a962fe497b6eba684"
 };
 
+export const DATABASE = 'adivinaque';
+
 const app = getApps()[0] ?? initializeApp(firebaseConfig);
-const firestore = getFirestore(app, 'adivinaque');
+const firestore = getFirestore(app, DATABASE);
 
 const TIMEOUT_MS = 12000;
 
