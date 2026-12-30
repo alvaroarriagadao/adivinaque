@@ -28,7 +28,7 @@ export const TRACKS: { id: TrackId; name: string; source: number }[] = [
   { id: 'house', name: 'Funky House', source: require('../../assets/music/house.m4a') },
 ];
 
-// La voz del teléfono no se puede subir: para que destaque, lo demás va más bajo
+// El narrador suena al máximo: para que destaque, lo demás va más bajo
 const MUSIC_VOLUME = 0.18;
 const DUCKED_VOLUME = 0.06;
 const VOICE_VOLUME = 0.03; // Música de fondo mientras habla el narrador

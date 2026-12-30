@@ -2,7 +2,6 @@ import React from 'react';
 import { Modal, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { TRACKS, playEffect } from '../audio/sound';
-import { hasVoice } from '../audio/voice';
 import { versionLabel } from '../hooks/useAutoUpdate';
 import { useSettingsStore } from '../store/settingsStore';
 import Button from './Button';
@@ -21,12 +20,10 @@ const SettingsModal = ({ visible, onClose }: { visible: boolean; onClose: () => 
             <Text style={styles.label}>Efectos</Text>
             <Switch value={effectsOn} onValueChange={on => { update({ effectsOn: on }); playEffect('select'); }} accessibilityLabel="Efectos" {...switchColors} />
           </View>
-          {hasVoice && (
-            <View style={styles.row}>
-              <Text style={styles.label}>Narrador</Text>
-              <Switch value={voiceOn} onValueChange={on => update({ voiceOn: on })} accessibilityLabel="Narrador" {...switchColors} />
-            </View>
-          )}
+          <View style={styles.row}>
+            <Text style={styles.label}>Narrador</Text>
+            <Switch value={voiceOn} onValueChange={on => update({ voiceOn: on })} accessibilityLabel="Narrador" {...switchColors} />
+          </View>
           <View style={styles.row}>
             <Text style={styles.label}>Música</Text>
             <Switch value={musicOn} onValueChange={on => update({ musicOn: on })} accessibilityLabel="Música" {...switchColors} />

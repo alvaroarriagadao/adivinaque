@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { playEffect } from '../audio/sound';
-import { hasVoice } from '../audio/voice';
 import { useSettingsStore } from '../store/settingsStore';
 import SettingsModal from './SettingsModal';
 import { C, FONT, OUTLINE } from './theme';
@@ -34,7 +33,6 @@ export const SoundButton = () => {
 /** Activa o quita el narrador sin salir de la partida. */
 export const NarratorButton = () => {
   const { voiceOn, update } = useSettingsStore();
-  if (!hasVoice) return null;
   return <IconButton icon={voiceOn ? 'volume-2' : 'volume-x'} label={voiceOn ? 'Quitar narrador' : 'Activar narrador'} onPress={() => update({ voiceOn: !voiceOn })} />;
 };
 

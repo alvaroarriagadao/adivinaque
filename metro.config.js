@@ -6,6 +6,6 @@ const config = getDefaultConfig(__dirname);
 config.resolver.sourceExts.push('ts', 'tsx');
 
 // Configuración para assets
-config.resolver.assetExts.push('json');
+config.resolver.assetExts.push('json', 'dat');
 
 module.exports = config; 

@@ -16,7 +16,7 @@ import GameBar from './GameBar';
 const ChooseScreen = ({ onExit }: { onExit: () => void }) => {
   const { players, chooserIndex, round, step, changeUsed, choose, changeImages, changeConcept } = useGameStore();
   const [selected, setSelected] = useState<Option | null>(null);
-  const spoken = useMemo(() => (round ? chooseLine(players[chooserIndex].name, round.concept.pregunta) : ''), [round?.concept.id]);
+  const spoken = useMemo(() => (round ? chooseLine(players[chooserIndex].name, round.concept.pregunta) : []), [round?.concept.id]);
   if (!round) return null;
 
   const toggle = (option: Option) => {

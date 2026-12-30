@@ -46,7 +46,8 @@ const FinalScreen = ({ onExit, onLobby }: { onExit: () => void; onLobby: () => v
   const tags = useMemo(() => playerTags(players), []);
   const tie = tieBreakReason(ranked);
   const [first, second] = ranked;
-  useNarration(celebrating ? winnerLine(ranked, tie === 'shared') : null, 1100); // Después de la fanfarria
+  const line = useMemo(() => winnerLine(ranked, tie === 'shared'), []);
+  useNarration(celebrating ? line : null, 1100); // Después de la fanfarria
 
   useEffect(() => {
     playEffect('drumroll');

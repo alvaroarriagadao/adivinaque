@@ -1,16 +1,17 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, TextStyle, StyleProp } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { hasVoice, speak } from '../audio/voice';
+import { speak } from '../audio/voice';
+import type { Part } from '../game/narration';
 import { useNarration } from '../hooks/useNarration';
 import { useSettingsStore } from '../store/settingsStore';
 import { C, T } from './theme';
 
-interface Props { text: string; spoken: string; style?: StyleProp<TextStyle> }
+interface Props { text: string; spoken: Part[]; style?: StyleProp<TextStyle> }
 
 /** Título que se lee en voz alta al aparecer. Al tocarlo se repite. */
 const SpokenTitle = ({ text, spoken, style }: Props) => {
-  const voiceOn = useSettingsStore(s => s.voiceOn) && hasVoice;
+  const voiceOn = useSettingsStore(s => s.voiceOn);
 
   useNarration(spoken);
 
