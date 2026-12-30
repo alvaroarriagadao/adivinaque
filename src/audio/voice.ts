@@ -1,7 +1,7 @@
 import { requireOptionalNativeModule } from 'expo';
 import { Platform } from 'react-native';
 import { useSettingsStore } from '../store/settingsStore';
-import { duckForVoice } from './sound';
+import { pauseMusicForVoice } from './sound';
 
 type Speech = typeof import('expo-speech');
 
@@ -23,12 +23,22 @@ export const initVoice = async () => {
   }
 };
 
-let current = 0; // Solo el último aviso puede devolverle el volumen a la música
+const MAX_MS = 12000; // Si el teléfono nunca avisa que terminó de hablar, la música vuelve igual
+
+let current = 0; // Solo el último aviso puede hacer volver la música
+let safety: ReturnType<typeof setTimeout> | undefined;
+
+const finish = () => {
+  clearTimeout(safety);
+  pauseMusicForVoice(false);
+};
 
 const say = (text: string, voice?: string) => {
   const id = ++current;
-  const end = () => { if (id === current) duckForVoice(false); };
-  duckForVoice(true);
+  const end = () => { if (id === current) finish(); };
+  pauseMusicForVoice(true);
+  clearTimeout(safety);
+  safety = setTimeout(end, MAX_MS);
   speech?.speak(text, {
     language: Platform.OS === 'ios' ? 'es-MX' : 'es',
     voice,
@@ -41,12 +51,13 @@ const say = (text: string, voice?: string) => {
 
 export const stopSpeaking = () => {
   current++;
-  duckForVoice(false);
+  finish();
   speech?.stop().catch(() => {});
 };
 
 export const speak = (text: string) => {
   if (!speech || !useSettingsStore.getState().voiceOn) return;
-  stopSpeaking();
+  current++;
+  speech.stop().catch(() => {});
   say(text, latinVoice);
 };

@@ -1,5 +1,5 @@
 import { Audio } from 'expo-av';
-import { Platform, Vibration } from 'react-native';
+import { AppState, Platform, Vibration } from 'react-native';
 import { TrackId, useSettingsStore } from '../store/settingsStore';
 
 const EFFECTS = {
@@ -28,8 +28,10 @@ export const TRACKS: { id: TrackId; name: string; source: number }[] = [
   { id: 'house', name: 'Funky House', source: require('../../assets/music/house.m4a') },
 ];
 
-const MUSIC_VOLUME = 0.4;
-const DUCKED_VOLUME = 0.08;
+// La voz del teléfono no se puede subir: para que destaque, lo demás va más bajo
+const MUSIC_VOLUME = 0.22;
+const DUCKED_VOLUME = 0.06;
+const EFFECTS_VOLUME = 0.6;
 
 const loaded: Partial<Record<EffectName, Audio.Sound>> = {};
 
@@ -48,8 +50,9 @@ export const vibrate = (pattern: number | number[]) => {
 
 let music: { id: TrackId; sound: Audio.Sound } | null = null;
 let ducked = false;
-let voiceDucked = false;
-const musicVolume = () => (ducked || voiceDucked ? DUCKED_VOLUME : MUSIC_VOLUME);
+let voiceSpeaking = false;
+const musicStatus = () => ({ shouldPlay: !voiceSpeaking, volume: ducked ? DUCKED_VOLUME : MUSIC_VOLUME });
+const applyMusic = () => { music?.sound.setStatusAsync(musicStatus()).catch(() => {}); };
 let musicQueue: Promise<void> = Promise.resolve();
 
 // Los cambios de música van en fila: así nunca suenan dos canciones a la vez
@@ -63,8 +66,9 @@ const syncMusic = () => {
     }
     if (musicOn && !music) {
       const source = (TRACKS.find(t => t.id === track) ?? TRACKS[0]).source;
-      const { sound } = await Audio.Sound.createAsync(source, { shouldPlay: true, isLooping: true, volume: musicVolume() });
+      const { sound } = await Audio.Sound.createAsync(source, { ...musicStatus(), isLooping: true });
       music = { id: track, sound };
+      applyMusic(); // Mientras cargaba pudo empezar a hablar la voz
     }
   }).catch(() => {});
 };
@@ -72,14 +76,14 @@ const syncMusic = () => {
 /** Baja la música en los momentos de suspenso. */
 export const duckMusic = (on: boolean) => {
   ducked = on;
-  music?.sound.setVolumeAsync(musicVolume()).catch(() => {});
+  applyMusic();
 };
 
-/** Baja la música mientras habla la voz. */
-export const duckForVoice = (on: boolean) => {
-  if (voiceDucked === on) return;
-  voiceDucked = on;
-  music?.sound.setVolumeAsync(musicVolume()).catch(() => {});
+/** Pausa la música mientras habla la voz. */
+export const pauseMusicForVoice = (on: boolean) => {
+  if (voiceSpeaking === on) return;
+  voiceSpeaking = on;
+  applyMusic();
 };
 
 export const initAudio = async () => {
@@ -88,9 +92,11 @@ export const initAudio = async () => {
   useSettingsStore.subscribe((state, previous) => {
     if (state.musicOn !== previous.musicOn || state.track !== previous.track) syncMusic();
   });
+  // Si la voz terminó con la app en segundo plano, la música se retoma al volver
+  AppState.addEventListener('change', state => { if (state === 'active') applyMusic(); });
   for (const name of Object.keys(EFFECTS) as EffectName[]) {
     try {
-      loaded[name] = (await Audio.Sound.createAsync(EFFECTS[name])).sound;
+      loaded[name] = (await Audio.Sound.createAsync(EFFECTS[name], { volume: EFFECTS_VOLUME })).sound;
     } catch {
       // Un efecto que no carga no debe detener el juego
     }

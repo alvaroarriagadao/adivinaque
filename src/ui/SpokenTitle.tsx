@@ -12,7 +12,7 @@ const SpokenTitle = ({ text, spoken, style }: Props) => {
   const voiceOn = useSettingsStore(s => s.voiceOn) && hasVoice;
 
   useEffect(() => {
-    const timer = setTimeout(() => speak(spoken), 300);
+    const timer = setTimeout(() => speak(spoken), 500); // Después del sonido de las cartas
     return () => { clearTimeout(timer); stopSpeaking(); };
   }, [spoken]);
 
