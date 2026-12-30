@@ -48,6 +48,8 @@ export const vibrate = (pattern: number | number[]) => {
 
 let music: { id: TrackId; sound: Audio.Sound } | null = null;
 let ducked = false;
+let voiceDucked = false;
+const musicVolume = () => (ducked || voiceDucked ? DUCKED_VOLUME : MUSIC_VOLUME);
 let musicQueue: Promise<void> = Promise.resolve();
 
 // Los cambios de música van en fila: así nunca suenan dos canciones a la vez
@@ -61,7 +63,7 @@ const syncMusic = () => {
     }
     if (musicOn && !music) {
       const source = (TRACKS.find(t => t.id === track) ?? TRACKS[0]).source;
-      const { sound } = await Audio.Sound.createAsync(source, { shouldPlay: true, isLooping: true, volume: ducked ? DUCKED_VOLUME : MUSIC_VOLUME });
+      const { sound } = await Audio.Sound.createAsync(source, { shouldPlay: true, isLooping: true, volume: musicVolume() });
       music = { id: track, sound };
     }
   }).catch(() => {});
@@ -70,7 +72,14 @@ const syncMusic = () => {
 /** Baja la música en los momentos de suspenso. */
 export const duckMusic = (on: boolean) => {
   ducked = on;
-  music?.sound.setVolumeAsync(on ? DUCKED_VOLUME : MUSIC_VOLUME).catch(() => {});
+  music?.sound.setVolumeAsync(musicVolume()).catch(() => {});
+};
+
+/** Baja la música mientras habla la voz. */
+export const duckForVoice = (on: boolean) => {
+  if (voiceDucked === on) return;
+  voiceDucked = on;
+  music?.sound.setVolumeAsync(musicVolume()).catch(() => {});
 };
 
 export const initAudio = async () => {

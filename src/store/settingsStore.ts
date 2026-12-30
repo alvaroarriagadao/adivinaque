@@ -8,6 +8,7 @@ export type TrackId = 'original' | 'vibes' | 'funk' | 'house';
 interface SavedSettings {
   musicOn: boolean;
   effectsOn: boolean;
+  voiceOn: boolean; // Lee en voz alta el nombre y la pregunta
   track: TrackId;
   decks: string[];
   offline: boolean; // Pidió guardar las imágenes en el teléfono
@@ -22,6 +23,7 @@ interface SettingsState extends SavedSettings {
 export const useSettingsStore = create<SettingsState>((set, get) => ({
   musicOn: true,
   effectsOn: true,
+  voiceOn: true,
   track: 'original',
   decks: [],
   offline: false,
@@ -37,7 +39,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
 
   update: (changes) => {
     set(changes);
-    const { musicOn, effectsOn, track, decks, offline } = get();
-    writeJson(FILE, { musicOn, effectsOn, track, decks, offline });
+    const { musicOn, effectsOn, voiceOn, track, decks, offline } = get();
+    writeJson(FILE, { musicOn, effectsOn, voiceOn, track, decks, offline });
   },
 }));

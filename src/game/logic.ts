@@ -64,7 +64,7 @@ export const MAX_NAME = 20;
 export const OPTIONS_PER_ROUND = 4;
 
 const SPEED_FULL_MS = 3000;
-export const SPEED_ZERO_MS = 15000;
+const SPEED_ZERO_MS = 15000;
 // Una pausa larga no debe arruinar el desempate por tiempo
 const MAX_COUNTED_MS = 60000;
 

@@ -5,6 +5,7 @@ import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { initAudio } from './src/audio/sound';
+import { initVoice } from './src/audio/voice';
 import ErrorBoundary from './src/components/ErrorBoundary';
 import GameScreen from './src/screens/Game';
 import HomeScreen from './src/screens/Home';
@@ -33,6 +34,7 @@ export default function App() {
     useSettingsStore.getState().load().then(() => {
       useGameStore.getState().load();
       initAudio();
+      initVoice();
     });
   }, []);
 

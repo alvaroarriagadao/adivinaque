@@ -2,13 +2,14 @@ import React from 'react';
 import { Modal, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { TRACKS, playEffect } from '../audio/sound';
+import { hasVoice, stopSpeaking } from '../audio/voice';
 import { versionLabel } from '../hooks/useAutoUpdate';
 import { useSettingsStore } from '../store/settingsStore';
 import Button from './Button';
 import { C, FONT, OUTLINE } from './theme';
 
 const SettingsModal = ({ visible, onClose }: { visible: boolean; onClose: () => void }) => {
-  const { musicOn, effectsOn, track, update } = useSettingsStore();
+  const { musicOn, effectsOn, voiceOn, track, update } = useSettingsStore();
   const switchColors = { trackColor: { false: '#B9C4C4', true: C.green }, thumbColor: C.white, ios_backgroundColor: '#B9C4C4' };
   return (
     <Modal visible={visible} transparent animationType="fade" statusBarTranslucent onRequestClose={onClose}>
@@ -20,6 +21,12 @@ const SettingsModal = ({ visible, onClose }: { visible: boolean; onClose: () => 
             <Text style={styles.label}>Efectos</Text>
             <Switch value={effectsOn} onValueChange={on => { update({ effectsOn: on }); playEffect('select'); }} accessibilityLabel="Efectos" {...switchColors} />
           </View>
+          {hasVoice && (
+            <View style={styles.row}>
+              <Text style={styles.label}>Voz que lee la pregunta</Text>
+              <Switch value={voiceOn} onValueChange={on => { update({ voiceOn: on }); if (!on) stopSpeaking(); }} accessibilityLabel="Voz que lee la pregunta" {...switchColors} />
+            </View>
+          )}
           <View style={styles.row}>
             <Text style={styles.label}>Música</Text>
             <Switch value={musicOn} onValueChange={on => update({ musicOn: on })} accessibilityLabel="Música" {...switchColors} />

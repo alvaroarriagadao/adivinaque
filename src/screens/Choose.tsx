@@ -8,6 +8,7 @@ import Button from '../ui/Button';
 import CardGrid from '../ui/CardGrid';
 import OptionCard from '../ui/OptionCard';
 import Screen from '../ui/Screen';
+import SpokenTitle from '../ui/SpokenTitle';
 import { C, T } from '../ui/theme';
 import GameBar from './GameBar';
 
@@ -29,9 +30,9 @@ const ChooseScreen = ({ onExit }: { onExit: () => void }) => {
   return (
     <Screen color={players[chooserIndex].color}>
       <GameBar onExit={onExit} />
-      <Animated.Text key={round.concept.id} entering={FadeIn.duration(300)} style={[T.question, styles.question]} numberOfLines={2} adjustsFontSizeToFit>
-        {round.concept.pregunta}
-      </Animated.Text>
+      <Animated.View key={round.concept.id} entering={FadeIn.duration(300)} style={styles.question}>
+        <SpokenTitle text={round.concept.pregunta} spoken={`${players[chooserIndex].name}, ${round.concept.pregunta}`} />
+      </Animated.View>
       <CardGrid
         options={round.options}
         renderCard={(option, size, i) => (

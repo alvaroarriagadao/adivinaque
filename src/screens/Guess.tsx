@@ -1,39 +1,31 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import Animated, { Easing, cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { playEffect } from '../audio/sound';
-import { Option, POINTS, SPEED_ZERO_MS, speedBonus } from '../game/logic';
+import { Option, POINTS, speedBonus } from '../game/logic';
 import { holderIndex, useGameStore } from '../store/gameStore';
 import Button from '../ui/Button';
 import CardGrid from '../ui/CardGrid';
 import OptionCard from '../ui/OptionCard';
 import Screen from '../ui/Screen';
+import SpokenTitle from '../ui/SpokenTitle';
 import { C, FONT, T, fitBold } from '../ui/theme';
 import GameBar from './GameBar';
 
-/** Bono por rapidez que se va gastando. */
-const SpeedBar = ({ startedAt }: { startedAt: number | null }) => {
+/** Bono por rapidez. Va sin barra: parecía un límite de tiempo y no lo hay. */
+const SpeedBonus = ({ startedAt }: { startedAt: number | null }) => {
   const [bonus, setBonus] = useState(POINTS.speedMax);
-  const left = useSharedValue(1);
 
   useEffect(() => {
     if (!startedAt) return;
-    left.value = withDelay(3000, withTiming(0, { duration: SPEED_ZERO_MS - 3000, easing: Easing.linear }));
     const timer = setInterval(() => {
       const next = speedBonus(Date.now() - startedAt);
       setBonus(next);
       if (next === 0) clearInterval(timer);
     }, 250);
-    return () => { clearInterval(timer); cancelAnimation(left); };
+    return () => clearInterval(timer);
   }, [startedAt]);
 
-  const fill = useAnimatedStyle(() => ({ width: `${left.value * 100}%` }));
-  return (
-    <View style={styles.speed} accessibilityLabel={`Bono por rapidez: ${bonus} puntos`}>
-      <View style={styles.speedTrack}><Animated.View style={[styles.speedFill, fill]} /></View>
-      <Text style={styles.speedText}>{bonus > 0 ? `Rapidez +${bonus}` : 'Sin bono, piénsalo bien'}</Text>
-    </View>
-  );
+  return <Text style={styles.speed}>{bonus > 0 ? `Bono por rapidez +${bonus}` : 'Sin bono, piénsalo bien'}</Text>;
 };
 
 const GuessScreen = ({ onExit }: { onExit: () => void }) => {
@@ -55,6 +47,7 @@ const GuessScreen = ({ onExit }: { onExit: () => void }) => {
   }, []);
 
   if (!round) return null;
+  const title = `${guesser.name}, ¿qué eligió ${chooser.name}?`;
 
   const handleShown = () => {
     shown.current += 1;
@@ -69,9 +62,9 @@ const GuessScreen = ({ onExit }: { onExit: () => void }) => {
   return (
     <Screen color={guesser.color}>
       <GameBar onExit={onExit} />
-      <Text style={[T.question, { marginTop: 4 }, guesser.name.length + chooser.name.length > 11 && styles.longTitle]} numberOfLines={2} adjustsFontSizeToFit>{guesser.name}, ¿qué eligió {chooser.name}?</Text>
+      <SpokenTitle text={title} spoken={title} style={guesser.name.length + chooser.name.length > 11 && styles.longTitle} />
       <Text style={[T.strong, { marginBottom: 6, fontSize: fitBold(round.concept.pregunta, width - 36, 16, 11) }]} numberOfLines={1} allowFontScaling={false}>{round.concept.pregunta}</Text>
-      <SpeedBar startedAt={startedAt} />
+      <SpeedBonus startedAt={startedAt} />
       <CardGrid
         options={round.options}
         renderCard={(option, size, i) => (
@@ -110,10 +103,7 @@ const GuessScreen = ({ onExit }: { onExit: () => void }) => {
 };
 
 const styles = StyleSheet.create({
-  speed: { height: 26, justifyContent: 'center', marginBottom: 12 },
-  speedTrack: { ...StyleSheet.absoluteFillObject, borderRadius: 13, borderWidth: 2, borderColor: C.ink, backgroundColor: C.bone, overflow: 'hidden' },
-  speedFill: { height: '100%', backgroundColor: C.yellow },
-  speedText: { fontFamily: FONT.bold, fontSize: 13, lineHeight: 18, color: C.ink, textAlign: 'center' },
+  speed: { fontFamily: FONT.body, fontSize: 14, lineHeight: 20, color: C.white, textAlign: 'center', marginBottom: 10 },
   longTitle: { fontSize: 19, lineHeight: 25 },
   actions: { gap: 8, marginTop: 10 },
 });
