@@ -996,6 +996,426 @@
         ["Duende", "duende travieso con gorro verde y barba roja sobre una olla de oro"],
         ["Perro de tres cabezas", "perro de tres cabezas tierno, cada una con una expresión distinta y una sola pelota"]
       ]
+    },
+    {
+      "id": "pelicula_animada",
+      "nombre": "Película animada",
+      "categoria": "cine",
+      "estilo": "logo",
+      "pregunta": "¿Qué película animada volverías a ver?",
+      "opciones": [
+        ["El Rey León", "logotipo oficial del título de la película «The Lion King»"],
+        ["Buscando a Nemo", "logotipo oficial del título de la película «Finding Nemo»"],
+        ["Shrek", "logotipo oficial del título de la película «Shrek», letras verdes con orejas de ogro en la S"],
+        ["Frozen", "logotipo oficial del título de la película «Frozen», letras de hielo"],
+        ["Coco", "logotipo oficial del título de la película «Coco», letras de papel picado y guitarra"],
+        ["Up", "logotipo oficial del título de la película «Up», con globos de colores"],
+        ["Los Increíbles", "logotipo oficial del título de la película «The Incredibles»"],
+        ["Monsters, Inc.", "logotipo oficial del título de la película «Monsters, Inc.», con el ojo en la M"],
+        ["Ratatouille", "logotipo oficial del título de la película «Ratatouille»"],
+        ["Mi villano favorito", "logotipo oficial del título de la película «Despicable Me»"],
+        ["Cómo entrenar a tu dragón", "logotipo oficial del título de la película «How to Train Your Dragon»"],
+        ["Kung Fu Panda", "logotipo oficial del título de la película «Kung Fu Panda»"]
+      ]
+    },
+    {
+      "id": "pelicula_de_terror",
+      "nombre": "Película de terror",
+      "categoria": "cine",
+      "estilo": "logo",
+      "pregunta": "¿Qué película de terror verías de noche?",
+      "opciones": [
+        ["El exorcista", "logotipo oficial del título de la película «The Exorcist»"],
+        ["El conjuro", "logotipo oficial del título de la película «The Conjuring»"],
+        ["It", "logotipo oficial del título de la película «It», con un globo rojo"],
+        ["Scream", "logotipo oficial del título de la película «Scream»"],
+        ["Saw", "logotipo oficial del título de la película «Saw»"],
+        ["El aro", "logotipo oficial del título de la película «The Ring», con un anillo de luz blanca"],
+        ["Alien", "logotipo oficial del título de la película «Alien», letras separadas sobre el espacio"],
+        ["El resplandor", "logotipo oficial del título de la película «The Shining», sobre amarillo"],
+        ["Tiburón", "logotipo oficial del título de la película «Jaws», letras rojas y una aleta en el agua"],
+        ["Halloween", "logotipo oficial del título de la película «Halloween», con una calabaza"],
+        ["Actividad paranormal", "logotipo oficial del título de la película «Paranormal Activity»"],
+        ["La monja", "logotipo oficial del título de la película «The Nun»"]
+      ]
+    },
+    {
+      "id": "juguete_famoso",
+      "nombre": "Juguete famoso",
+      "categoria": "entretencion",
+      "estilo": "logo",
+      "pregunta": "¿Qué juguete pedirías de regalo?",
+      "opciones": [
+        ["LEGO", "logotipo oficial de la marca de juguetes «LEGO»"],
+        ["Barbie", "logotipo oficial de la marca de juguetes «Barbie»"],
+        ["Hot Wheels", "logotipo oficial de la marca de juguetes «Hot Wheels», con la llama"],
+        ["Playmobil", "logotipo oficial de la marca de juguetes «Playmobil»"],
+        ["Nerf", "logotipo oficial de la marca de juguetes «Nerf»"],
+        ["Tamagotchi", "logotipo oficial de la marca de juguetes «Tamagotchi»"],
+        ["Play-Doh", "logotipo oficial de la marca de juguetes «Play-Doh»"],
+        ["Polly Pocket", "logotipo oficial de la marca de juguetes «Polly Pocket»"],
+        ["Max Steel", "logotipo oficial de la marca de juguetes «Max Steel»"],
+        ["Furby", "logotipo oficial de la marca de juguetes «Furby»"],
+        ["My Little Pony", "logotipo oficial de la marca de juguetes «My Little Pony»"],
+        ["Beyblade", "logotipo oficial de la marca de juguetes «Beyblade»"]
+      ]
+    },
+    {
+      "id": "fiesta",
+      "nombre": "Fiesta",
+      "categoria": "experiencias",
+      "estilo": "escena",
+      "pregunta": "¿A qué fiesta irías este sábado?",
+      "opciones": [
+        ["De disfraces", "fiesta de disfraces con gente riendo de espaldas y de lado"],
+        ["En la playa", "fiesta en la playa de noche con fogata y luces"],
+        ["Años 80", "fiesta ochentera con luces de neón, casetes y pelos voluminosos"],
+        ["De piscina", "fiesta de piscina con flotadores de colores"],
+        ["De máscaras", "baile elegante con máscaras venecianas doradas"],
+        ["De espuma", "fiesta de espuma al aire libre, grupo de amigos con poleras y shorts de colores cubiertos de espuma hasta la cintura, cañón lanzando espuma"],
+        ["Neón", "fiesta con pintura fluorescente y luz negra"],
+        ["Carnaval", "carnaval con plumas, lentejuelas y papel picado"],
+        ["Matrimonio", "fiesta de matrimonio con pista iluminada y guirnaldas"],
+        ["De pijamas", "pijamada de amigos adultos con cojines, pizza y luces"],
+        ["Noche de casino", "fiesta de casino con ruleta, fichas y ropa elegante"],
+        ["Fonda", "fonda chilena de Fiestas Patrias con banderas, guirnaldas y empanadas"]
+      ]
+    },
+    {
+      "id": "comida_rapida",
+      "nombre": "Comida rápida",
+      "categoria": "comida",
+      "estilo": "logo",
+      "pregunta": "¿A qué local de comida rápida irías?",
+      "opciones": [
+        ["McDonald's", "logotipo oficial de la cadena «McDonald's», con la M dorada"],
+        ["Burger King", "logotipo oficial de la cadena «Burger King»"],
+        ["KFC", "logotipo oficial de la cadena «KFC»"],
+        ["Subway", "logotipo oficial de la cadena «Subway»"],
+        ["Domino's", "logotipo oficial de la cadena «Domino's», con la ficha de dominó"],
+        ["Pizza Hut", "logotipo oficial de la cadena «Pizza Hut»"],
+        ["Starbucks", "logotipo oficial de la cadena «Starbucks», con la sirena verde"],
+        ["Taco Bell", "logotipo oficial de la cadena «Taco Bell»"],
+        ["Doggis", "logotipo oficial de la cadena «Doggis», cadena chilena de completos"],
+        ["Juan Maestro", "logotipo oficial de la cadena «Juan Maestro», cadena chilena de sándwiches"],
+        ["Papa John's", "logotipo oficial de la cadena «Papa John's»"],
+        ["Dunkin", "logotipo oficial de la cadena «Dunkin», letras naranjas y rosadas"]
+      ]
+    },
+    {
+      "id": "monumento",
+      "nombre": "Monumento",
+      "categoria": "lugares",
+      "estilo": "escena",
+      "pregunta": "¿Con qué monumento te sacarías una foto?",
+      "opciones": [
+        ["Torre Eiffel", "Torre Eiffel de París al atardecer"],
+        ["Estatua de la Libertad", "Estatua de la Libertad en Nueva York"],
+        ["Pirámides de Egipto", "pirámides de Giza con camellos"],
+        ["Machu Picchu", "ciudadela de Machu Picchu entre nubes"],
+        ["Coliseo", "Coliseo romano iluminado"],
+        ["Taj Mahal", "Taj Mahal reflejado en el agua"],
+        ["Gran Muralla", "Gran Muralla china sobre las montañas"],
+        ["Cristo Redentor", "Cristo Redentor de Río de Janeiro desde el aire"],
+        ["Moáis", "moáis de Rapa Nui frente al mar"],
+        ["Torre de Pisa", "Torre inclinada de Pisa"],
+        ["Big Ben", "Big Ben de Londres con un bus rojo"],
+        ["Chichén Itzá", "pirámide de Chichén Itzá"]
+      ]
+    },
+    {
+      "id": "lugar_de_chile",
+      "nombre": "Lugar de Chile",
+      "categoria": "lugares",
+      "estilo": "escena",
+      "pregunta": "¿Qué lugar de Chile visitarías?",
+      "opciones": [
+        ["Torres del Paine", "Torres del Paine con lago turquesa"],
+        ["San Pedro de Atacama", "Valle de la Luna en San Pedro de Atacama al atardecer"],
+        ["Valparaíso", "cerros de Valparaíso con casas de colores y un ascensor"],
+        ["Chiloé", "palafitos de colores de Castro en Chiloé"],
+        ["Pucón", "volcán Villarrica nevado y lago en Pucón"],
+        ["Valle del Elqui", "cielo estrellado con observatorio en el valle del Elqui"],
+        ["Rapa Nui", "playa de Anakena con palmeras en Rapa Nui"],
+        ["Viña del Mar", "reloj de flores de Viña del Mar y el mar"],
+        ["Capillas de Mármol", "cavernas de las Capillas de Mármol con agua turquesa"],
+        ["Santiago", "Santiago de Chile con la Torre Costanera y la cordillera nevada"],
+        ["Parque Lauca", "lago Chungará con volcán Parinacota y vicuñas"],
+        ["Laguna San Rafael", "glaciar San Rafael con témpanos azules"]
+      ]
+    },
+    {
+      "id": "comida_del_mundo",
+      "nombre": "Comida del mundo",
+      "categoria": "comida",
+      "estilo": "objeto",
+      "pregunta": "¿Qué comida del mundo pedirías hoy?",
+      "opciones": [
+        ["Sushi", "tabla de sushi variado"],
+        ["Tacos", "tres tacos mexicanos al pastor"],
+        ["Paella", "paella de mariscos en su sartén"],
+        ["Ramen", "tazón de ramen con huevo y cerdo"],
+        ["Curry", "curry indio con arroz y pan naan"],
+        ["Ceviche", "ceviche peruano con camote y maíz"],
+        ["Kebab", "kebab envuelto en pan pita"],
+        ["Dim sum", "dumplings en canasta de bambú"],
+        ["Feijoada", "feijoada brasileña con arroz y naranja"],
+        ["Fondue", "olla de fondue de queso con pan"],
+        ["Pad thai", "plato de pad thai con camarones y limón"],
+        ["Falafel", "plato de falafel con hummus y pan pita"]
+      ]
+    },
+    {
+      "id": "completo",
+      "nombre": "Completo",
+      "categoria": "comida",
+      "estilo": "objeto",
+      "pregunta": "¿Qué completo te comerías?",
+      "opciones": [
+        ["Italiano", "hot dog chileno italiano con tomate picado, palta molida y mayonesa"],
+        ["Completo clásico", "hot dog chileno con chucrut, tomate y mayonesa"],
+        ["Dinámico", "hot dog chileno con tomate, palta, chucrut, salsa americana y mayonesa"],
+        ["As", "pan de completo relleno de carne picada, tomate, palta y mayonesa"],
+        ["A lo pobre", "hot dog con cebolla frita, huevo frito y papas fritas encima"],
+        ["Con queso", "hot dog cubierto de queso cheddar derretido"],
+        ["Con tocino", "hot dog con salchicha envuelta en tocino crujiente"],
+        ["Estilo Nueva York", "hot dog con mostaza y chucrut, estilo Nueva York"],
+        ["Coreano", "hot dog coreano frito en palito con mostaza y ketchup"],
+        ["Mexicano", "hot dog con jalapeños, guacamole, frijoles y nachos"],
+        ["Vegano", "hot dog con salchicha vegetal, hojas verdes y tomate"],
+        ["Solo ketchup", "hot dog simple con una línea de ketchup"]
+      ]
+    },
+    {
+      "id": "picoteo_de_pelicula",
+      "nombre": "Picoteo para película",
+      "categoria": "comida",
+      "estilo": "objeto",
+      "pregunta": "¿Qué comerías viendo una película?",
+      "opciones": [
+        ["Cabritas", "balde de palomitas de maíz"],
+        ["Nachos con queso", "nachos con salsa de queso"],
+        ["Papas fritas", "bol de papas fritas de paquete"],
+        ["Maní", "pocillo de maní salado"],
+        ["Chocolates", "caja de bombones"],
+        ["Sushi", "bandeja de rolls de sushi"],
+        ["Alitas", "alitas de pollo con salsa"],
+        ["Empanaditas", "empanaditas de queso fritas"],
+        ["Tabla de quesos", "tabla de quesos, jamón y uvas"],
+        ["Ramitas", "bol de palitos salados crocantes"],
+        ["Aceitunas", "pocillo de aceitunas"],
+        ["Fruta picada", "vaso de fruta picada"]
+      ]
+    },
+    {
+      "id": "cuando_nadie_te_ve",
+      "nombre": "Cuando nadie te ve",
+      "categoria": "humor",
+      "estilo": "divertido",
+      "pregunta": "¿Qué haces cuando nadie te ve?",
+      "opciones": [
+        ["Cantar en la ducha", "persona cantando en la ducha con gorro de baño y un cepillo como micrófono, cubierta por la cortina"],
+        ["Bailar solo", "persona en pijama bailando sola en la sala"],
+        ["Hablar solo", "persona conversando animada con su reflejo en el espejo"],
+        ["Comer del frasco", "persona comiendo manjar a cucharadas frente al refrigerador abierto de noche"],
+        ["Hablarle a la mascota", "persona conversando muy seria con su gato"],
+        ["Ganar discusiones", "persona discutiendo con el aire y señalando, triunfante"],
+        ["Oler la ropa", "persona oliendo una polera para ver si está limpia"],
+        ["Posar al espejo", "persona haciendo poses de musculoso frente al espejo"],
+        ["Tirarse al sillón", "persona desparramada en el sillón con migas encima"],
+        ["Revisar redes ajenas", "persona espiando el celular bajo las mantas con cara de susto"],
+        ["Ser estrella de rock", "persona tocando guitarra con una escoba sobre la cama"],
+        ["Esconder los dulces", "persona escondiendo dulces en un cajón secreto"]
+      ]
+    },
+    {
+      "id": "en_que_gastas",
+      "nombre": "En qué gastas",
+      "categoria": "humor",
+      "estilo": "divertido",
+      "pregunta": "¿En qué gastas más plata?",
+      "opciones": [
+        ["Comida a domicilio", "persona feliz recibiendo una torre de cajas de comida"],
+        ["Ropa", "persona cargada de bolsas de ropa"],
+        ["Zapatillas", "persona frente a un muro lleno de zapatillas"],
+        ["Viajes", "persona con maleta y sombrero en un aeropuerto"],
+        ["Videojuegos", "persona rodeada de consolas y controles"],
+        ["La mascota", "perro con corona sobre un trono lleno de juguetes"],
+        ["Café", "persona abrazando un vaso gigante de café"],
+        ["Salidas", "grupo de amigos brindando en una terraza"],
+        ["Maquillaje", "persona frente a un tocador lleno de cosméticos"],
+        ["Tecnología", "persona rodeada de pantallas y aparatos nuevos"],
+        ["Plantas", "persona feliz en una sala que parece selva"],
+        ["Suscripciones", "persona en el sillón con billetes volando hacia un televisor"]
+      ]
+    },
+    {
+      "id": "en_el_asado",
+      "nombre": "En el asado",
+      "categoria": "humor",
+      "estilo": "divertido",
+      "pregunta": "¿Quién eres en un asado?",
+      "opciones": [
+        ["El parrillero", "persona con delantal, orgullosa frente a la parrilla humeante"],
+        ["El que llega tarde", "persona llegando corriendo cuando ya quedan platos vacíos"],
+        ["El que trae solo hielo", "persona sonriente mostrando una sola bolsa de hielo"],
+        ["El DJ", "persona controlando la música con audífonos y un parlante"],
+        ["El que se come todo", "persona con un plato lleno hasta el cielo"],
+        ["El chistoso", "persona contando un chiste y todos riendo"],
+        ["El que se duerme", "persona dormida en una silla de playa junto a la mesa"],
+        ["El que lava", "persona lavando una montaña de platos"],
+        ["Amigo del perro", "persona dándole un trozo de carne a un perro bajo la mesa"],
+        ["El crítico", "persona mirando un trozo de carne con lupa"],
+        ["El bailarín", "persona bailando sola junto a la parrilla"],
+        ["El de las ensaladas", "persona con una enorme fuente de ensalada, ignorando la carne"]
+      ]
+    },
+    {
+      "id": "invento",
+      "nombre": "Invento",
+      "categoria": "entretencion",
+      "estilo": "divertido",
+      "pregunta": "¿Qué invento te cambiaría la vida?",
+      "opciones": [
+        ["Máquina del tiempo", "persona en una máquina del tiempo brillante"],
+        ["Robot cocinero", "robot con gorro de chef sirviendo un banquete"],
+        ["Auto volador", "auto volando sobre la ciudad"],
+        ["Cama que te viste", "cama mecánica con brazos robóticos vistiendo a una persona dormida"],
+        ["Traductor de mascotas", "perro con un collar que muestra un globo de diálogo con un hueso"],
+        ["Mochila propulsora", "persona volando con mochila a chorro"],
+        ["Ropa autolimpiante", "camisa que se sacude sola las manchas con burbujas"],
+        ["Clon para trabajar", "persona en hamaca mientras su clon trabaja en un escritorio"],
+        ["Comida instantánea", "máquina futurista imprimiendo una hamburguesa"],
+        ["Silenciador de vecinos", "persona apuntando un control remoto a una pared con notas musicales congeladas"],
+        ["Borrador de recuerdos", "persona con un casco borrando una nube con un momento vergonzoso"],
+        ["Puerta a cualquier lugar", "persona abriendo una puerta en su sala que da a una playa"]
+      ]
+    },
+    {
+      "id": "marca_de_ropa",
+      "nombre": "Marca de ropa",
+      "categoria": "moda",
+      "estilo": "logo",
+      "pregunta": "¿Qué marca de ropa usarías?",
+      "opciones": [
+        ["Nike", "logotipo oficial de la marca «Nike», con su símbolo"],
+        ["Adidas", "logotipo oficial de la marca «adidas», con las tres franjas"],
+        ["Puma", "logotipo oficial de la marca «Puma», con el puma saltando"],
+        ["Vans", "logotipo oficial de la marca «Vans»"],
+        ["Converse", "logotipo oficial de la marca «Converse», con la estrella"],
+        ["Levi's", "logotipo oficial de la marca «Levi's», sobre etiqueta roja"],
+        ["Lacoste", "logotipo oficial de la marca «Lacoste», con el cocodrilo"],
+        ["The North Face", "logotipo oficial de la marca «The North Face»"],
+        ["Zara", "logotipo oficial de la marca «Zara»"],
+        ["Gucci", "logotipo oficial de la marca «Gucci», con las dos G"],
+        ["Supreme", "logotipo oficial de la marca «Supreme», sobre rectángulo rojo"],
+        ["Tommy Hilfiger", "logotipo oficial de la marca «Tommy Hilfiger», con la bandera"]
+      ]
+    },
+    {
+      "id": "bebida_de_marca",
+      "nombre": "Bebida de marca",
+      "categoria": "comida",
+      "estilo": "logo",
+      "pregunta": "¿Qué bebida sacarías del refrigerador?",
+      "opciones": [
+        ["Coca-Cola", "logotipo oficial de la bebida «Coca-Cola»"],
+        ["Pepsi", "logotipo oficial de la bebida «Pepsi»"],
+        ["Fanta", "logotipo oficial de la bebida «Fanta»"],
+        ["Sprite", "logotipo oficial de la bebida «Sprite»"],
+        ["Bilz", "logotipo oficial de la bebida «Bilz», bebida chilena roja"],
+        ["Pap", "logotipo oficial de la bebida «Pap», bebida chilena de papaya, amarilla"],
+        ["Kem", "logotipo oficial de la bebida «Kem», bebida chilena de piña"],
+        ["Inca Kola", "logotipo oficial de la bebida «Inca Kola»"],
+        ["Red Bull", "logotipo oficial de la bebida «Red Bull», con los dos toros"],
+        ["Monster", "logotipo oficial de la bebida «Monster Energy», con la garra verde"],
+        ["Canada Dry", "logotipo oficial de la bebida «Canada Dry»"],
+        ["Dr Pepper", "logotipo oficial de la bebida «Dr Pepper»"]
+      ]
+    },
+    {
+      "id": "tecnologia",
+      "nombre": "Tecnología",
+      "categoria": "entretencion",
+      "estilo": "objeto",
+      "pregunta": "¿Qué aparato te regalarías?",
+      "opciones": [
+        ["Lentes de realidad virtual", "visor de realidad virtual blanco con controles"],
+        ["Dron", "dron con cámara"],
+        ["Reloj inteligente", "reloj inteligente con pantalla de colores"],
+        ["Audífonos", "audífonos inalámbricos grandes negros"],
+        ["Parlante de fiesta", "parlante portátil grande con luces de colores"],
+        ["Cámara", "cámara de fotos profesional con lente grande"],
+        ["Robot aspiradora", "robot aspiradora redondo"],
+        ["Tele gigante", "televisor gigante ultradelgado con paisaje colorido"],
+        ["Tablet con lápiz", "tablet con lápiz digital y un dibujo"],
+        ["Impresora 3D", "impresora 3D haciendo una figura"],
+        ["Computador gamer", "computador de juegos con luces y teclado iluminado"],
+        ["Scooter eléctrico", "scooter eléctrico negro"]
+      ]
+    },
+    {
+      "id": "tienda",
+      "nombre": "Tienda",
+      "categoria": "experiencias",
+      "estilo": "logo",
+      "pregunta": "¿Qué tienda te dejaría sin plata?",
+      "opciones": [
+        ["IKEA", "logotipo oficial de la tienda «IKEA»"],
+        ["Falabella", "logotipo oficial de la tienda «Falabella», tienda chilena, verde"],
+        ["Ripley", "logotipo oficial de la tienda «Ripley», tienda chilena"],
+        ["Paris", "logotipo oficial de la tienda «Paris», tienda chilena, celeste"],
+        ["Amazon", "logotipo oficial de la tienda «Amazon», con la flecha sonrisa"],
+        ["Mercado Libre", "logotipo oficial de la tienda «Mercado Libre», con las manos sobre amarillo"],
+        ["AliExpress", "logotipo oficial de la tienda «AliExpress»"],
+        ["Shein", "logotipo oficial de la tienda «Shein»"],
+        ["H&M", "logotipo oficial de la tienda «H&M»"],
+        ["Decathlon", "logotipo oficial de la tienda «Decathlon»"],
+        ["Sodimac", "logotipo oficial de la tienda «Sodimac»"],
+        ["Apple", "logotipo oficial de la tienda «Apple», con la manzana"]
+      ]
+    },
+    {
+      "id": "dinosaurio",
+      "nombre": "Dinosaurio",
+      "categoria": "animales",
+      "estilo": "divertido",
+      "pregunta": "¿Qué dinosaurio tendrías de mascota?",
+      "opciones": [
+        ["Tiranosaurio", "tiranosaurio bebé con collar y una pelota"],
+        ["Triceratops", "triceratops con un lazo en un cuerno"],
+        ["Velociraptor", "velociraptor travieso con plumas y una zapatilla en la boca"],
+        ["Cuello largo", "braquiosaurio asomando la cabeza por una ventana del segundo piso"],
+        ["Estegosaurio", "estegosaurio en un jardín con flores en sus placas"],
+        ["Pterodáctilo", "pterodáctilo llevando una carta en el pico"],
+        ["Anquilosaurio", "anquilosaurio durmiendo como una roca en una alfombra"],
+        ["Espinosaurio", "espinosaurio en una piscina con flotador"],
+        ["Cabeza dura", "paquicefalosaurio con casco de bicicleta"],
+        ["Mosasaurio", "mosasaurio bebé asomado en una tina con burbujas"],
+        ["Diplodoco", "diplodoco usado de resbalín por un gato"],
+        ["Dino recién nacido", "dinosaurio bebé saliendo de un huevo con la cáscara de sombrero"]
+      ]
+    },
+    {
+      "id": "juego_de_mesa",
+      "nombre": "Juego de mesa",
+      "categoria": "entretencion",
+      "estilo": "objeto",
+      "pregunta": "¿Qué juego de mesa sacarías?",
+      "opciones": [
+        ["Uno", "cartas del juego UNO abiertas en abanico"],
+        ["Monopoly", "tablero de Monopoly con casas, billetes y fichas"],
+        ["Jenga", "torre de bloques de madera Jenga a punto de caer"],
+        ["Ajedrez", "tablero de ajedrez con piezas de madera"],
+        ["Dominó", "fichas de dominó en juego"],
+        ["Naipes", "naipe inglés en abanico con fichas"],
+        ["Ludo", "tablero de ludo de colores con fichas y dado"],
+        ["Scrabble", "tablero de Scrabble con letras de madera"],
+        ["Cacho", "vaso de cuero con cinco dados"],
+        ["Lotería", "cartones de bingo con bolitas numeradas"],
+        ["Damas", "tablero de damas rojo y negro"],
+        ["Rompecabezas", "rompecabezas de mil piezas a medio armar"]
+      ]
     }
   ]
 }

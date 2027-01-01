@@ -53,6 +53,8 @@ def textos():
     frases = [t for t in re.findall(r'"([^"]+)"', guion) if '{' not in t]
     docs = json.load(urllib.request.urlopen(PREGUNTAS))['documents']
     preguntas = [d['fields']['pregunta']['stringValue'] for d in docs]
+    # También las del catálogo que aún no se publican
+    preguntas += [c['pregunta'] for c in json.loads((APP / 'tools/conceptos/catalogo.json').read_text())['conceptos']]
     nombres = [n for a in ('nombres.txt', 'apellidos.txt') for n in (AQUI / a).read_text().split()]
     nombres = [n.replace('_', ' ') for n in nombres]
     todo = {}
